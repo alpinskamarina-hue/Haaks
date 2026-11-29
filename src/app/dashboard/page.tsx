@@ -41,12 +41,13 @@ import { getQuoteLabels, QUOTE_COOKIE, quoteOfDay } from "@/lib/daily-quotes";
 
 const LOCALES: Record<Lang, string> = { ru: "ru-RU", uk: "uk-UA", pl: "pl-PL", ro: "ro-RO", tr: "tr-TR", en: "en-GB", nl: "nl-NL" };
 
-const card = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
+const card = "h-card p-4 sm:p-5";
 
 // Real jobs before signals (permits, tenders).
 const KIND_ORDER: ScoredFeedItem["kind"][] = ["private", "business", "permit", "tender"];
 
-type Todo = { key: string; icon: string; text: string; href: string; button: string; warn?: boolean };
+// Style «Каска»: line icons instead of emoji; tone colours the icon tile (attention, done, neutral).
+type Todo = { key: string; icon: IconName; text: string; href: string; button: string; warn?: boolean; ok?: boolean };
 
 // Home: jobs for you and what needs doing today, then the rest of the work.
 export default async function Home() {
@@ -111,7 +112,7 @@ export default async function Home() {
   for (const i of overdue) {
     todos.push({
       key: `inv-${i.id}`,
-      icon: "🧾",
+      icon: "alert",
       text: fill(h.todoOverdue, { number: i.number, n: daysSince(`${i.due_date}T12:00:00`), sum: euro(invoiceTotals(i.lines, i.vat_mode).incl) }),
       href: `/dashboard/invoices/${i.id}`,
       button: h.todoRemind,
@@ -120,7 +121,7 @@ export default async function Home() {
   }
   for (const q of quotes) {
     if (q.status === "accepted" && !invoicedQuotes.has(q.id) && q.accepted_at && daysSince(q.accepted_at) <= 60) {
-      todos.push({ key: `acc-${q.id}`, icon: "🤝", text: fill(h.todoAccepted, { client: clientOf(q.client_name) }), href: `/dashboard/quotes/${q.id}`, button: h.todoInvoice });
+      todos.push({ key: `acc-${q.id}`, icon: "check", ok: true, text: fill(h.todoAccepted, { client: clientOf(q.client_name) }), href: `/dashboard/quotes/${q.id}`, button: h.todoInvoice });
     }
   }
   for (const q of quotes) {
@@ -128,7 +129,7 @@ export default async function Home() {
     if (days >= 3 && days <= 30) {
       todos.push({
         key: `quote-${q.id}`,
-        icon: "📄",
+        icon: "quote",
         text: fill(q.viewed_at ? h.todoViewed : h.todoSent, { client: clientOf(q.client_name), n: days }),
         href: `/dashboard/quotes/${q.id}`,
         button: h.todoRemind,
@@ -146,7 +147,7 @@ export default async function Home() {
     const date = d.expires_on ? new Date(d.expires_on).toLocaleDateString(lang, { day: "numeric", month: "short" }) : "";
     todos.push({
       key: `doc-${d.id}`,
-      icon: "🪪",
+      icon: "passport",
       text: status === "kvk_old" ? h.todoKvkOld : fill(status === "expired" ? h.todoExpired : h.todoExpires, { doc, date }),
       href: "/dashboard/passport",
       button: h.todoRenew,
@@ -162,7 +163,7 @@ export default async function Home() {
       supabase.from("odometer_readings").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("read_on", monthStart),
     ]);
     if (tripCount && !odoCount) {
-      todos.push({ key: "odometer", icon: "🚗", text: getTripsDict(lang).todoOdo, href: "/dashboard/trips", button: h.open });
+      todos.push({ key: "odometer", icon: "car", text: getTripsDict(lang).todoOdo, href: "/dashboard/trips", button: h.open });
     }
   }
 
@@ -182,7 +183,7 @@ export default async function Home() {
   if (new Date(`${today}T12:00:00Z`).getUTCDay() % 6 === 0 || new Date(`${today}T12:00:00Z`).getUTCDay() === 5) {
     const missing = hourOrders.find((o) => lastWorked.has(o.id) && lastWorked.get(o.id)! < monday);
     if (missing) {
-      todos.push({ key: `hours-${missing.id}`, icon: "⏱", text: fill(h.todoHours, { title: missing.title }), href: `/dashboard/orders/${missing.id}?tab=hours`, button: h.todoHoursBtn });
+      todos.push({ key: `hours-${missing.id}`, icon: "clock", text: fill(h.todoHours, { title: missing.title }), href: `/dashboard/orders/${missing.id}?tab=hours`, button: h.todoHoursBtn });
     }
   }
 
@@ -202,11 +203,11 @@ export default async function Home() {
         : Promise.resolve(null),
     ]);
     if (openQuestions) {
-      todos.unshift({ key: "acc-questions", icon: "❓", text: `${ac.questionsTitle.replace(/^❓\s*/, "")} · ${openQuestions}`, href: "/dashboard/accountant#vragen", button: ac.send, warn: true });
+      todos.unshift({ key: "acc-questions", icon: "help", text: `${ac.questionsTitle.replace(/^❓\s*/, "")} · ${openQuestions}`, href: "/dashboard/accountant#vragen", button: ac.send, warn: true });
     }
     if (due && !due[0].count && due[1].count) {
       const date = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${deadline}T00:00:00Z`));
-      todos.push({ key: "acc-deadline", icon: "📁", text: fill(ac.reminder, { q: `Q${prev.q} ${prev.year}`, date }), href: `/dashboard/accountant?q=${prev.key}`, button: ac.reminderButton, warn: left <= 7 });
+      todos.push({ key: "acc-deadline", icon: "folder", text: fill(ac.reminder, { q: `Q${prev.q} ${prev.year}`, date }), href: `/dashboard/accountant?q=${prev.key}`, button: ac.reminderButton, warn: left <= 7 });
     }
   }
 
@@ -227,10 +228,10 @@ export default async function Home() {
   // order first) and an unfinished profile become to-dos; urgent ones stay on top.
   const hoursToday = (recentHours ?? []).some((r) => r.work_date === today);
   if (hourOrders.length > 0 && !hoursToday) {
-    todos.push({ key: "hours-today", icon: "⏱", text: `${h.hoursTitle}: ${hourOrders[0].title}`, href: `/dashboard/orders/${hourOrders[0].id}?tab=hours`, button: h.hoursSave });
+    todos.push({ key: "hours-today", icon: "clock", text: `${h.hoursTitle}: ${hourOrders[0].title}`, href: `/dashboard/orders/${hourOrders[0].id}?tab=hours`, button: h.hoursSave });
   }
   if (!nextStep && filled < 100) {
-    todos.push({ key: "profile", icon: "📝", text: w.homeNudge.replace("{p}", String(filled)), href: "/dashboard/profile", button: w.homeNudgeButton });
+    todos.push({ key: "profile", icon: "user", text: w.homeNudge.replace("{p}", String(filled)), href: "/dashboard/profile", button: w.homeNudgeButton });
   }
   const todoRank = (x: Todo) => (x.warn ? 0 : x.key === "hours-today" ? 1 : x.key === "profile" ? 3 : 2);
   todos.sort((a, b) => todoRank(a) - todoRank(b));
@@ -277,7 +278,7 @@ export default async function Home() {
   return (
     <main className="mx-auto max-w-5xl space-y-5 px-4 py-6">
       <div>
-        <h1 className="text-2xl font-bold">{firstName ? t.homeHello.replace("{name}", firstName) : t.navHome}</h1>
+        <h1 className="text-[26px] font-extrabold tracking-tight">{firstName ? t.homeHello.replace("{name}", firstName) : t.navHome}</h1>
       </div>
 
       {!quoteHidden && (
@@ -294,16 +295,16 @@ export default async function Home() {
       <div className="grid gap-5 lg:grid-cols-2">
         <section className={card}>
           <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold">🔥 {h.jobsTitle}</h2>
+            <h2 className="text-lg font-bold">{h.jobsTitle}</h2>
             {newJobs > 0 && (
-              <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold text-white">{fill(h.jobsNew, { n: newJobs })}</span>
+              <span className="rounded-full bg-brand px-2.5 py-0.5 text-sm font-bold text-white">{fill(h.jobsNew, { n: newJobs })}</span>
             )}
           </div>
           {topJobs.length === 0 ? (
             <div className="space-y-3">
-              <p className="text-slate-600">{h.jobsEmpty}</p>
-              <Link href="/dashboard/settings#feed" className="inline-block text-sm font-semibold text-orange-700 underline">
-                ⚙️ {h.jobsSetup}
+              <p className="text-base text-muted">{h.jobsEmpty}</p>
+              <Link href="/dashboard/settings#feed" className="btn-soft">
+                {h.jobsSetup}
               </Link>
             </div>
           ) : (
@@ -313,24 +314,24 @@ export default async function Home() {
               ))}
             </ul>
           )}
-          <Link href="/dashboard/leads/feed" className="mt-3 block text-center text-sm font-semibold text-orange-700 hover:underline">
-            {h.jobsAll} →
+          <Link href="/dashboard/leads/feed" className="mt-3 flex items-center justify-center gap-1 text-base font-bold text-brand-deep hover:underline">
+            {h.jobsAll} <Icon name="chevron" className="h-4 w-4" />
           </Link>
         </section>
 
         <section className={card}>
-          <h2 className="mb-3 text-lg font-semibold">✅ {h.todoTitle}</h2>
+          <h2 className="mb-1 text-lg font-bold">{h.todoTitle}</h2>
           {todos.length === 0 ? (
-            <p className="text-slate-600">👍 {h.todoEmpty}</p>
+            <p className="flex items-center gap-2 py-2 text-base text-muted"><Icon name="check" className="h-5 w-5 text-ok" />{h.todoEmpty}</p>
           ) : (
             <>
               <TodoList items={todos.slice(0, TODOS_SHOWN)} />
               {todos.length > TODOS_SHOWN && (
                 <details className="group">
-                  <summary className="cursor-pointer list-none pt-2 text-center text-sm font-semibold text-orange-700 group-open:hidden [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none pt-2 text-center text-base font-bold text-brand-deep group-open:hidden [&::-webkit-details-marker]:hidden">
                     {fill(h.todoMore, { n: todos.length - TODOS_SHOWN })} ↓
                   </summary>
-                  <div className="border-t border-slate-100">
+                  <div className="border-t border-line">
                     <TodoList items={todos.slice(TODOS_SHOWN)} />
                   </div>
                 </details>
@@ -354,22 +355,22 @@ export default async function Home() {
       )}
 
       {nextStep ? (
-        <section className="rounded-2xl border border-orange-200 bg-orange-50 p-4">
+        <section className="rounded-2xl border border-brand/20 bg-brand-soft p-4">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-lg font-semibold">🚀 {h.stepsTitle}</h2>
-            <span className="text-sm font-semibold text-orange-800">{fill(h.stepsDone, { n: stepsDone, total: steps.length })}</span>
+            <h2 className="text-lg font-bold">{h.stepsTitle}</h2>
+            <span className="text-sm font-bold text-brand-deep">{fill(h.stepsDone, { n: stepsDone, total: steps.length })}</span>
           </div>
           <div className="mt-2 h-2 rounded-full bg-white">
-            <div className="h-2 rounded-full bg-orange-500" style={{ width: `${(stepsDone / steps.length) * 100}%` }} />
+            <div className="h-2 rounded-full bg-brand" style={{ width: `${(stepsDone / steps.length) * 100}%` }} />
           </div>
           {/* The helper builder: says hello, then where the builder is, and leads to the next step. */}
           <div className="mt-3 flex items-start gap-3">
             <Mascot size={84} className="shrink-0" />
             <div className="min-w-0 flex-1">
-              <p className="relative rounded-2xl rounded-tl-sm bg-white p-3 text-sm text-slate-800 shadow-sm">
+              <p className="relative rounded-2xl rounded-tl-sm bg-white p-3 text-base text-ink shadow-sm">
                 {stepsDone <= 1 ? help.mascotHello : fill(help.mascotNext, { n: stepsDone, total: steps.length, step: nextStep.label })}
               </p>
-              <Link href={nextStep.href} className="mt-2 block rounded-lg bg-orange-600 px-3 py-2.5 text-center font-bold text-white">
+              <Link href={nextStep.href} className="btn-main mt-2 w-full">
                 {help.together}
               </Link>
             </div>
@@ -380,18 +381,18 @@ export default async function Home() {
                 <Link href={s.href} className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-1 py-1 hover:bg-white/70">
                   <span
                     className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold ${
-                      s.done ? "bg-green-600 text-white" : "border-2 border-orange-400 bg-white text-orange-600"
+                      s.done ? "bg-ok text-white" : "border-2 border-brand/50 bg-white text-brand"
                     }`}
                   >
-                    {s.done ? "✓" : ""}
+                    {s.done ? <Icon name="check" className="h-4 w-4" /> : ""}
                   </span>
-                  <span className={`min-w-0 flex-1 ${s.done ? "text-slate-500 line-through" : "font-medium text-slate-900"}`}>{s.label}</span>
+                  <span className={`min-w-0 flex-1 text-base ${s.done ? "text-muted line-through" : "font-semibold text-ink"}`}>{s.label}</span>
                   {s === nextStep && (
-                    <span className="shrink-0 rounded-lg bg-orange-600 px-3 py-1 text-sm font-semibold text-white">{h.stepDo}</span>
+                    <span className="shrink-0 rounded-xl bg-brand px-3 py-1.5 text-sm font-bold text-white">{h.stepDo}</span>
                   )}
                 </Link>
                 {!s.done && (
-                  <Link href={`/dashboard/help/${s.guide}`} className="shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-orange-800 underline">
+                  <Link href={`/dashboard/help/${s.guide}`} className="shrink-0 rounded-lg px-2 py-1 text-sm font-semibold text-brand-deep underline">
                     {help.stepHow}
                   </Link>
                 )}
@@ -402,26 +403,26 @@ export default async function Home() {
       ) : null}
 
       {/* Money in one line: waiting for payment and earned this month. */}
-      <Link href="/dashboard/invoices" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm hover:border-orange-300">
+      <Link href="/dashboard/invoices" className="h-card flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3.5 text-base hover:border-brand/40">
         <span>
-          <span className="text-slate-500">{h.waiting}</span> <b className="whitespace-nowrap">{euro(waitingSum)}</b>
-          {overdue.length > 0 && <span className="ml-1 text-xs text-red-700">· {t.homeOverdue.replace("{n}", String(overdue.length))}</span>}
+          <span className="text-muted">{h.waiting}</span> <b className="whitespace-nowrap">{euro(waitingSum)}</b>
+          {overdue.length > 0 && <span className="ml-1 text-sm font-semibold text-warn">· {t.homeOverdue.replace("{n}", String(overdue.length))}</span>}
         </span>
         <span>
-          <span className="text-slate-500">{h.earned}</span> <b className="whitespace-nowrap text-green-700">{euro(earned)}</b>
+          <span className="text-muted">{h.earned}</span> <b className="whitespace-nowrap text-ok">{euro(earned)}</b>
         </span>
       </Link>
 
       {/* One «＋ Создать» button instead of four: quote, invoice, receipt, job, hours. */}
       <AutoCloseMenu className="relative">
-        <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-xl bg-orange-600 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-orange-700 [&::-webkit-details-marker]:hidden">
+        <summary className="btn-main w-full cursor-pointer list-none [&::-webkit-details-marker]:hidden">
           <Icon name="plus" className="h-5 w-5" />
           {h.create}
         </summary>
-        <div className="absolute inset-x-0 top-full z-20 mt-2 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg sm:grid-cols-5">
+        <div className="absolute inset-x-0 top-full z-20 mt-2 grid grid-cols-2 gap-2 rounded-2xl border border-line bg-white p-2 shadow-lg sm:grid-cols-5">
           {actions.map((a) => (
-            <Link key={a.label} href={a.href} className="flex items-center gap-2 rounded-xl px-3 py-3 font-medium text-slate-800 hover:bg-orange-50">
-              <Icon name={a.icon} className="h-5 w-5 text-orange-600" />
+            <Link key={a.label} href={a.href} className="flex items-center gap-2 rounded-xl px-3 py-3 text-base font-semibold text-ink hover:bg-brand-soft">
+              <Icon name={a.icon} className="h-5 w-5 text-brand" />
               {a.label}
             </Link>
           ))}
@@ -446,25 +447,27 @@ export default async function Home() {
 // One job in «Jobs for you»: a locked card (free plan, first 24 hours) shows only city and trades.
 function JobRow({ job, lang, h, lockedTitle }: { job: ScoredFeedItem; lang: Lang; h: ReturnType<typeof getHomeDict>; lockedTitle: string }) {
   const { title } = feedText(job, lang);
-  const meta = [
-    job.city,
-    job.distance !== null ? fill(h.km, { n: job.distance }) : null,
-    job.trades.map((tr) => tradeLabel(tr, lang)).join(", "),
-    timeAgo(job.added_at, lang),
-  ].filter(Boolean);
+  const where = [job.city, job.distance !== null ? fill(h.km, { n: job.distance }) : null].filter(Boolean).join(" · ");
+  const rest = [job.trades.map((tr) => tradeLabel(tr, lang)).join(", "), timeAgo(job.added_at, lang)].filter(Boolean).join(" · ");
   return (
-    <li className="rounded-xl border border-slate-200 p-3">
-      <p className="font-semibold leading-snug">{job.locked ? `🔒 ${lockedTitle}` : title}</p>
-      <p className="mt-0.5 text-xs text-slate-500">{meta.join(" · ")}</p>
-      <div className="mt-2 flex gap-2">
-        <Link
-          href={`/dashboard/leads/feed#job-${job.id}`}
-          className="flex-1 rounded-lg bg-orange-600 px-3 py-1.5 text-center text-sm font-semibold text-white hover:bg-orange-700"
-        >
+    <li className="rounded-2xl border border-line p-3.5">
+      {where && (
+        <p className="flex items-center gap-1.5 text-sm font-bold text-brand">
+          <Icon name="pin" className="h-4 w-4" />
+          {where}
+        </p>
+      )}
+      <p className="mt-1 text-[17px] font-bold leading-snug">{job.locked ? lockedTitle : title}</p>
+      {rest && <p className="mt-0.5 text-sm text-muted">{rest}</p>}
+      <div className="mt-3 flex gap-2">
+        <Link href={`/dashboard/leads/feed#job-${job.id}`} className="btn-main flex-1 py-3">
           {h.open}
         </Link>
         <form action={hideFeedItem.bind(null, job.id, "")}>
-          <SubmitButton className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm text-slate-600 disabled:opacity-60">{h.hide}</SubmitButton>
+          <SubmitButton className="btn-line h-full px-3.5 text-muted">
+            <Icon name="close" className="h-4 w-4" />
+            {h.hide}
+          </SubmitButton>
         </form>
       </div>
     </li>
@@ -474,14 +477,19 @@ function JobRow({ job, lang, h, lockedTitle }: { job: ScoredFeedItem; lang: Lang
 // Rows of «Нужно сделать»: what, and one button to do it.
 function TodoList({ items }: { items: Todo[] }) {
   return (
-    <ul className="divide-y divide-slate-100">
+    <ul className="divide-y divide-line">
       {items.map((todo) => (
-        <li key={todo.key} className="flex items-center gap-3 py-2.5">
-          <span className="text-xl" aria-hidden>
-            {todo.icon}
+        <li key={todo.key} className="flex items-center gap-3 py-3">
+          <span
+            className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
+              todo.warn ? "bg-warn-soft text-warn" : todo.ok ? "bg-ok-soft text-ok" : "bg-sand text-ink"
+            }`}
+            aria-hidden
+          >
+            <Icon name={todo.icon} className="h-5 w-5" />
           </span>
-          <p className={`min-w-0 flex-1 text-sm ${todo.warn ? "font-medium text-red-700" : "text-slate-800"}`}>{todo.text}</p>
-          <Link href={todo.href} className="shrink-0 rounded-lg border border-orange-600 px-3 py-1.5 text-sm font-semibold text-orange-700 hover:bg-orange-50">
+          <p className={`min-w-0 flex-1 text-base leading-snug ${todo.warn ? "font-semibold text-ink" : "text-ink"}`}>{todo.text}</p>
+          <Link href={todo.href} className="btn-soft shrink-0">
             {todo.button}
           </Link>
         </li>
