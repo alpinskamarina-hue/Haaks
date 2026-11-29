@@ -289,7 +289,6 @@ export default async function Home() {
     <main className="mx-auto max-w-5xl space-y-5 px-4 py-6">
       <div>
         <h1 className="text-2xl font-bold">{firstName ? t.homeHello.replace("{name}", firstName) : t.navHome}</h1>
-        <p className="text-slate-600">{t.homeSubtitle}</p>
       </div>
 
       {!quoteHidden && (
@@ -303,6 +302,59 @@ export default async function Home() {
         />
       )}
 
+      <div className="grid gap-5 lg:grid-cols-2">
+        <section className={card}>
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <h2 className="text-lg font-semibold">🔥 {h.jobsTitle}</h2>
+            {newJobs > 0 && (
+              <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold text-white">{fill(h.jobsNew, { n: newJobs })}</span>
+            )}
+          </div>
+          {topJobs.length === 0 ? (
+            <div className="space-y-3">
+              <p className="text-slate-600">{h.jobsEmpty}</p>
+              <Link href="/dashboard/settings#feed" className="inline-block text-sm font-semibold text-orange-700 underline">
+                ⚙️ {h.jobsSetup}
+              </Link>
+            </div>
+          ) : (
+            <ul className="space-y-3">
+              {topJobs.map((job) => (
+                <JobRow key={job.id} job={job} lang={lang} h={h} lockedTitle={fill(feedDict.lockedTitle, { city: job.city ?? "—" })} />
+              ))}
+            </ul>
+          )}
+          <Link href="/dashboard/leads/feed" className="mt-3 block text-center text-sm font-semibold text-orange-700 hover:underline">
+            {h.jobsAll} →
+          </Link>
+        </section>
+
+        <section className={card}>
+          <h2 className="mb-3 text-lg font-semibold">✅ {h.todoTitle}</h2>
+          {todos.length === 0 ? (
+            <p className="text-slate-600">👍 {h.todoEmpty}</p>
+          ) : (
+            <ul className="divide-y divide-slate-100">
+              {todos.slice(0, 6).map((todo) => (
+                <li key={todo.key} className="flex items-center gap-3 py-2.5">
+                  <span className="text-xl" aria-hidden>
+                    {todo.icon}
+                  </span>
+                  <p className={`min-w-0 flex-1 text-sm ${todo.warn ? "font-medium text-red-700" : "text-slate-800"}`}>{todo.text}</p>
+                  <Link
+                    href={todo.href}
+                    className="shrink-0 rounded-lg border border-orange-600 px-3 py-1.5 text-sm font-semibold text-orange-700 hover:bg-orange-50"
+                  >
+                    {todo.button}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </div>
+
+      {/* Nasim 2026-11-29: jobs and to-dos first; first steps and «Что нового» come after them. */}
       {showWhatsNew && (
         <WhatsNew
           items={[
@@ -377,58 +429,6 @@ export default async function Home() {
           </Link>
         )
       )}
-
-      <div className="grid gap-5 lg:grid-cols-2">
-        <section className={card}>
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold">🔥 {h.jobsTitle}</h2>
-            {newJobs > 0 && (
-              <span className="rounded-full bg-red-600 px-2.5 py-0.5 text-xs font-bold text-white">{fill(h.jobsNew, { n: newJobs })}</span>
-            )}
-          </div>
-          {topJobs.length === 0 ? (
-            <div className="space-y-3">
-              <p className="text-slate-600">{h.jobsEmpty}</p>
-              <Link href="/dashboard/settings#feed" className="inline-block text-sm font-semibold text-orange-700 underline">
-                ⚙️ {h.jobsSetup}
-              </Link>
-            </div>
-          ) : (
-            <ul className="space-y-3">
-              {topJobs.map((job) => (
-                <JobRow key={job.id} job={job} lang={lang} h={h} lockedTitle={fill(feedDict.lockedTitle, { city: job.city ?? "—" })} />
-              ))}
-            </ul>
-          )}
-          <Link href="/dashboard/leads/feed" className="mt-3 block text-center text-sm font-semibold text-orange-700 hover:underline">
-            {h.jobsAll} →
-          </Link>
-        </section>
-
-        <section className={card}>
-          <h2 className="mb-3 text-lg font-semibold">✅ {h.todoTitle}</h2>
-          {todos.length === 0 ? (
-            <p className="text-slate-600">👍 {h.todoEmpty}</p>
-          ) : (
-            <ul className="divide-y divide-slate-100">
-              {todos.slice(0, 6).map((todo) => (
-                <li key={todo.key} className="flex items-center gap-3 py-2.5">
-                  <span className="text-xl" aria-hidden>
-                    {todo.icon}
-                  </span>
-                  <p className={`min-w-0 flex-1 text-sm ${todo.warn ? "font-medium text-red-700" : "text-slate-800"}`}>{todo.text}</p>
-                  <Link
-                    href={todo.href}
-                    className="shrink-0 rounded-lg border border-orange-600 px-3 py-1.5 text-sm font-semibold text-orange-700 hover:bg-orange-50"
-                  >
-                    {todo.button}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      </div>
 
       {near.known && near.firms.length > 0 && <FirmsHomeBlock firms={near.firms} offers={near.offers} o={getFirmOfferDict(lang)} about={getFirmAboutDict(lang).button} />}
 
