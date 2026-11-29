@@ -48,6 +48,7 @@ const icons = {
   helmet: '<path class="a" d="M8 30a16 16 0 0 1 32 0z"/><path d="M5 30h38v4H5z"/><path d="M21 14h6v10h-6z"/>',
   handshake: '<path class="a" d="M5 24a9 9 0 0 1 18 0z"/><path d="M3 24h22"/><path d="M7 28a7 7 0 0 0 14 0"/><path d="M25 24a9 9 0 0 1 18 0z"/><path d="M23 24h22"/><path d="M27 28a7 7 0 0 0 14 0"/><path d="M4 43c1.5-4 5-6 10-6s8.5 2 10 6c1.5-4 5-6 10-6s8.5 2 10 6"/>',
   map: '<path d="M6 12l11-4 14 4 11-4v28l-11 4-14-4-11 4z"/><path d="M17 8v28M31 12v28"/><circle class="s" cx="24" cy="22" r="3"/>',
+  card: '<rect x="5" y="11" width="38" height="26" rx="4"/><path d="M5 19h38"/><rect class="a" x="10" y="27" width="10" height="5" rx="1.5"/>',
   tools: '<path d="M10 38l14-14"/><path class="a" d="M26 22a8 8 0 0 1 11-11l-5 5 1 4 4 1 5-5a8 8 0 0 1-11 11z"/><path d="M8 34l6 6"/>',
 } as const;
 
