@@ -60,6 +60,42 @@ export default async function Home() {
   if (!profile.full_name?.trim() || !profile.phone?.trim()) redirect("/dashboard/onboarding?step=0&edit=1&must=1");
 
   const nearPromise = loadNearFirms(supabase, profile);
+  // Speed (2026-11-29): the smaller home blocks (trips, hours, accountant, «Фраза дня») are asked
+  // at the same time as the main data instead of one after another.
+  const today = dutchToday();
+  const monthStart = `${today.slice(0, 8)}01`;
+  const tripsPromise =
+    Number(today.slice(8)) <= 7
+      ? Promise.all([
+          supabase.from("trips").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("day", addDays(-60)),
+          supabase.from("odometer_readings").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("read_on", monthStart),
+        ])
+      : null;
+  const monday = addDays(-((new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7));
+  const hoursPromise = Promise.all([
+    supabase.from("orders").select("id, title").eq("user_id", user.id).eq("status", "open").order("created_at", { ascending: false }).limit(30),
+    supabase.from("order_hours").select("order_id, work_date, hours").eq("user_id", user.id).gte("work_date", addDays(-28, new Date(`${monday}T12:00:00Z`))),
+  ]);
+  const prevQuarter = recentQuarters(today)[2]!;
+  const vatDue = vatDeadline(prevQuarter);
+  const vatLeft = daysBetween(today, vatDue);
+  const accountantPromise = Promise.all([
+    supabase.from("accountant_questions").select("id", { count: "exact", head: true }).eq("user_id", user.id).is("answered_at", null),
+    vatLeft >= 0 && vatLeft <= 21
+      ? Promise.all([
+          supabase.from("accountant_shares").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("quarter", prevQuarter.key),
+          supabase.from("invoices").select("id", { count: "exact", head: true }).eq("user_id", user.id).neq("status", "draft").gte("invoice_date", prevQuarter.start).lt("invoice_date", prevQuarter.end),
+        ])
+      : Promise.resolve(null),
+  ]);
+  const cookieStore = await cookies();
+  const quoteHidden = cookieStore.get(QUOTE_COOKIE)?.value === today;
+  const likesPromise = quoteHidden
+    ? Promise.resolve([{ data: null }, { data: 0 }] as const)
+    : Promise.all([
+        supabase.from("quote_likes").select("day").eq("user_id", user.id).eq("day", today).maybeSingle(),
+        supabase.rpc("quote_like_count", { p_day: today }),
+      ]);
   const extra = profile as typeof profile & { feed_seen_at?: string | null; telegram_chat_id?: number | null };
   const [{ data: quoteRows }, { data: invoiceRows }, { data: docs }, { data: current }, feed, { count: pushCount }, { count: worksCount }] =
     await Promise.all([
@@ -87,7 +123,6 @@ export default async function Home() {
   const quotes = quoteRows ?? [];
   const invoices = invoiceRows ?? [];
   const unpaid = invoices.filter((i) => i.status === "sent");
-  const today = dutchToday();
   const overdue = unpaid.filter((i) => i.due_date && i.due_date < today);
   const firstName = profile.full_name?.split(" ")[0];
   const w = getWorkerDict(lang);
@@ -158,12 +193,8 @@ export default async function Home() {
   }
 
   // Trips: early in the month, ask for the odometer reading (only builders who log trips).
-  if (Number(today.slice(8)) <= 7) {
-    const monthStart = `${today.slice(0, 8)}01`;
-    const [{ count: tripCount }, { count: odoCount }] = await Promise.all([
-      supabase.from("trips").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("day", addDays(-60)),
-      supabase.from("odometer_readings").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("read_on", monthStart),
-    ]);
+  if (tripsPromise) {
+    const [{ count: tripCount }, { count: odoCount }] = await tripsPromise;
     if (tripCount && !odoCount) {
       todos.push({ key: "odometer", icon: "car", text: getTripsDict(lang).todoOdo, href: "/dashboard/trips", button: h.open });
     }
@@ -171,11 +202,7 @@ export default async function Home() {
 
   // Hours (Nasim 2026-11-08): log today's hours from home. Open orders, the current one first, then
   // the ones with hours lately; at the end of the week a to-do if a job with recent hours has none yet.
-  const monday = addDays(-((new Date(`${today}T12:00:00Z`).getUTCDay() + 6) % 7));
-  const [{ data: openOrders }, { data: recentHours }] = await Promise.all([
-    supabase.from("orders").select("id, title").eq("user_id", user.id).eq("status", "open").order("created_at", { ascending: false }).limit(30),
-    supabase.from("order_hours").select("order_id, work_date, hours").eq("user_id", user.id).gte("work_date", addDays(-28, new Date(`${monday}T12:00:00Z`))),
-  ]);
+  const [{ data: openOrders }, { data: recentHours }] = await hoursPromise;
   const lastWorked = new Map<string, string>();
   for (const r of recentHours ?? []) if ((lastWorked.get(r.order_id) ?? "") < r.work_date) lastWorked.set(r.order_id, r.work_date);
   const hourOrders = (openOrders ?? [])
@@ -192,18 +219,10 @@ export default async function Home() {
   // Accountant: unanswered questions, and the btw deadline of the last quarter (3 weeks before).
   {
     const ac = getAccountantDict(lang);
-    const prev = recentQuarters(today)[2]!;
-    const deadline = vatDeadline(prev);
-    const left = daysBetween(today, deadline);
-    const [{ count: openQuestions }, due] = await Promise.all([
-      supabase.from("accountant_questions").select("id", { count: "exact", head: true }).eq("user_id", user.id).is("answered_at", null),
-      left >= 0 && left <= 21
-        ? Promise.all([
-            supabase.from("accountant_shares").select("id", { count: "exact", head: true }).eq("user_id", user.id).eq("quarter", prev.key),
-            supabase.from("invoices").select("id", { count: "exact", head: true }).eq("user_id", user.id).neq("status", "draft").gte("invoice_date", prev.start).lt("invoice_date", prev.end),
-          ])
-        : Promise.resolve(null),
-    ]);
+    const prev = prevQuarter;
+    const deadline = vatDue;
+    const left = vatLeft;
+    const [{ count: openQuestions }, due] = await accountantPromise;
     if (openQuestions) {
       todos.unshift({ key: "acc-questions", icon: "help", text: `${ac.questionsTitle.replace(/^❓\s*/, "")} · ${openQuestions}`, href: "/dashboard/accountant#vragen", button: ac.send, warn: true });
     }
@@ -257,18 +276,12 @@ export default async function Home() {
 
   // «Фраза дня»: unless the builder closed it today.
 
-  const quoteHidden = (await cookies()).get(QUOTE_COOKIE)?.value === today;
   // «Что нового»: for accounts made before the update, for 14 days, until «Понятно».
   const showWhatsNew =
     (user.created_at ?? "") < WHATS_NEW_VERSION &&
     today < addDays(14, new Date(`${WHATS_NEW_VERSION}T12:00:00Z`)) &&
-    (await cookies()).get(WHATS_NEW_COOKIE)?.value !== WHATS_NEW_VERSION;
-  const [{ data: myLike }, { data: likeCount }] = quoteHidden
-    ? [{ data: null }, { data: 0 }]
-    : await Promise.all([
-        supabase.from("quote_likes").select("day").eq("user_id", user.id).eq("day", today).maybeSingle(),
-        supabase.rpc("quote_like_count", { p_day: today }),
-      ]);
+    cookieStore.get(WHATS_NEW_COOKIE)?.value !== WHATS_NEW_VERSION;
+  const [{ data: myLike }, { data: likeCount }] = await likesPromise;
   const quoteDayLabel = new Intl.DateTimeFormat(LOCALES[lang], { weekday: "short", day: "numeric", month: "long", timeZone: "UTC" }).format(
     new Date(`${today}T12:00:00Z`),
   );
