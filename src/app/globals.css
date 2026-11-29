@@ -183,6 +183,21 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Own icons: the orange detail (white on orange buttons). */
+.hi .a {
+  fill: var(--icon-accent, #e8590c);
+}
+.hi .s {
+  fill: var(--icon-accent, #e8590c);
+  stroke: none;
+}
+.btn-main,
+.bg-orange-600,
+.bg-orange-500,
+.bg-brand {
+  --icon-accent: #fff;
+}
+
 @layer components {
   /* White card on the sand background. */
   .h-card {

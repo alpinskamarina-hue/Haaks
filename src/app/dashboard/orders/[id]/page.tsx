@@ -29,6 +29,7 @@ import { siteUrl } from "@/lib/lang";
 import { groupByWeek, hoursMessage, isoWeek, type HourApproval, type HourRow } from "@/lib/hours";
 import { getHoursDict } from "@/lib/hours-i18n";
 import { dutchToday } from "@/lib/quotes";
+import { Icon } from "@/components/icons";
 
 const LOCALES = { pl: "pl-PL", ro: "ro-RO", uk: "uk-UA", ru: "ru-RU", tr: "tr-TR", en: "en-GB", nl: "nl-NL" } as const;
 
@@ -182,7 +183,7 @@ export default async function OrderPage({
             <span className="flex flex-col items-center rounded-lg border border-slate-200 px-1 py-2 text-slate-300"><span className="text-lg">🧭</span>{p.route}</span>
           )}
           <Link href={`/dashboard/quotes/new?order=${order.id}`} className="flex flex-col items-center rounded-lg border border-slate-300 px-1 py-2">
-            <span className="text-lg">📝</span>{p.quote}
+            <Icon name="edit" className="h-6 w-6" />{p.quote}
           </Link>
           <Link href={`/dashboard/invoices/new?order=${order.id}`} className="flex flex-col items-center rounded-lg border border-slate-300 px-1 py-2">
             <span className="text-lg">🧾</span>{p.invoice}
@@ -751,19 +752,19 @@ export default async function OrderPage({
 
       <div className="sticky bottom-[calc(72px+env(safe-area-inset-bottom))] z-10 grid grid-cols-4 gap-1 rounded-2xl border border-slate-200 bg-white/95 p-1.5 text-center text-xs font-semibold shadow-lg backdrop-blur lg:bottom-4">
         <Link href="?tab=docs#receipt" className="flex flex-col items-center rounded-xl py-1.5 active:bg-slate-100">
-          <span className="text-lg">📷</span>
+          <Icon name="camera" className="h-6 w-6" />
           {p.receipt}
         </Link>
         <Link href="?tab=photos#add" className="flex flex-col items-center rounded-xl py-1.5 active:bg-slate-100">
-          <span className="text-lg">📸</span>
+          <Icon name="image" className="h-6 w-6" />
           {p.photo}
         </Link>
         <Link href="?tab=notes#add" className="flex flex-col items-center rounded-xl py-1.5 active:bg-slate-100">
-          <span className="text-lg">📝</span>
+          <Icon name="edit" className="h-6 w-6" />
           {p.note}
         </Link>
         <Link href="/dashboard/trips?add=1" className="flex flex-col items-center rounded-xl py-1.5 active:bg-slate-100">
-          <span className="text-lg">🚗</span>
+          <Icon name="car" className="h-6 w-6" />
           {p.trip}
         </Link>
       </div>

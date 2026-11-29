@@ -8,6 +8,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { InvoiceEditor } from "@/components/InvoiceEditor";
 import { InvoiceStatusBadge } from "@/components/InvoiceStatusBadge";
+import { Sticker } from "@/components/Sticker";
 import { SendInvoice } from "@/components/SendInvoice";
 import { invoiceEmail, invoiceSubject, nextSendKind } from "@/lib/invoice-messages";
 import { invoiceTotals, type Invoice } from "@/lib/invoices";
@@ -154,7 +155,10 @@ export default async function InvoicePage({
           {closed ? (
             <span className="rounded-full bg-slate-200 px-2 py-0.5 text-xs font-medium text-slate-700">{invoice.credit_for ? iv.badgeCredit : iv.badgeCancelled}</span>
           ) : (
-            <InvoiceStatusBadge status={invoice.status} t={t} />
+            <div className="flex flex-col items-end gap-2">
+              <InvoiceStatusBadge status={invoice.status} t={t} />
+              {invoice.status === "paid" && <Sticker name="paid" size={64} />}
+            </div>
           )}
         </div>
         {invoice.status !== "draft" && (

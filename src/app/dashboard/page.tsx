@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/icons";
+import { Sticker, type StickerName } from "@/components/Sticker";
 import { Mascot } from "@/components/Mascot";
 import { WhatsNew } from "@/components/WhatsNew";
 import { WHATS_NEW_COOKIE, WHATS_NEW_VERSION } from "@/lib/whats-new";
@@ -47,7 +48,7 @@ const card = "h-card p-4 sm:p-5";
 const KIND_ORDER: ScoredFeedItem["kind"][] = ["private", "business", "permit", "tender"];
 
 // Style «Каска»: line icons instead of emoji; tone colours the icon tile (attention, done, neutral).
-type Todo = { key: string; icon: IconName; text: string; href: string; button: string; warn?: boolean; ok?: boolean };
+type Todo = { key: string; icon: IconName; sticker?: StickerName; text: string; href: string; button: string; warn?: boolean; ok?: boolean };
 
 // Home: jobs for you and what needs doing today, then the rest of the work.
 export default async function Home() {
@@ -121,7 +122,7 @@ export default async function Home() {
   }
   for (const q of quotes) {
     if (q.status === "accepted" && !invoicedQuotes.has(q.id) && q.accepted_at && daysSince(q.accepted_at) <= 60) {
-      todos.push({ key: `acc-${q.id}`, icon: "check", ok: true, text: fill(h.todoAccepted, { client: clientOf(q.client_name) }), href: `/dashboard/quotes/${q.id}`, button: h.todoInvoice });
+      todos.push({ key: `acc-${q.id}`, icon: "check", sticker: "akkoord", ok: true, text: fill(h.todoAccepted, { client: clientOf(q.client_name) }), href: `/dashboard/quotes/${q.id}`, button: h.todoInvoice });
     }
   }
   for (const q of quotes) {
@@ -148,6 +149,7 @@ export default async function Home() {
     todos.push({
       key: `doc-${d.id}`,
       icon: "passport",
+      sticker: "expiring",
       text: status === "kvk_old" ? h.todoKvkOld : fill(status === "expired" ? h.todoExpired : h.todoExpires, { doc, date }),
       href: "/dashboard/passport",
       button: h.todoRenew,
@@ -302,7 +304,10 @@ export default async function Home() {
           </div>
           {topJobs.length === 0 ? (
             <div className="space-y-3">
-              <p className="text-base text-muted">{h.jobsEmpty}</p>
+              <div className="flex items-center gap-3">
+                <Sticker name="noJobs" size={72} />
+                <p className="text-base text-muted">{h.jobsEmpty}</p>
+              </div>
               <Link href="/dashboard/settings#feed" className="btn-soft">
                 {h.jobsSetup}
               </Link>
@@ -322,7 +327,7 @@ export default async function Home() {
         <section className={card}>
           <h2 className="mb-1 text-lg font-bold">{h.todoTitle}</h2>
           {todos.length === 0 ? (
-            <p className="flex items-center gap-2 py-2 text-base text-muted"><Icon name="check" className="h-5 w-5 text-ok" />{h.todoEmpty}</p>
+            <p className="flex items-center gap-3 py-2 text-base text-muted"><Sticker name="allDone" size={72} />{h.todoEmpty}</p>
           ) : (
             <>
               <TodoList items={todos.slice(0, TODOS_SHOWN)} />
@@ -480,6 +485,9 @@ function TodoList({ items }: { items: Todo[] }) {
     <ul className="divide-y divide-line">
       {items.map((todo) => (
         <li key={todo.key} className="flex items-center gap-3 py-3">
+          {todo.sticker ? (
+            <Sticker name={todo.sticker} size={40} className="rounded-xl" />
+          ) : (
           <span
             className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
               todo.warn ? "bg-warn-soft text-warn" : todo.ok ? "bg-ok-soft text-ok" : "bg-sand text-ink"
@@ -488,6 +496,7 @@ function TodoList({ items }: { items: Todo[] }) {
           >
             <Icon name={todo.icon} className="h-5 w-5" />
           </span>
+          )}
           <p className={`min-w-0 flex-1 text-base leading-snug ${todo.warn ? "font-semibold text-ink" : "text-ink"}`}>{todo.text}</p>
           <Link href={todo.href} className="btn-soft shrink-0">
             {todo.button}

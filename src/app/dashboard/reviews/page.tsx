@@ -8,6 +8,7 @@ import { ReviewCard } from "@/components/ReviewCard";
 import { ratingSummary, type Review } from "@/lib/reviews";
 import { getReviewsDict } from "@/lib/reviews-i18n";
 import { loadWorkspace } from "@/lib/workspace";
+import { Sticker } from "@/components/Sticker";
 
 const card = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
 
@@ -42,7 +43,7 @@ export default async function ReviewsPage() {
         <h2 className="mb-3 text-lg font-semibold">
           {r.received} · {received.length}
         </h2>
-        {received.length === 0 && <p className="text-slate-600">{r.none}</p>}
+        {received.length === 0 && <p className="flex items-center gap-3 text-slate-600"><Sticker name="review" size={64} />{r.none}</p>}
         <div className="space-y-3">
           {received.map((x) => (
             <div key={x.id} id={`review-${x.id}`}>
