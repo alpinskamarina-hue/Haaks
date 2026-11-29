@@ -19,7 +19,7 @@ export default async function OndernemerPage() {
       <PassportTabs active="business" lang={lang} userId={user.id} token={profile.passport_token} username={(profile as { username?: string | null }).username} />
 
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="text-xl font-bold">💼 {d.title}</h2>
+        <h2 className="text-xl font-bold">{d.title}</h2>
         <p className="mt-2 text-sm text-slate-600">{d.intro}</p>
         <div className="mt-4 flex items-center gap-3">
           <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-100">

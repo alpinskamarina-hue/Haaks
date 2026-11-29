@@ -36,7 +36,7 @@ export function StaffWorkCard({ messageId, view, d }: { messageId: string; view:
 
   return (
     <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm">
-      <p className="font-semibold">🛠 {d.title}: {view.title}</p>
+      <p className="font-semibold">{d.title}: {view.title}</p>
       {view.meta && <p className="text-xs text-slate-500">{view.meta}</p>}
       {view.description && <p className="mt-1 text-slate-700">{view.description}</p>}
       {view.orderTitle && (
@@ -68,7 +68,7 @@ export function StaffWorkCard({ messageId, view, d }: { messageId: string; view:
         </button>
       )}
       {error && <p className="mt-2 text-xs text-red-700">{d.failed}</p>}
-      {!href && <p className="mt-2 text-xs text-slate-500">🔒 {d.note}</p>}
+      {!href && <p className="mt-2 text-xs text-slate-500">{d.note}</p>}
     </div>
   );
 }

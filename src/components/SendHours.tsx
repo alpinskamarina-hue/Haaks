@@ -17,7 +17,7 @@ export function SendHours({ message, subject, labels, lang }: { message: string;
         href={`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`}
         className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white"
       >
-        ✉ E-mail
+        E-mail
       </a>
       <button type="button" onClick={copy} className="rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">
         {copied ? `✓ ${labels.copied}` : `⧉ ${labels.copy}`}

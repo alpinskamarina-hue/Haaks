@@ -66,7 +66,7 @@ export function OdometerForm({ d, userId, today }: { d: TripsDict; userId: strin
       </div>
       <label className="block cursor-pointer text-sm text-slate-600">
         <input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-        <span className="inline-block rounded-lg border border-slate-300 px-3 py-2">📷 {file ? file.name.slice(0, 24) : d.odoPhoto}</span>
+        <span className="inline-block rounded-lg border border-slate-300 px-3 py-2">{file ? file.name.slice(0, 24) : d.odoPhoto}</span>
       </label>
       {error && <p className="text-sm text-red-700">{d.failed}</p>}
       <div className="flex gap-2">

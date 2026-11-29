@@ -23,7 +23,7 @@ export function SendReview({
         href={`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`}
         className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white"
       >
-        ✉ {labels.email}
+        {labels.email}
       </a>
       <button
         type="button"

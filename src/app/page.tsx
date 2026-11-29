@@ -65,7 +65,7 @@ export default async function Home({
 
       <main>
         <section className="relative isolate overflow-hidden bg-slate-950 text-white">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_45%,rgba(234,88,12,.45),transparent_55%),radial-gradient(circle_at_10%_0%,rgba(30,64,175,.35),transparent_45%)]" />
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_45%,rgba(232,89,12,.40),transparent_55%),radial-gradient(circle_at_10%_0%,rgba(232,89,12,.12),transparent_45%)]" />
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.05)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
           <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pb-10 pt-12 sm:pt-16 lg:grid-cols-[1fr_540px] lg:gap-4 lg:py-20">
             <div>

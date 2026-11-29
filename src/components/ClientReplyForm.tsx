@@ -21,7 +21,7 @@ export function ClientReplyForm({
     return (
       <div>
         <button type="button" onClick={() => setOpen(true)} className="w-full rounded-xl bg-orange-600 px-4 py-2.5 font-semibold text-white">
-          🙋 {t.reply}
+          {t.reply}
         </button>
         <p className="mt-1 text-xs text-slate-500">{t.replyHint}</p>
         {quotaLine && <p className="mt-1 text-xs font-medium text-orange-800">{quotaLine}</p>}

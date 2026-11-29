@@ -16,7 +16,7 @@ export function HelpButton({ label, variant }: { label: string; variant: "round"
   if (variant === "line")
     return (
       <Link href={href} className="flex items-center gap-2 text-sm text-slate-600">
-        ❓ {label}
+        {label}
       </Link>
     );
   return (

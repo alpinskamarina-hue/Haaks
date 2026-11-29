@@ -155,7 +155,7 @@ export function ClientRequestForm({ t, lang }: { t: ClientDict; lang: "nl" | "en
       </div>
       <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
-      <p className="pt-3 text-sm text-slate-600">🔒 {t.privacy}</p>
+      <p className="pt-3 text-sm text-slate-600">{t.privacy}</p>
       {error && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
       <button
         type="submit"

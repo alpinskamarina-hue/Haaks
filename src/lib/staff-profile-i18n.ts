@@ -47,37 +47,37 @@ const PROFILE: Record<Lang, StaffProfileDict> = {
 
 const FILL: Record<Lang, StaffFillDict> = {
   ru: {
-    button: "🎤 Заполнить голосом с сотрудником",
+    button: "Заполнить голосом с сотрудником",
     hint: "Расскажите о себе голосом или текстом, сотрудник сам заполнит профиль. 3 дня Ultra бесплатно, без карты.",
     greeting: "Здравствуйте! Я {name}, ваш цифровой сотрудник. Давайте заполним ваш профиль. Нажмите 🎤 и расскажите о себе своими словами: как вас зовут, телефон, кем работаете и сколько лет, в каком городе живёте и как далеко готовы ездить, какие языки знаете. Если есть KvK, BTW-номер и IBAN, скажите и их. Я всё подготовлю, а вы проверите и нажмёте «Сохранить».",
   },
   uk: {
-    button: "🎤 Заповнити голосом із співробітником",
+    button: "Заповнити голосом із співробітником",
     hint: "Розкажіть про себе голосом або текстом, співробітник сам заповнить профіль. 3 дні Ultra безкоштовно, без картки.",
     greeting: "Вітаю! Я {name}, ваш цифровий співробітник. Давайте заповнимо ваш профіль. Натисніть 🎤 і розкажіть про себе своїми словами: як вас звати, телефон, ким працюєте і скільки років, у якому місті живете і як далеко готові їздити, які мови знаєте. Якщо є KvK, BTW-номер та IBAN, скажіть і їх. Я все підготую, а ви перевірите й натиснете «Зберегти».",
   },
   pl: {
-    button: "🎤 Wypełnij głosem z asystentem",
+    button: "Wypełnij głosem z asystentem",
     hint: "Opowiedz o sobie głosem lub tekstem, asystent sam wypełni profil. 3 dni Ultra za darmo, bez karty.",
     greeting: "Dzień dobry! Jestem {name}, twój cyfrowy asystent. Wypełnijmy twój profil. Naciśnij 🎤 i opowiedz o sobie własnymi słowami: imię i nazwisko, telefon, czym się zajmujesz i od ilu lat, w jakim mieście mieszkasz i jak daleko możesz dojeżdżać, jakie znasz języki. Jeśli masz KvK, numer BTW i IBAN, podaj je też. Wszystko przygotuję, a ty sprawdzisz i naciśniesz «Zapisz».",
   },
   ro: {
-    button: "🎤 Completează vocal cu asistentul",
+    button: "Completează vocal cu asistentul",
     hint: "Spune despre tine vocal sau în scris, asistentul completează singur profilul. 3 zile Ultra gratuit, fără card.",
     greeting: "Bună! Sunt {name}, asistentul tău digital. Hai să completăm profilul. Apasă 🎤 și spune despre tine cu cuvintele tale: nume, telefon, ce meserie ai și de câți ani, în ce oraș locuiești și cât de departe poți merge, ce limbi vorbești. Dacă ai KvK, număr BTW și IBAN, spune-le și pe ele. Pregătesc totul, iar tu verifici și apeși «Salvează».",
   },
   tr: {
-    button: "🎤 Asistanla sesli doldur",
+    button: "Asistanla sesli doldur",
     hint: "Kendinizi sesli ya da yazılı anlatın, asistan profili kendisi doldurur. 3 gün Ultra ücretsiz, kart gerekmez.",
     greeting: "Merhaba! Ben {name}, dijital asistanınız. Profilinizi birlikte dolduralım. 🎤'a basın ve kendinizi anlatın: adınız, telefonunuz, mesleğiniz ve kaç yıldır yaptığınız, hangi şehirde yaşadığınız ve ne kadar uzağa gidebileceğiniz, hangi dilleri bildiğiniz. KvK, BTW numarası ve IBAN varsa onları da söyleyin. Ben her şeyi hazırlarım, siz kontrol edip «Kaydet»e basarsınız.",
   },
   en: {
-    button: "🎤 Fill in by voice with your assistant",
+    button: "Fill in by voice with your assistant",
     hint: "Tell about yourself by voice or text and the assistant fills in your profile. 3 days of Ultra free, no card.",
     greeting: "Hello! I'm {name}, your digital assistant. Let's fill in your profile. Tap 🎤 and tell me about yourself in your own words: your name, phone, your trade and for how many years, the town you live in and how far you travel, which languages you speak. If you have a KvK, BTW number and IBAN, tell me those too. I'll prepare everything; you check it and tap «Save».",
   },
   nl: {
-    button: "🎤 Invullen met je assistent, met je stem",
+    button: "Invullen met je assistent, met je stem",
     hint: "Vertel over jezelf met je stem of in tekst; de assistent vult je profiel in. 3 dagen Ultra gratis, zonder kaart.",
     greeting: "Hallo! Ik ben {name}, je digitale assistent. Laten we je profiel invullen. Tik op 🎤 en vertel over jezelf: je naam, telefoon, je vak en hoeveel jaar, waar je woont en hoe ver je wilt reizen, welke talen je spreekt. Heb je een KvK, btw-nummer en IBAN, noem die ook. Ik zet alles klaar; jij controleert het en tikt op «Opslaan».",
   },

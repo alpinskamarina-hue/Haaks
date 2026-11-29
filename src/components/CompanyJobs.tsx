@@ -101,7 +101,7 @@ export function CompanyJobRow({
             replies?.total ? "bg-orange-600 text-white" : "bg-slate-100 text-slate-600"
           }`}
         >
-          👷 {replies?.total ? fill(t.replies, { n: replies.total }) : t.repliesNone}
+          {replies?.total ? fill(t.replies, { n: replies.total }) : t.repliesNone}
           {!!replies?.fresh && <span className="rounded-full bg-white px-1.5 text-xs text-orange-700">+{replies.fresh}</span>}
         </Link>
       )}

@@ -158,15 +158,15 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
           <div className="mt-4 space-y-2 text-sm">
             {betterTitle && (
               <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-blue-900">
-                💡 {l.adTitle} <b>«{betterTitle}»</b>
+                {l.adTitle} <b>«{betterTitle}»</b>
                 <form action={setQuoteTitle.bind(null, quote.id, betterTitle)} className="mt-2">
                   <button className="rounded-lg bg-blue-700 px-3 py-1.5 font-semibold text-white">{l.useTitle}</button>
                 </form>
               </div>
             )}
-            {!quote.client_name && <p className="rounded-xl border border-orange-200 bg-orange-50 p-3 text-orange-900">👤 {l.needClient}</p>}
+            {!quote.client_name && <p className="rounded-xl border border-orange-200 bg-orange-50 p-3 text-orange-900">{l.needClient}</p>}
             {total < LOW_QUOTE_TOTAL && (
-              <p className="rounded-xl border border-orange-200 bg-orange-50 p-3 text-orange-900">⚠️ {fill(l.lowPrice, { sum: euro(total) })}</p>
+              <p className="rounded-xl border border-orange-200 bg-orange-50 p-3 text-orange-900">{fill(l.lowPrice, { sum: euro(total) })}</p>
             )}
           </div>
         )}
@@ -251,7 +251,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
 
       {quote.ai_notes.length > 0 && (
         <section className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
-          <h2 className="mb-2 font-semibold">⚠ {t.aiNotesTitle}</h2>
+          <h2 className="mb-2 font-semibold">{t.aiNotesTitle}</h2>
           <p className="mb-2 text-sm">{t.aiPriceWarning}</p>
           <ul className="list-disc space-y-1 pl-5 text-sm">
             {quote.ai_notes.map((n, i) => (

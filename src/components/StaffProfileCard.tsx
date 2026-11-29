@@ -16,7 +16,7 @@ export function StaffProfileCard({ messageId, rows, done, d }: { messageId: stri
 
   return (
     <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm">
-      <p className="font-semibold">👤 {d.title}</p>
+      <p className="font-semibold">{d.title}</p>
       <ul className="mt-2 space-y-1.5">
         {rows.map((r) => (
           <li key={r.label}>
@@ -54,7 +54,7 @@ export function StaffProfileCard({ messageId, rows, done, d }: { messageId: stri
         </button>
       )}
       {error && <p className="mt-2 text-xs text-red-700">{d.failed}</p>}
-      {!saved && <p className="mt-2 text-xs text-slate-500">🔒 {d.note}</p>}
+      {!saved && <p className="mt-2 text-xs text-slate-500">{d.note}</p>}
     </div>
   );
 }

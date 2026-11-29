@@ -83,7 +83,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
   return (
     <main className="mx-auto max-w-2xl space-y-4 px-4 py-6">
       <div className="flex items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">🚗 {d.title}</h1>
+        <h1 className="text-2xl font-bold">{d.title}</h1>
         <div className="flex items-center gap-1 text-sm">
           <Link href={`/dashboard/trips?m=${prevMonth}`} className="rounded-full border border-slate-200 bg-white px-2.5 py-1" aria-label="‹">
             ‹
@@ -180,14 +180,14 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
             { label: d.odoEnd, r: odo.to && odo.to.id !== odo.from?.id ? odo.to : null },
           ].map(({ label, r }) => (
             <div key={label} className={`rounded-xl px-3 py-2 ${r ? "bg-slate-900 text-white" : "border-2 border-dashed border-slate-300 text-slate-400"}`}>
-              <p className="text-[11px] opacity-80">
+              <p className="text-xs opacity-80">
                 {label}
                 {r ? ` · ${r.read_on.split("-").reverse().join(".")}` : ""}
               </p>
               <p className="font-mono text-lg font-bold tracking-wider">{r ? new Intl.NumberFormat("nl-NL").format(r.km) : "—"}</p>
               {r && (
                 <form action={deleteOdometer.bind(null, r.id)}>
-                  <ConfirmButton message={d.delConfirm} className="text-[11px] text-slate-400 underline">
+                  <ConfirmButton message={d.delConfirm} className="text-xs text-slate-400 underline">
                     ✕
                   </ConfirmButton>
                 </form>
@@ -206,7 +206,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
             <div className="bg-orange-500" style={{ width: `${Math.min(100, (workKm / odo.km) * 100)}%` }} />
           </div>
           <p className="flex justify-between text-sm">
-            <span>🟧 {d.work}</span>
+            <span>{d.work}</span>
             <b>{fmtKm(workKm)} km</b>
           </p>
           <p className="flex justify-between text-sm">
@@ -241,7 +241,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
       {home && (
         <details className="text-sm text-slate-600">
           <summary className="cursor-pointer">
-            🏠 {d.homeTitle}: {home.label}
+            {d.homeTitle}: {home.label}
           </summary>
           <form action={saveTripHome} className="mt-2 flex gap-2">
             <input name="address" defaultValue={p.trip_home ?? ""} placeholder={d.addressPh} className="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-2" />

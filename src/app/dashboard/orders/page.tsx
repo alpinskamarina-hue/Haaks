@@ -68,7 +68,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
             href={showReceipt ? `?tab=${tab}` : `?tab=${tab}&receipt=1#receipt`}
             className={`rounded-lg border px-3 py-2 font-semibold ${showReceipt ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white"}`}
           >
-            📷 {p.receipt}
+            {p.receipt}
           </Link>
           <Link href={showNew ? `?tab=${tab}` : `?tab=${tab}&new=1#new`} className="rounded-lg bg-orange-600 px-3 py-2 font-semibold text-white">
             + {p.newOrder}

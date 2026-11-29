@@ -88,7 +88,7 @@ const ru: Dict = {
   strong: "Хорошо: заказчик видит это в вашем паспорте.",
   weak: "Пока мало признаков. Блок в паспорте появится, когда их будет {min} или больше.",
   fix: "Исправить",
-  shown: "👁 Заказчик видит только выполненные признаки, без имён клиентов и сумм.",
+  shown: "Заказчик видит только выполненные признаки, без имён клиентов и сумм.",
   hidden: "Блок пока не показывается заказчикам.",
   why: "Почему это важно",
   whyText:
@@ -118,7 +118,7 @@ const DICTS: Record<Lang, Dict> = {
     strong: "Добре: замовник бачить це у вашому паспорті.",
     weak: "Поки замало ознак. Блок у паспорті з'явиться, коли їх буде {min} або більше.",
     fix: "Виправити",
-    shown: "👁 Замовник бачить лише виконані ознаки, без імен клієнтів і сум.",
+    shown: "Замовник бачить лише виконані ознаки, без імен клієнтів і сум.",
     hidden: "Блок поки не показується замовникам.",
     why: "Чому це важливо",
     whyText:
@@ -145,7 +145,7 @@ const DICTS: Record<Lang, Dict> = {
     strong: "Dobrze: klient widzi to w twoim paszporcie.",
     weak: "Na razie za mało oznak. Blok w paszporcie pojawi się przy {min} lub więcej.",
     fix: "Popraw",
-    shown: "👁 Klient widzi tylko spełnione oznaki, bez nazw klientów i kwot.",
+    shown: "Klient widzi tylko spełnione oznaki, bez nazw klientów i kwot.",
     hidden: "Blok nie jest jeszcze pokazywany klientom.",
     why: "Dlaczego to ważne",
     whyText:
@@ -172,7 +172,7 @@ const DICTS: Record<Lang, Dict> = {
     strong: "Bine: clientul vede asta în pașaportul tău.",
     weak: "Încă prea puține semne. Blocul apare în pașaport de la {min} în sus.",
     fix: "Repară",
-    shown: "👁 Clientul vede doar semnele îndeplinite, fără nume de clienți și sume.",
+    shown: "Clientul vede doar semnele îndeplinite, fără nume de clienți și sume.",
     hidden: "Blocul nu este încă arătat clienților.",
     why: "De ce contează",
     whyText:
@@ -199,7 +199,7 @@ const DICTS: Record<Lang, Dict> = {
     strong: "Güzel: müşteri bunu pasaportunuzda görüyor.",
     weak: "Henüz az işaret var. Pasaporttaki blok {min} veya daha fazla olunca görünür.",
     fix: "Düzelt",
-    shown: "👁 Müşteri yalnızca tamamlanan işaretleri görür, müşteri adı ve tutar olmadan.",
+    shown: "Müşteri yalnızca tamamlanan işaretleri görür, müşteri adı ve tutar olmadan.",
     hidden: "Blok henüz müşterilere gösterilmiyor.",
     why: "Neden önemli",
     whyText:
@@ -226,7 +226,7 @@ const DICTS: Record<Lang, Dict> = {
     strong: "Good: clients see this in your passport.",
     weak: "Not enough signs yet. The passport block appears at {min} or more.",
     fix: "Fix",
-    shown: "👁 Clients only see the signs you meet, without client names or amounts.",
+    shown: "Clients only see the signs you meet, without client names or amounts.",
     hidden: "The block is not shown to clients yet.",
     why: "Why it matters",
     whyText:
@@ -253,7 +253,7 @@ const DICTS: Record<Lang, Dict> = {
     strong: "Goed: opdrachtgevers zien dit in je paspoort.",
     weak: "Nog te weinig kenmerken. Het blok verschijnt in je paspoort vanaf {min}.",
     fix: "Verbeteren",
-    shown: "👁 Opdrachtgevers zien alleen de kenmerken die kloppen, zonder klantnamen of bedragen.",
+    shown: "Opdrachtgevers zien alleen de kenmerken die kloppen, zonder klantnamen of bedragen.",
     hidden: "Het blok wordt nog niet aan opdrachtgevers getoond.",
     why: "Waarom dit telt",
     whyText:

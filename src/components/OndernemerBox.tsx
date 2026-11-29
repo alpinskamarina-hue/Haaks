@@ -5,7 +5,7 @@ export function OndernemerBox({ signs, title, lines, href }: { signs: SignResult
   return (
     <details className="mt-2 rounded-lg border border-green-200 bg-green-50/70 px-3 py-2 text-sm">
       <summary className="cursor-pointer font-semibold text-green-900">
-        💼 {title} · {signs.length}/{SIGNS.length} ✓
+        {title} · {signs.length}/{SIGNS.length} ✓
       </summary>
       <ul className="mt-2 space-y-1 text-slate-700">
         {signs.map((s) => (

@@ -36,7 +36,7 @@ export function StaffLetterCard({ messageId, view, d }: { messageId: string; vie
   return (
     <div className="mt-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 text-sm">
       <div className="flex flex-wrap items-center gap-2">
-        <p className="font-semibold">✉️ {d.title}: {c.sender}</p>
+        <p className="font-semibold">{d.title}: {c.sender}</p>
         <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${URGENCY[c.urgency]}`}>{d.urgency[c.urgency]}</span>
       </div>
       {c.kind && <p className="text-xs text-slate-500">{c.kind}</p>}
@@ -123,7 +123,7 @@ export function StaffLetterCard({ messageId, view, d }: { messageId: string; vie
         )
       )}
       {error && <p className="mt-2 text-xs text-red-700">{d.failed}</p>}
-      <p className="mt-2 text-xs text-slate-500">⚠️ {d.note}</p>
+      <p className="mt-2 text-xs text-slate-500">{d.note}</p>
     </div>
   );
 }

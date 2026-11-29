@@ -15,7 +15,7 @@ export function StaffDocCard({ messageId, view, done, d }: { messageId: string; 
 
   return (
     <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm">
-      <p className="font-semibold">🪪 {d.title}: {view.kind}</p>
+      <p className="font-semibold">{d.title}: {view.kind}</p>
       {view.summary && <p className="mt-1 text-slate-600">{view.summary}</p>}
       {view.rows.length > 0 && (
         <ul className="mt-2 space-y-1">
@@ -29,7 +29,7 @@ export function StaffDocCard({ messageId, view, done, d }: { messageId: string; 
       )}
       {view.warnings.map((w) => (
         <p key={w} className="mt-2 rounded-lg bg-amber-100 px-2 py-1 text-amber-900">
-          ⚠️ {w}
+          {w}
         </p>
       ))}
       {view.fills.length > 0 && (
@@ -62,8 +62,8 @@ export function StaffDocCard({ messageId, view, done, d }: { messageId: string; 
         </button>
       )}
       {error && <p className="mt-2 text-xs text-red-700">{d.failed}</p>}
-      {view.remind && <p className="mt-2 text-xs text-slate-500">🔔 {d.remind}</p>}
-      {!saved && <p className="mt-1 text-xs text-slate-500">🔒 {d.note}</p>}
+      {view.remind && <p className="mt-2 text-xs text-slate-500">{d.remind}</p>}
+      {!saved && <p className="mt-1 text-xs text-slate-500">{d.note}</p>}
     </div>
   );
 }

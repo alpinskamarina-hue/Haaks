@@ -22,7 +22,7 @@ export type FirmAboutDict = {
 
 const DICT: Record<Lang, FirmAboutDict> = {
   ru: {
-    button: "🔍 О компании",
+    button: "О компании",
     title: "О компании",
     kmAway: "{n} км от вас",
     hiresZzp: "✓ Берут ZZP",
@@ -40,7 +40,7 @@ const DICT: Record<Lang, FirmAboutDict> = {
     google: "В Google Maps",
   },
   uk: {
-    button: "🔍 Про компанію",
+    button: "Про компанію",
     title: "Про компанію",
     kmAway: "{n} км від вас",
     hiresZzp: "✓ Беруть ZZP",
@@ -58,7 +58,7 @@ const DICT: Record<Lang, FirmAboutDict> = {
     google: "У Google Maps",
   },
   pl: {
-    button: "🔍 O firmie",
+    button: "O firmie",
     title: "O firmie",
     kmAway: "{n} km od ciebie",
     hiresZzp: "✓ Biorą ZZP",
@@ -76,7 +76,7 @@ const DICT: Record<Lang, FirmAboutDict> = {
     google: "W Google Maps",
   },
   ro: {
-    button: "🔍 Despre firmă",
+    button: "Despre firmă",
     title: "Despre firmă",
     kmAway: "La {n} km de tine",
     hiresZzp: "✓ Lucrează cu ZZP",
@@ -94,7 +94,7 @@ const DICT: Record<Lang, FirmAboutDict> = {
     google: "În Google Maps",
   },
   tr: {
-    button: "🔍 Firma hakkında",
+    button: "Firma hakkında",
     title: "Firma hakkında",
     kmAway: "Size {n} km",
     hiresZzp: "✓ ZZP ile çalışıyor",
@@ -112,7 +112,7 @@ const DICT: Record<Lang, FirmAboutDict> = {
     google: "Google Maps'te",
   },
   en: {
-    button: "🔍 About the firm",
+    button: "About the firm",
     title: "About the firm",
     kmAway: "{n} km from you",
     hiresZzp: "✓ Works with ZZP",
@@ -130,7 +130,7 @@ const DICT: Record<Lang, FirmAboutDict> = {
     google: "On Google Maps",
   },
   nl: {
-    button: "🔍 Over het bedrijf",
+    button: "Over het bedrijf",
     title: "Over het bedrijf",
     kmAway: "{n} km van je",
     hiresZzp: "✓ Werkt met zzp'ers",

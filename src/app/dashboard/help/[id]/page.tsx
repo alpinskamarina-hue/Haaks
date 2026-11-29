@@ -47,7 +47,7 @@ export default async function GuidePage({ params }: { params: Promise<{ id: stri
 
       {g.tips.length > 0 && (
         <section className="rounded-2xl border border-sky-200 bg-sky-50 p-4">
-          <h2 className="mb-2 font-bold">💡 {h.ui.tips}</h2>
+          <h2 className="mb-2 font-bold">{h.ui.tips}</h2>
           <ul className="list-disc space-y-1.5 pl-5 text-sm text-slate-700">
             {g.tips.map((tip, i) => (
               <li key={i}>{tip}</li>

@@ -75,7 +75,7 @@ export default async function AccountantSharePage({
 
   const Ask = ({ receiptId, invoiceId }: { receiptId: string | null; invoiceId: string | null }) => (
     <details className="mt-1">
-      <summary className="cursor-pointer text-sm font-semibold text-orange-700">💬 Vraag stellen</summary>
+      <summary className="cursor-pointer text-sm font-semibold text-orange-700">Vraag stellen</summary>
       <form action={askAccountantQuestion.bind(null, token, receiptId, invoiceId)} className="mt-2 space-y-2 rounded-xl bg-slate-50 p-3">
         <select name="kind" defaultValue={invoiceId ? "paid" : receiptId ? "business" : "other"} className="block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base">
           {QUESTION_KINDS.filter((k) => (invoiceId ? ["paid", "what", "other"] : receiptId ? ["business", "what", "unreadable", "company", "other"] : ["other"]).includes(k)).map((k) => (
@@ -100,7 +100,7 @@ export default async function AccountantSharePage({
       <ul className="mt-1 space-y-1 text-sm">
         {list.map((x) => (
           <li key={x.id} className="rounded-lg bg-slate-50 px-2.5 py-1.5">
-            <span className="text-slate-600">❓ {x.kind === "other" ? x.body : QUESTION_NL[x.kind]}</span>
+            <span className="text-slate-600">{x.kind === "other" ? x.body : QUESTION_NL[x.kind]}</span>
             {x.kind !== "other" && x.body ? <span className="text-slate-500"> — {x.body}</span> : null}
             <br />
             {x.answered_at ? (

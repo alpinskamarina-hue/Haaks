@@ -48,7 +48,7 @@ export default async function StaffSettingsPage({ searchParams }: { searchParams
         {fromSettings ? `← ${t.settingsTitle}` : d.back}
       </Link>
       <div>
-        <h1 className="text-2xl font-bold">⚙ {d.settingsTitle}</h1>
+        <h1 className="text-2xl font-bold">{d.settingsTitle}</h1>
         <p className="text-sm text-slate-500">{d.settingsSub}</p>
       </div>
       <form action={save} className="space-y-5 text-sm">
@@ -108,7 +108,7 @@ export default async function StaffSettingsPage({ searchParams }: { searchParams
           </select>
         </label>
         <fieldset id="feed" className="space-y-3 rounded-xl border border-orange-200 bg-orange-50 p-3">
-          <legend className="px-1 font-semibold">📋 {f.rulesTitle}</legend>
+          <legend className="px-1 font-semibold">{f.rulesTitle}</legend>
           <label className="flex items-center gap-2">
             <input type="checkbox" name="feed_on" value="1" defaultChecked={feedOn} className="h-5 w-5 accent-orange-600" />
             {f.rulesOn}
@@ -134,10 +134,10 @@ export default async function StaffSettingsPage({ searchParams }: { searchParams
               ))}
             </div>
           </div>
-          <p className="text-xs text-slate-500">🔒 {f.rulesNote}</p>
+          <p className="text-xs text-slate-500">{f.rulesNote}</p>
         </fieldset>
         <fieldset id="tips" className="space-y-2 rounded-xl border border-orange-200 bg-orange-50 p-3">
-          <legend className="px-1 font-semibold">💡 {tl.title}</legend>
+          <legend className="px-1 font-semibold">{tl.title}</legend>
           <label className="flex items-center gap-2">
             <input type="checkbox" name="tips_on" value="1" defaultChecked={tipsOn} className="h-5 w-5 accent-orange-600" />
             {tl.on}
@@ -169,7 +169,7 @@ export default async function StaffSettingsPage({ searchParams }: { searchParams
         )}
       </section>
       <section id="memory" className="space-y-3 rounded-xl border border-slate-200 bg-white p-3 text-sm">
-        <h2 className="font-semibold">🧠 {md.title}</h2>
+        <h2 className="font-semibold">{md.title}</h2>
         <p className="text-xs text-slate-500">{md.note}</p>
         {memory.length ? (
           <ul className="divide-y divide-slate-100">

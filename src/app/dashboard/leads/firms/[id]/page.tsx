@@ -47,7 +47,7 @@ export default async function FirmAboutPage({ params }: { params: Promise<{ id: 
       <div>
         <h1 className="text-2xl font-bold">{firm.name}</h1>
         <p className="mt-1 text-sm text-slate-600">
-          {[km != null ? `📍 ${fill(t.kmAway, { n: String(Math.round(km)) })}` : null, firm.address].filter(Boolean).join(" · ")}
+          {[km != null ? `${fill(t.kmAway, { n: String(Math.round(km)) })}` : null, firm.address].filter(Boolean).join(" · ")}
         </p>
       </div>
 
@@ -64,7 +64,7 @@ export default async function FirmAboutPage({ params }: { params: Promise<{ id: 
         )}
         {firm.phone && (
           <a href={`tel:${firm.phone.replace(/\s/g, "")}`} className={button}>
-            📞 {f.call}
+            {f.call}
           </a>
         )}
         <a href={mapsLink(firm)} target="_blank" rel="noopener noreferrer" className={button}>

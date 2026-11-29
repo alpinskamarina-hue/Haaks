@@ -75,7 +75,7 @@ export function PassportPack({
   return (
     <span className="inline-flex flex-col">
       <button type="button" onClick={make} disabled={busy} className={className}>
-        📄 {busy ? busyLabel : label}
+        {busy ? busyLabel : label}
       </button>
       {error && <span className="mt-1 text-xs text-red-700">{errorLabel}</span>}
     </span>

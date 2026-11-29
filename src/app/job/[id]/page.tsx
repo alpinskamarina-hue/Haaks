@@ -101,12 +101,12 @@ export default async function JobPage({ params, searchParams }: { params: Promis
   const f = getFeedDict(lang);
   const { title, summary } = feedText({ ...job, published_at: job.published_at ?? job.created_at, source_url: null, contact: null, is_demo: false, locked: false }, lang);
   const kind = { private: f.kindPrivate, business: f.kindBusiness, permit: f.kindPermit, tender: f.kindTender }[job.kind];
-  const section = { private: `🔥 ${f.secJobs}`, permit: `🏗 ${f.secSoon}`, tender: `📋 ${f.secTender}`, business: `🏢 ${f.secBusiness}` }[job.kind];
+  const section = { private: `${f.secJobs}`, permit: `${f.secSoon}`, tender: `${f.secTender}`, business: `${f.secBusiness}` }[job.kind];
   const facts = [
-    job.city ? `📍 ${job.city}` : null,
-    job.trades.length ? `🛠 ${job.trades.map((t) => tradeLabel(t, lang)).join(", ")}` : null,
-    job.timing ? `🗓 ${job.timing}` : null,
-    job.budget ? `💶 ${job.budget}` : null,
+    job.city ? `${job.city}` : null,
+    job.trades.length ? `${job.trades.map((t) => tradeLabel(t, lang)).join(", ")}` : null,
+    job.timing ? `${job.timing}` : null,
+    job.budget ? `${job.budget}` : null,
   ].filter((x): x is string => Boolean(x));
   const url = `${await siteUrl()}/job/${job.id}?lang=${lang}`;
 
@@ -136,7 +136,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
             </ul>
           )}
           {summary && <p className="mt-3 whitespace-pre-line break-words text-slate-700">{summary}</p>}
-          <p className="mt-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">🔒 {s.contactsHidden}</p>
+          <p className="mt-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">{s.contactsHidden}</p>
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {signedIn ? (
               <Link href="/dashboard/leads/feed?all=1" className="rounded-xl bg-orange-600 px-4 py-3 font-semibold text-white">
@@ -144,7 +144,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
               </Link>
             ) : (
               <Link href="/?mode=signup#signup" className="w-full rounded-xl bg-orange-600 px-4 py-3 text-center font-semibold text-white">
-                🙋 {s.signUp}
+                {s.signUp}
               </Link>
             )}
             <ShareButton url={url} text={`${s.message} ${title}`} labels={s} className="rounded-xl border border-slate-300 bg-white px-4 py-3 font-medium text-slate-700" />

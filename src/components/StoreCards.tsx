@@ -45,7 +45,7 @@ export function StoreCards({
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">💳 {d.title}</h1>
+        <h1 className="text-2xl font-bold">{d.title}</h1>
       </div>
       <p className="text-slate-600">{d.intro}</p>
 

@@ -95,15 +95,15 @@ export default async function AccountantPage({ searchParams }: { searchParams: P
         <>
           <section className={card}>
             <div className={row}>
-              <span>🧾 {a.invoices} · {d.invoices.length}</span>
+              <span>{a.invoices} · {d.invoices.length}</span>
               <b>{euro(d.sales.incl)}</b>
             </div>
             <div className={row}>
-              <span>🛒 {a.receipts} · {d.receipts.length}</span>
+              <span>{a.receipts} · {d.receipts.length}</span>
               <b>{euro(d.purchases.incl)}</b>
             </div>
             <div className={row}>
-              <span>🚐 {fill(a.trips, { km: Math.round(d.km).toLocaleString(LOCALES[lang]) })}</span>
+              <span>{fill(a.trips, { km: Math.round(d.km).toLocaleString(LOCALES[lang]) })}</span>
               <b>{d.kmMoney !== null ? euro(d.kmMoney) : "—"}</b>
             </div>
           </section>

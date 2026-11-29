@@ -121,7 +121,7 @@ export function PricingPlans({
         </section>
       ) : (
         <p className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-          🎉 {fill(t.founderSoon, { pro: PRICES.pro.founder, ultra: PRICES.ultra.founder, limit: offer.limit })}
+          {fill(t.founderSoon, { pro: PRICES.pro.founder, ultra: PRICES.ultra.founder, limit: offer.limit })}
         </p>
       )}
 

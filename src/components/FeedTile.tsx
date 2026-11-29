@@ -1,15 +1,16 @@
 import Link from "next/link";
 
 // One 3D tile of the feed sections: a raised colour button that sinks in when chosen or pressed.
+// Style «Каска»: warm colours only (graphite, orange, green, amber) instead of a rainbow.
 export const TILE_COLORS = {
-  all: { from: "#334155", to: "#0f172a", edge: "#020617" },
-  jobs: { from: "#fb923c", to: "#ea580c", edge: "#9a3412" },
-  soon: { from: "#4ade80", to: "#16a34a", edge: "#14532d" },
-  tender: { from: "#60a5fa", to: "#2563eb", edge: "#1e3a8a" },
-  business: { from: "#c084fc", to: "#9333ea", edge: "#581c87" },
-  received: { from: "#fb7185", to: "#e11d48", edge: "#881337" },
-  firms: { from: "#a78bfa", to: "#6d28d9", edge: "#3b0764" },
-  helper: { from: "#7dd3fc", to: "#0284c7", edge: "#075985" },
+  all: { from: "#45423d", to: "#1d1f22", edge: "#121314" },
+  jobs: { from: "#ef8a4c", to: "#e8590c", edge: "#9c3c0b" },
+  soon: { from: "#22c55e", to: "#15803d", edge: "#14532d" },
+  tender: { from: "#f59e0b", to: "#b45309", edge: "#78350f" },
+  business: { from: "#6e6a63", to: "#45423d", edge: "#2d2c29" },
+  received: { from: "#c24a0a", to: "#9c3c0b", edge: "#5c2306" },
+  firms: { from: "#5a5650", to: "#2d2c29", edge: "#121314" },
+  helper: { from: "#fbbf24", to: "#d97706", edge: "#92400e" },
 } as const;
 
 export function FeedTile({
@@ -55,7 +56,7 @@ export function FeedTile({
     >
       <span aria-hidden className="pointer-events-none absolute inset-x-1 top-0.5 h-1/3 rounded-lg bg-gradient-to-b from-white/35 to-white/0" />
       {plus ? (
-        <span className="absolute -right-1.5 -top-1.5 rounded-full border-2 border-white bg-red-600 px-1 text-[10px] font-extrabold text-white shadow-lg">+{plus}</span>
+        <span className="absolute -right-1.5 -top-1.5 rounded-full border-2 border-white bg-red-600 px-1 text-xs font-extrabold text-white shadow-lg">+{plus}</span>
       ) : null}
       <span className="flex items-center justify-center gap-1">
         <span className="text-lg leading-none [filter:drop-shadow(0_2px_1px_rgba(0,0,0,.35))]">{icon}</span>
@@ -65,7 +66,7 @@ export function FeedTile({
           <span className="text-sm font-bold">{sub}</span>
         ) : null}
       </span>
-      <span className="mt-0.5 block text-[11px] font-bold leading-tight [text-shadow:0_1px_1px_rgba(0,0,0,.3)]">{label}</span>
+      <span className="mt-0.5 block text-xs font-bold leading-tight [text-shadow:0_1px_1px_rgba(0,0,0,.3)]">{label}</span>
     </Link>
   );
 }

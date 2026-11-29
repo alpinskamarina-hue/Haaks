@@ -53,7 +53,7 @@ export default async function FirmsPage() {
             <p className="mt-0.5 text-sm text-slate-600">
               {[
                 f.km != null
-                  ? `📍 ${fill(t.kmAway, { n: String(Math.round(f.km)) })}`
+                  ? `${fill(t.kmAway, { n: String(Math.round(f.km)) })}`
                   : null,
                 f.address,
                 f.rating != null
@@ -88,7 +88,7 @@ export default async function FirmsPage() {
                   href={`tel:${f.phone.replace(/\s/g, "")}`}
                   className={button}
                 >
-                  📞 {t.call}
+                  {t.call}
                 </a>
               )}
               {(f.place_id || f.maps_url) && (

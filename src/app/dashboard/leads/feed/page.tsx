@@ -232,7 +232,7 @@ export default async function FeedPage({
           href="/dashboard/replies"
           className="flex items-center justify-between gap-3 rounded-xl border border-purple-200 bg-purple-50 px-4 py-3 text-sm font-semibold text-purple-800"
         >
-          <span>{myReplies.length > 0 ? `🙋 ${rt.myLink} (${myReplies.length})` : `🔎 ${rt.catalogBanner}`}</span>
+          <span>{myReplies.length > 0 ? `${rt.myLink} (${myReplies.length})` : `${rt.catalogBanner}`}</span>
           {myReplies.some((r) => r.status === "accepted") ? (
             <span className="shrink-0 rounded-full bg-green-600 px-2 py-0.5 text-xs text-white">✓</span>
           ) : (
@@ -248,7 +248,7 @@ export default async function FeedPage({
               <p className="font-semibold text-orange-900">{fill(f.bannerTitle, { n: locked.length })}</p>
               <p className="mt-1 text-sm text-orange-900/80">{f.bannerText}</p>
               <p className="mt-2 text-sm font-semibold text-orange-900">
-                {opensLeft > 0 ? `🔓 ${fill(f.openLeft, { n: opensLeft })}` : `⏳ ${fill(f.openNone, { h: opensInHours })}`}
+                {opensLeft > 0 ? `${fill(f.openLeft, { n: opensLeft })}` : `⏳ ${fill(f.openNone, { h: opensInHours })}`}
               </p>
               <a href="#pro" className="mt-3 inline-block rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white">
                 {f.proTitle}
@@ -370,7 +370,7 @@ export default async function FeedPage({
 
           {tip && !showHidden && !showSaved && (
             <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950">
-              <p className="font-semibold">💡 {fill(tip.kind === "far" ? fp.tipFarTitle : fp.tipTradeTitle, { n: tip.n })}</p>
+              <p className="font-semibold">{fill(tip.kind === "far" ? fp.tipFarTitle : fp.tipTradeTitle, { n: tip.n })}</p>
               <p className="mt-1">{tip.kind === "far" ? fill(fp.tipFarText, { from: radius, to: smaller }) : fp.tipTradeText}</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {tip.kind === "far" ? (
@@ -558,14 +558,14 @@ function FeedCard({
   const status = !q
     ? { text: `✓ ${fp.statusTaken}`, cls: "border border-slate-300" }
     : q.status === "accepted"
-      ? { text: `🤝 ${fp.statusAccepted}`, cls: "bg-green-600 text-white" }
+      ? { text: `${fp.statusAccepted}`, cls: "bg-green-600 text-white" }
       : q.status === "declined"
         ? { text: fp.statusDeclined, cls: "bg-slate-100 text-slate-500" }
         : q.status === "sent" && q.viewed
-          ? { text: `👀 ${fp.statusViewed}`, cls: "bg-amber-100 text-amber-900" }
+          ? { text: `${fp.statusViewed}`, cls: "bg-amber-100 text-amber-900" }
           : q.status === "sent"
-            ? { text: `📄 ${fp.statusSent}`, cls: "bg-blue-100 text-blue-800" }
-            : { text: `📝 ${fp.statusDraft}`, cls: "border border-slate-300" };
+            ? { text: `${fp.statusSent}`, cls: "bg-blue-100 text-blue-800" }
+            : { text: `${fp.statusDraft}`, cls: "border border-slate-300" };
   const resumeLink = pro && !companyJob
     ? emailLink(item.contact, `ZZP vakman voor uw klus: ${item.title ?? title}`, resumeMessage({ ...worker, job: item.title ?? title }))
     : null;
@@ -589,7 +589,7 @@ function FeedCard({
           ) : (
             <form action={thankShare.bind(null, sh.id)} className="shrink-0">
               <SubmitButton className="rounded-full border border-orange-300 bg-white px-2.5 py-1 text-xs font-semibold text-orange-800 disabled:opacity-60">
-                🙏 {js.thanks}
+                {js.thanks}
               </SubmitButton>
             </form>
           )}
@@ -622,14 +622,14 @@ function FeedCard({
         <span>{timeAgo(item.published_at, lang)}</span>
         {item.distance !== null && (
           <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-medium text-emerald-800">
-            📍 {fill(f.kmAway, { n: Math.max(1, item.distance) })}
+            {fill(f.kmAway, { n: Math.max(1, item.distance) })}
           </span>
         )}
         {item.opened && !isPro && (
-          <span className="rounded-full bg-orange-100 px-2 py-0.5 font-medium text-orange-800">🔓 {f.openedBadge}</span>
+          <span className="rounded-full bg-orange-100 px-2 py-0.5 font-medium text-orange-800">{f.openedBadge}</span>
         )}
         {isNew && <span className="rounded-full bg-red-600 px-2 py-0.5 font-semibold text-white">{f.newBadge}</span>}
-        {hot && <span className="rounded-full bg-orange-600 px-2 py-0.5 font-semibold text-white">⚡ {fp.hot}</span>}
+        {hot && <span className="rounded-full bg-orange-600 px-2 py-0.5 font-semibold text-white">{fp.hot}</span>}
         {stale && <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-600">⏳ {fp.likelyTaken}</span>}
         {item.is_demo && <span className="rounded-full bg-amber-50 px-2 py-0.5 font-medium text-amber-800">{f.demoBadge}</span>}
         <span className={`ml-auto rounded-full px-2 py-0.5 font-semibold ${scoreColor(item.score)}`}>{item.score}%</span>
@@ -662,7 +662,7 @@ function FeedCard({
       )}
       {client && (
         <p className="mt-2 text-xs font-medium text-slate-600">
-          👥 {fill(client.t.replied, { n: client.row?.replies ?? 0, max: MAX_REPLIES })}
+          {fill(client.t.replied, { n: client.row?.replies ?? 0, max: MAX_REPLIES })}
         </p>
       )}
       {/* One bright main action; a second one, if any, is outlined; small actions are grey icons below. */}
@@ -671,7 +671,7 @@ function FeedCard({
           <ClientCardAction item={item} client={client} pro={pro} lang={lang} replyQuota={replyQuota} f={f} opensLeft={opensLeft} />
         ) : companyJob && ownJob ? (
           <Link href={`/dashboard/helpers/jobs/${ownJob}`} className="rounded-xl bg-sky-50 px-4 py-2.5 text-center font-medium text-sky-800">
-            👷 {yourJob}
+            {yourJob}
           </Link>
         ) : companyJob && reply ? (
           <Link
@@ -690,14 +690,14 @@ function FeedCard({
         ) : companyJob && pro ? (
           <div>
             <form action={replyToCompanyJob.bind(null, item.id)}>
-              <SubmitButton className="w-full rounded-xl bg-purple-700 px-4 py-2.5 font-semibold text-white disabled:opacity-60">🙋 {rt.reply}</SubmitButton>
+              <SubmitButton className="w-full rounded-xl bg-purple-700 px-4 py-2.5 font-semibold text-white disabled:opacity-60">{rt.reply}</SubmitButton>
             </form>
             <p className="mt-1 text-xs text-slate-500">{rt.hint}</p>
             {replyQuota && <p className="mt-1 text-xs font-medium text-orange-800">{fill(limitText(lang, "job_reply").left, { n: replyQuota.left })}</p>}
           </div>
         ) : vacancy && pro && item.source_url ? (
           <a href={item.source_url} target="_blank" rel="noopener noreferrer" className="rounded-xl bg-purple-700 px-4 py-2.5 text-center font-semibold text-white">
-            📝 {vt.apply}
+            {vt.apply}
           </a>
         ) : item.leadId ? (
           <Link href={`/dashboard/leads/${item.leadId}`} className={`rounded-xl px-4 py-2.5 text-center font-medium ${status.cls}`}>
@@ -707,41 +707,41 @@ function FeedCard({
           // A permit has no client contact: the letter to the owner is the main action.
           <>
             <Link href={`/dashboard/leads/letter/${item.id}`} className="rounded-xl bg-emerald-700 px-4 py-2.5 text-center font-semibold text-white">
-              ✉️ {letterLabel}
+              {letterLabel}
             </Link>
             <form action={takeFeedItem.bind(null, item.id)}>
               <SubmitButton className="w-full rounded-xl border border-orange-300 bg-white px-4 py-2.5 font-semibold text-orange-700 disabled:opacity-60">
-                ✨ {f.reply}
+                {f.reply}
               </SubmitButton>
             </form>
           </>
         ) : pro ? (
           <form action={takeFeedItem.bind(null, item.id)}>
             <SubmitButton className="w-full rounded-xl bg-orange-600 px-4 py-2.5 font-semibold text-white disabled:opacity-60">
-              ✨ {f.reply}
+              {f.reply}
             </SubmitButton>
           </form>
         ) : opensLeft > 0 ? (
           <OpenButton id={item.id} f={f} opensLeft={opensLeft} />
         ) : (
           <a href="#pro" className="rounded-xl bg-slate-100 px-4 py-2.5 text-center text-slate-600">
-            🔒 {f.lockedActions}
+            {f.lockedActions}
           </a>
         )}
         {pro && item.kind === "permit" && item.leadId && (
           <Link href={`/dashboard/leads/letter/${item.id}`} className="rounded-xl border border-emerald-600 px-4 py-2.5 text-center font-semibold text-emerald-800">
-            ✉️ {letterLabel}
+            {letterLabel}
           </Link>
         )}
         {resumeLink && (
           <a href={resumeLink} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-center font-semibold text-slate-800">
-            ✉️ {f.sendResume}
+            {f.sendResume}
           </a>
         )}
         {pro && item.contact && !item.leadId &&
           contactPhones(item.contact).map((ph) => (
             <a key={ph.href} href={ph.href} className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-center font-semibold text-slate-800">
-              📞 {ph.label}
+              {ph.label}
             </a>
           ))}
         {pro && item.contact && !item.leadId && <span className="break-all text-slate-500">{item.contact}</span>}
@@ -810,19 +810,19 @@ function ClientCardAction({
   if (row?.my_status === "chosen") {
     return (
       <div className="rounded-xl bg-green-50 p-3">
-        <p className="font-semibold text-green-800">🎉 {t.chosen}</p>
+        <p className="font-semibold text-green-800">{t.chosen}</p>
         <p className="text-sm text-green-900">
           {t.clientContact}: {row.client_name}
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           {row.client_phone && (
             <a href={`tel:${row.client_phone.replace(/\s/g, "")}`} className="rounded-xl bg-green-600 px-4 py-2 font-semibold text-white">
-              📞 {t.call} {row.client_phone}
+              {t.call} {row.client_phone}
             </a>
           )}
           {row.client_email && (
             <a href={`mailto:${row.client_email}`} className="rounded-xl border border-green-600 bg-white px-4 py-2 font-semibold text-green-700">
-              ✉️ {t.mail}
+              {t.mail}
             </a>
           )}
         </div>
@@ -838,7 +838,7 @@ function ClientCardAction({
       <OpenButton id={item.id} f={f} opensLeft={opensLeft} />
     ) : (
       <a href="#pro" className="rounded-xl bg-slate-100 px-4 py-2.5 text-center text-slate-600">
-        🔒 {f.lockedActions}
+        {f.lockedActions}
       </a>
     );
   }
@@ -869,7 +869,7 @@ function OpenButton({ id, f, opensLeft, center }: { id: string; f: FeedDict; ope
       className={`flex flex-wrap items-center gap-x-2 gap-y-1 ${center ? "flex-col justify-center" : ""}`}
     >
       <SubmitButton className="rounded-lg bg-orange-600 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-60">
-        🔓 {f.openCard}
+        {f.openCard}
       </SubmitButton>
       <span className="text-xs text-slate-500">{fill(f.openLeft, { n: opensLeft, total: FREE_OPENS })}</span>
     </form>
@@ -892,14 +892,14 @@ function LockedCard({ item, f, lang, opensLeft }: { item: ScoredFeedItem; f: Fee
       {opensLeft > 0 ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/40 p-3 text-center">
           <span className="rounded-2xl bg-slate-900 px-3 py-1.5 text-sm font-medium text-white">
-            🔒 {fill(f.lockedTitle, { city: item.city ?? "—" })}
+            {fill(f.lockedTitle, { city: item.city ?? "—" })}
           </span>
           <OpenButton id={item.id} f={f} opensLeft={opensLeft} center />
         </div>
       ) : (
         <a href="#pro" className="absolute inset-0 grid place-items-center bg-white/40 p-3">
           <span className="rounded-2xl bg-slate-900 px-3 py-1.5 text-center text-sm font-medium text-white">
-            🔒 {fill(f.lockedTitle, { city: item.city ?? "—" })} · {fill(f.lockedText, { h: opensIn })}
+            {fill(f.lockedTitle, { city: item.city ?? "—" })} · {fill(f.lockedText, { h: opensIn })}
           </span>
         </a>
       )}

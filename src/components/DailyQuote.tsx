@@ -173,7 +173,7 @@ export function DailyQuote({ day, dayLabel, text, labels, liked: likedAtStart, c
       >
         ✕
       </button>
-      <p className="text-xs font-bold uppercase tracking-wide text-white/90">☕ {labels.title}</p>
+      <p className="text-xs font-bold uppercase tracking-wide text-white/90">{labels.title}</p>
       <p className="mb-3 mt-2 pr-6 text-xl font-extrabold leading-snug">{text}</p>
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <button

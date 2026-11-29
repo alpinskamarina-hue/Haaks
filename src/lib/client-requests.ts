@@ -103,7 +103,7 @@ export function requestTexts(req: Pick<ClientRequest, "trades" | "city" | "size"
       req.size ? `${t.size}: ${req.size}.` : "",
       `${t.when[req.timing]}.`,
       req.budget ? `${t.budget}: ${req.budget}.` : "",
-      req.photos.length ? `📷 ${req.photos.length} ${t.photos}.` : "",
+      req.photos.length ? `${req.photos.length} ${t.photos}.` : "",
       `${t.client}: «${req.description.slice(0, 400)}${req.description.length > 400 ? "…" : ""}»`,
     ]
       .filter(Boolean)

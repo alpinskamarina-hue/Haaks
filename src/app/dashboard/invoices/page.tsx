@@ -121,7 +121,7 @@ export default async function InvoicesPage({ searchParams }: { searchParams: Pro
                 <form action={createInvoice} className="mt-2">
                   <input type="hidden" name="quote_id" value={x.id} />
                   <SubmitButton className="w-full rounded-lg bg-green-700 px-3 py-2 text-sm font-bold text-white disabled:opacity-60">
-                    🧾 {l.makeFromQuote}
+                    {l.makeFromQuote}
                   </SubmitButton>
                 </form>
               </li>

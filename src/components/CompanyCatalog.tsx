@@ -94,12 +94,12 @@ export function CompanyCatalog({
               </p>
               {i.phone && (
                 <a href={`tel:${i.phone.replace(/\s/g, "")}`} className="block text-green-900 underline">
-                  📞 {i.phone}
+                  {i.phone}
                 </a>
               )}
               {i.email && (
                 <a href={`mailto:${i.email}`} className="block break-all text-green-900 underline">
-                  ✉️ {i.email}
+                  {i.email}
                 </a>
               )}
             </div>
@@ -147,20 +147,20 @@ export function CompanyCatalog({
                 </span>
               </div>
               <p className="mt-2 text-sm text-slate-600">
-                📍 {[w.city, w.travel_km === 0 ? t.wholeCountry : w.travel_km ? fill(t.travel, { n: w.travel_km }) : null].filter(Boolean).join(" · ")}
+                {[w.city, w.travel_km === 0 ? t.wholeCountry : w.travel_km ? fill(t.travel, { n: w.travel_km }) : null].filter(Boolean).join(" · ")}
               </p>
               <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-600">
                 {w.hourly_rate && <span>€{w.hourly_rate}/h</span>}
-                {w.languages.length > 0 && <span>🗣 {w.languages.map((l) => (isLang(l) ? LANG_NAMES[l] : l)).join(", ")}</span>}
-                {w.vehicle && w.vehicle !== "none" && <span>🚐 {t.vehicles[w.vehicle as keyof CompanyDict["vehicles"]]}</span>}
-                {w.tools && w.tools !== "none" && <span>🧰 {t.toolsKinds[w.tools as keyof CompanyDict["toolsKinds"]]}</span>}
+                {w.languages.length > 0 && <span>{w.languages.map((l) => (isLang(l) ? LANG_NAMES[l] : l)).join(", ")}</span>}
+                {w.vehicle && w.vehicle !== "none" && <span>{t.vehicles[w.vehicle as keyof CompanyDict["vehicles"]]}</span>}
+                {w.tools && w.tools !== "none" && <span>{t.toolsKinds[w.tools as keyof CompanyDict["toolsKinds"]]}</span>}
                 {w.has_kvk && <span className="text-green-700">{t.kvkYes}</span>}
               </p>
               {w.passport_token && (
                 <a href={`/p/${w.passport_token}?lang=${lang}`} target="_blank" rel="noopener" className="mt-2 inline-flex flex-wrap gap-x-3 text-sm font-medium text-orange-700 underline">
-                  <span>🪪 {t.passport}</span>
+                  <span>{t.passport}</span>
                   {(w.works ?? 0) > 0 && (
-                    <span>🧱 {w.works === 1 ? PUBLIC_WORKS[lang].one : PUBLIC_WORKS[lang].count.replace("{n}", String(w.works))}</span>
+                    <span>{w.works === 1 ? PUBLIC_WORKS[lang].one : PUBLIC_WORKS[lang].count.replace("{n}", String(w.works))}</span>
                   )}
                 </a>
               )}

@@ -84,7 +84,7 @@ export function StaffRate({ messageId, initial, d }: { messageId: string; initia
               {d.skip}
             </button>
           </div>
-          <p className="mt-1.5 text-[11px] text-slate-500">{d.note}</p>
+          <p className="mt-1.5 text-xs text-slate-500">{d.note}</p>
         </div>
       )}
     </div>

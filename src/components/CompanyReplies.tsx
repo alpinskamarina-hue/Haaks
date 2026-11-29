@@ -104,7 +104,7 @@ export function CompanyReplies({
               </dl>
               {r.passport_token && (
                 <a href={`/p/${r.passport_token}`} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-medium text-orange-700 underline">
-                  🪪 {t.passport}
+                  {t.passport}
                 </a>
               )}
               {r.passport_token && ondernemer?.get(r.passport_token) && ondernemerText && (
@@ -115,12 +115,12 @@ export function CompanyReplies({
                   <p className="font-semibold text-green-900">{t.contactsOpen}</p>
                   {r.phone && (
                     <a href={`tel:${r.phone.replace(/\s/g, "")}`} className="block text-green-900 underline">
-                      📞 {r.phone}
+                      {r.phone}
                     </a>
                   )}
                   {r.email && (
                     <a href={`mailto:${r.email}`} className="block break-all text-green-900 underline">
-                      ✉️ {r.email}
+                      {r.email}
                     </a>
                   )}
                 </div>
