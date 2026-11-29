@@ -14,6 +14,7 @@ import { getHelperDict } from "@/lib/helper-i18n";
 import { getAccountantDict } from "@/lib/accountant-i18n";
 import { getSocialDict } from "@/lib/social-i18n";
 import { getMaterialsDict } from "@/lib/materials-i18n";
+import { getHomeDict } from "@/lib/home-i18n";
 import { getPricingDict } from "@/lib/pricing-i18n";
 import { faceUrl, staffOf } from "@/lib/staff";
 import { getStaffDict } from "@/lib/staff-i18n";
@@ -63,6 +64,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const name = profile.company_name || profile.full_name || user.email;
   const so = getSocialDict(lang);
   const help = getHelp(lang).ui;
+  const home = getHomeDict(lang);
   // The worker's own photo in the header: one tap to «Мой профиль».
   const avatarPath = (profile as typeof profile & { avatar_path?: string | null }).avatar_path ?? null;
   const avatarUrl = avatarPath ? ((await signedUrls(supabase, [avatarPath]).catch(() => new Map<string, string>())).get(avatarPath) ?? null) : null;
@@ -95,6 +97,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </Link>
           <Link href="/dashboard/plan" className="flex items-center gap-2 text-sm text-slate-600">
             💳 {getPricingDict(lang).myTitle}
+          </Link>
+          {/* Moved here from the «Ещё» tiles on home (Nasim 2026-11-29). */}
+          <Link href="/dashboard/cards" className="flex items-center gap-2 text-sm text-slate-600">
+            🏦 {home.cards}
+          </Link>
+          <Link href="/dashboard/trips" className="flex items-center gap-2 text-sm text-slate-600">
+            🚗 {home.trips}
           </Link>
           <HelpButton label={help.help} variant="line" />
           <nav className="flex flex-wrap gap-x-3 text-xs text-slate-400">
@@ -137,6 +146,19 @@ export default async function DashboardLayout({ children }: { children: React.Re
               </Link>
               <Link href="/dashboard/accountant" className="block border-t border-slate-100 px-4 py-3">
                 📁 {getAccountantDict(lang).title}
+              </Link>
+              {/* Moved here from the «Ещё» tiles on home (Nasim 2026-11-29). */}
+              <Link href="/dashboard/materials" className="block border-t border-slate-100 px-4 py-3">
+                🧱 {home.materials}
+              </Link>
+              <Link href="/dashboard/helpers" className="block border-t border-slate-100 px-4 py-3">
+                👷 {home.helpers}
+              </Link>
+              <Link href="/dashboard/cards" className="block border-t border-slate-100 px-4 py-3">
+                🏦 {home.cards}
+              </Link>
+              <Link href="/dashboard/trips" className="block border-t border-slate-100 px-4 py-3">
+                🚗 {home.trips}
               </Link>
               <Link href="/dashboard/plan" className="block border-t border-slate-100 px-4 py-3">
                 💳 {getPricingDict(lang).myTitle}
