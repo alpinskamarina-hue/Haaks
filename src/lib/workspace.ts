@@ -1,10 +1,12 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import type { Profile } from "@/lib/documents";
 import { getDict, isLang } from "@/lib/i18n";
 
-// Signed-in worker with their profile and interface language.
-export async function loadWorkspace() {
+// Signed-in worker with their profile and interface language. cache(): the cabinet layout and the
+// page read it once per request instead of twice.
+export const loadWorkspace = cache(async function loadWorkspace() {
   const { supabase, user } = await requireUser();
   const profile = await ensureProfile(supabase, user.id);
   // "/" sends signed-in users back here, so redirecting there would loop.
@@ -13,7 +15,7 @@ export async function loadWorkspace() {
   if ((profile as { account_type?: string }).account_type === "company") redirect("/company");
   const lang = isLang(profile.language) ? profile.language : "en";
   return { supabase, user, profile, lang, t: getDict(lang) };
-}
+});
 
 type Supabase = Awaited<ReturnType<typeof requireUser>>["supabase"];
 

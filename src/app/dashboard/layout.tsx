@@ -7,7 +7,7 @@ import { StaffFab } from "@/components/StaffFab";
 import { STAFF_PAUSED } from "@/lib/staff";
 import { AutoCloseMenu } from "@/components/AutoCloseMenu";
 import { BottomNav, SideNav, type NavItem } from "@/components/NavLinks";
-import { loadFeed, newFittingCount } from "@/lib/feed-server";
+import { loadNewFittingCount } from "@/lib/feed-server";
 import { legalSummary } from "@/lib/legal";
 import { getHelp } from "@/lib/help";
 import { getHelperDict } from "@/lib/helper-i18n";
@@ -25,26 +25,34 @@ import { loadWorkspace, signedUrls } from "@/lib/workspace";
 // One cabinet for every service: sidebar on a computer, tab bar on a phone.
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { supabase, user, profile, lang, t } = await loadWorkspace();
-  // New fitting jobs since the worker last opened the feed: the number on the Feed button.
-  const newJobs = await loadFeed(supabase, user.id, profile)
-    .then(({ items }) => newFittingCount(items, (profile as typeof profile & { feed_seen_at?: string | null }).feed_seen_at))
-    .catch(() => 0);
-
   // Haaks admin: jobs waiting for a check, plus complaints.
   const isAdmin = Boolean((profile as typeof profile & { is_admin?: boolean }).is_admin);
-  const pendingJobs = isAdmin
-    ? await createServerAccountClient()
-        .then((server) =>
-          Promise.all([
-            server.from("company_jobs").select("id", { count: "exact", head: true }).eq("status", "pending"),
-            server.from("client_requests").select("id", { count: "exact", head: true }).eq("status", "pending"),
-            server.from("reports").select("id", { count: "exact", head: true }),
-            server.from("reviews").select("id", { count: "exact", head: true }).eq("status", "submitted").not("report_reason", "is", null),
-          ]),
-        )
-        .then(([jobs, clients, reports, reviews]) => (jobs.count ?? 0) + (clients.count ?? 0) + (reports.count ?? 0) + (reviews.count ?? 0))
-        .catch(() => 0)
-    : 0;
+  // The worker's own photo in the header: one tap to «Мой профиль».
+  const avatarPath = (profile as typeof profile & { avatar_path?: string | null }).avatar_path ?? null;
+  // Speed (2026-11-29): the badge, the admin counts and the photo link are asked at the same time,
+  // not one after another, and the badge no longer downloads the whole feed.
+  const [newJobs, pendingJobs, avatarUrl] = await Promise.all([
+    // New fitting jobs since the worker last opened the feed: the number on the Feed button.
+    loadNewFittingCount(supabase, user.id, profile, (profile as typeof profile & { feed_seen_at?: string | null }).feed_seen_at).catch(() => 0),
+    isAdmin
+      ? createServerAccountClient()
+          .then((server) =>
+            Promise.all([
+              server.from("company_jobs").select("id", { count: "exact", head: true }).eq("status", "pending"),
+              server.from("client_requests").select("id", { count: "exact", head: true }).eq("status", "pending"),
+              server.from("reports").select("id", { count: "exact", head: true }),
+              server.from("reviews").select("id", { count: "exact", head: true }).eq("status", "submitted").not("report_reason", "is", null),
+            ]),
+          )
+          .then(([jobs, clients, reports, reviews]) => (jobs.count ?? 0) + (clients.count ?? 0) + (reports.count ?? 0) + (reviews.count ?? 0))
+          .catch(() => 0)
+      : Promise.resolve(0),
+    avatarPath
+      ? signedUrls(supabase, [avatarPath])
+          .then((m) => m.get(avatarPath) ?? null)
+          .catch(() => null)
+      : Promise.resolve(null),
+  ]);
 
   const w = getWorkerDict(lang);
   const items: NavItem[] = [
@@ -65,9 +73,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const so = getSocialDict(lang);
   const help = getHelp(lang).ui;
   const home = getHomeDict(lang);
-  // The worker's own photo in the header: one tap to «Мой профиль».
-  const avatarPath = (profile as typeof profile & { avatar_path?: string | null }).avatar_path ?? null;
-  const avatarUrl = avatarPath ? ((await signedUrls(supabase, [avatarPath]).catch(() => new Map<string, string>())).get(avatarPath) ?? null) : null;
   const initials =
     (profile.full_name ?? "")
       .split(/\s+/)

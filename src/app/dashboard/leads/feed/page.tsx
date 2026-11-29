@@ -102,7 +102,9 @@ export default async function FeedPage({
   };
   const pro = isPaid(extra);
   // Free plan: replies to company and helper jobs, 3 per 24 hours.
-  const replyQuota = pro ? null : await freeLeft(supabase, "job_reply");
+  // Speed (2026-11-29): the reply quota and the nearby firms are asked together with the feed.
+  const replyQuotaPromise = pro ? Promise.resolve(null) : freeLeft(supabase, "job_reply");
+  const nearFirmsPromise = loadNearFirms(supabase, profile);
 
   const [{ items, sharesUnseen, trades, regions, match, opensLeft, opensInHours, hides }, lastVisit, { data: myReplyRows }, { data: myJobRows }, { data: myReports }, { data: targetRows }] = await Promise.all([
     loadFeed(supabase, user.id, profile),
@@ -113,6 +115,7 @@ export default async function FeedPage({
     supabase.from("reports").select("target_id").eq("target_kind", "job"),
     supabase.rpc("my_share_targets"),
   ]);
+  const replyQuota = await replyQuotaPromise;
   // Opening «Мне прислали» marks the sent jobs as seen (the red number goes away next time).
   if (showReceived && sharesUnseen > 0) await supabase.rpc("mark_shares_seen");
   const js = getJobShareDict(lang);
@@ -122,7 +125,7 @@ export default async function FeedPage({
   }));
   const myNick = (profile as typeof profile & { username?: string | null }).username ?? null;
   // «Фирмы рядом»: a tab of its own once there are firms within the builder's radius.
-  const firmCount = (await loadNearFirms(supabase, profile)).firms.length;
+  const firmCount = (await nearFirmsPromise).firms.length;
   const firmsTab = getFirmOfferDict(lang).tab;
   const reportedJobs = new Set((myReports ?? []).map((r) => r.target_id as string));
   const reportT = getReportDict(lang);

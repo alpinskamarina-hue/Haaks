@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Profile } from "@/lib/documents";
 import { distanceKm, feedScore, workerMatch, type FeedItem, type WorkerMatch } from "@/lib/feed";
 import type { requireUser } from "@/lib/auth";
@@ -38,8 +39,10 @@ export type HideNote = { reason: string | null; at: string };
 export const FREE_OPENS = 3;
 
 // The worker's feed: every job scored against their trade and cities, with what they did with it.
-export async function loadFeed(supabase: Supabase, userId: string, profile: Profile) {
-  const [{ data: items }, { data: places }, { data: actions }, { data: leads }, { data: unlocks }, { data: savedRows }, { data: shareRows }] = await Promise.all([
+export const loadFeed = cache(loadFeedUncached);
+
+async function loadFeedUncached(supabase: Supabase, userId: string, profile: Profile) {
+  const [{ data: items }, { data: places }, { data: actions }, { data: leads }, { data: unlocks }, { data: savedRows }, { data: shareRows }, { data: kvkRows }] = await Promise.all([
     supabase.rpc("feed_for_me"),
     supabase.rpc("feed_details"),
     supabase.from("feed_actions").select("item_id, action, reason, created_at").eq("user_id", userId),
@@ -47,8 +50,9 @@ export async function loadFeed(supabase: Supabase, userId: string, profile: Prof
     supabase.from("feed_unlocks").select("item_id, created_at").eq("user_id", userId),
     supabase.from("feed_saved").select("item_id").eq("user_id", userId),
     supabase.rpc("my_shared_jobs"),
+    // Asked together with the rest (it used to wait for them first).
+    supabase.rpc("kvk_checked_items"),
   ]);
-  const { data: kvkRows } = await supabase.rpc("kvk_checked_items");
   const kvkOk = new Set(((kvkRows ?? []) as (string | { kvk_checked_items: string })[]).map((r) => (typeof r === "string" ? r : r.kvk_checked_items)));
   const shares = ((shareRows ?? []) as (SharedFrom & { item_id: string })[]);
   const sharesOf = new Map<string, SharedFrom[]>();
@@ -101,6 +105,29 @@ export async function loadFeed(supabase: Supabase, userId: string, profile: Prof
   const inFeed = new Set(scored.map((i) => i.id));
   const sharesUnseen = shares.filter((sh) => !sh.seen_at && inFeed.has(sh.item_id)).length;
   return { items: scored, sharesUnseen, match, trades: match.trades, regions: match.regions, opensLeft, opensInHours, hides };
+}
+
+// The number on the Feed button, for every cabinet page. Same rule as newFittingCount() over
+// loadFeed(), but it asks only for the few columns the rule needs: the full feed is up to 500 jobs
+// with texts in every language (about 1 MB), which every page used to download just for this number.
+export async function loadNewFittingCount(supabase: Supabase, userId: string, profile: Profile, seenAt?: string | null) {
+  const [{ data: items }, { data: places }, { data: actions }] = await Promise.all([
+    supabase.rpc("feed_for_me").select("id, trades, city, published_at"),
+    supabase.rpc("feed_details"),
+    supabase.from("feed_actions").select("item_id, action").eq("user_id", userId),
+  ]);
+  const placeOf = new Map(
+    ((places ?? []) as { id: string; lat: number | null; lng: number | null; region: string | null; added_at: string }[]).map((p) => [p.id, p]),
+  );
+  const actionOf = new Map((actions ?? []).map((a) => [a.item_id as string, a.action as "hidden" | "taken"]));
+  const match = workerMatch(profile);
+  const since = newSince(seenAt);
+  return ((items ?? []) as { id: string; trades: string[] | null; city: string | null; published_at: string }[]).filter((row) => {
+    if (actionOf.has(row.id)) return false;
+    const place = placeOf.get(row.id);
+    const item = { trades: row.trades ?? [], city: row.city, lat: place?.lat ?? null, lng: place?.lng ?? null, region: place?.region ?? null };
+    return feedScore(item, match) >= FIT_SCORE && new Date(place?.added_at ?? row.published_at).getTime() > since;
+  }).length;
 }
 
 // A job "fits" when it matches the trade (if one is set) and is within the travel radius
