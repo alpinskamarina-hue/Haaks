@@ -93,10 +93,10 @@ function JobCard({ m, d, f, onDone }: { m: ShownStaffMessage; d: StaffDict; f: S
     <div className={`w-[88%] rounded-2xl rounded-bl-sm bg-white p-3 text-sm shadow-sm ${status === "skipped" ? "opacity-60" : ""}`}>
       <p className="text-xs font-semibold text-slate-500">{f.found}</p>
       <div className="mt-2 rounded-xl border border-slate-200 p-3">
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${KIND_STYLE[job.kind]}`}>{f.kinds[job.kind]}</span>
+        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${KIND_STYLE[job.kind]}`}>{f.kinds[job.kind]}</span>
         <p className="mt-1.5 font-semibold leading-snug">{job.title}</p>
         <p className="mt-0.5 text-xs text-slate-500">
-          {[job.city && `📍 ${job.city}`, job.budget && `💶 ${job.budget}`].filter(Boolean).join(" · ")}
+          {[job.city && `${job.city}`, job.budget && `${job.budget}`].filter(Boolean).join(" · ")}
         </p>
       </div>
       {m.body && <p className="mt-2 whitespace-pre-wrap">{m.body}</p>}
@@ -110,7 +110,7 @@ function JobCard({ m, d, f, onDone }: { m: ShownStaffMessage; d: StaffDict; f: S
           )}
           <div className="mt-1 flex gap-3 text-xs font-medium text-orange-700">
             <button type="button" onClick={copy}>
-              📋 {copied ? d.copied : d.copy}
+              {copied ? d.copied : d.copy}
             </button>
             {status === "new" && !editing && (
               <button type="button" onClick={() => setEditing(true)}>
@@ -417,7 +417,7 @@ export function StaffChat({
                 {m.profileRows && <StaffProfileCard messageId={m.id} rows={m.profileRows} done={!!m.profileDone} d={profileDict} />}
                 {m.action && <StaffDraftCard messageId={m.id} draft={m.action} doneHref={m.actionHref ?? null} d={draftDict} />}
                 <button type="button" onClick={() => copy(m)} className="mt-2 block text-xs font-medium text-orange-700">
-                  📋 {copied === m.id ? d.copied : d.copy}
+                  {copied === m.id ? d.copied : d.copy}
                 </button>
                 <StaffRate messageId={m.id} initial={m.rating ?? null} d={rate} />
                   </>
@@ -471,7 +471,7 @@ export function StaffChat({
                   type="button"
                   onClick={() => setPhotos(photos.filter((_, j) => j !== i))}
                   aria-label="✕"
-                  className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-slate-700 text-[10px] text-white"
+                  className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-slate-700 text-xs text-white"
                 >
                   ✕
                 </button>
@@ -513,7 +513,7 @@ export function StaffChat({
             </button>
           )}
         </div>
-        <p className="mt-2 text-center text-[11px] text-slate-400">{d.disclaimer}</p>
+        <p className="mt-2 text-center text-xs text-slate-400">{d.disclaimer}</p>
       </div>
     </div>
   );

@@ -15,7 +15,7 @@ export function StaffPriceCard({ messageId, card, doneHref, d }: { messageId: st
 
   return (
     <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm">
-      <p className="font-semibold">✏️ {d.title}: {card.title}</p>
+      <p className="font-semibold">{d.title}: {card.title}</p>
       <ul className="mt-2 space-y-2">
         {card.rows.map((r, i) => (
           <li key={i}>
@@ -50,7 +50,7 @@ export function StaffPriceCard({ messageId, card, doneHref, d }: { messageId: st
         </button>
       )}
       {error && <p className="mt-2 text-xs text-red-700">{error}</p>}
-      {!href && <p className="mt-2 text-xs text-slate-500">🔒 {d.note}</p>}
+      {!href && <p className="mt-2 text-xs text-slate-500">{d.note}</p>}
     </div>
   );
 }

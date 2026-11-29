@@ -118,7 +118,7 @@ export function SocialProfile({
       <div className="mx-4 mt-3 flex flex-wrap gap-2">
         {own ? (
           <Link href="/dashboard/profile" className="flex-1 rounded-xl bg-slate-900 py-2.5 text-center font-bold text-white">
-            ✏️ {s.edit}
+            {s.edit}
           </Link>
         ) : inviteHref ? (
           <Link href={inviteHref} className="flex-1 rounded-xl bg-orange-600 py-2.5 text-center font-bold text-white">
@@ -126,7 +126,7 @@ export function SocialProfile({
           </Link>
         ) : passportHref ? (
           <a href={passportHref} className="flex-1 rounded-xl bg-orange-600 py-2.5 text-center font-bold text-white">
-            📄 {s.documents}
+            {s.documents}
           </a>
         ) : null}
         <span className="flex flex-1 justify-center [&>button]:w-full [&>button]:justify-center [&>button]:rounded-xl [&>button]:py-2.5">
@@ -157,7 +157,7 @@ export function SocialProfile({
                 <a key={x.url} href={x.url} target="_blank" rel="noopener" className="relative block aspect-square overflow-hidden rounded-md bg-slate-100">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={x.url} alt="" className="h-full w-full object-cover" />
-                  <span className="absolute bottom-1 left-1 max-w-[90%] truncate rounded bg-black/55 px-1.5 text-[10px] text-white">{x.title}</span>
+                  <span className="absolute bottom-1 left-1 max-w-[90%] truncate rounded bg-black/55 px-1.5 text-xs text-white">{x.title}</span>
                 </a>
               ))}
             </div>

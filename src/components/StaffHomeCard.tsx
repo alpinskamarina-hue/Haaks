@@ -29,7 +29,7 @@ export function StaffHomeCard({
       <div className="flex items-center gap-3">
         <img src={face} alt="" className="h-14 w-14 shrink-0 rounded-full border-2 border-white object-cover" />
         <div className="min-w-0">
-          <p className="text-xs font-semibold text-violet-200">{ultra ? `🟢 ${s.chat.role}` : `✨ ${s.badge}`}</p>
+          <p className="text-xs font-semibold text-violet-200">{ultra ? `${s.chat.role}` : `${s.badge}`}</p>
           <h2 className="text-lg font-bold leading-snug">{ultra ? name : s.title}</h2>
         </div>
       </div>
@@ -52,7 +52,7 @@ export function StaffHomeCard({
       <div className="mt-3">
         {ultra ? (
           <Link href="/dashboard/staff" className="block rounded-xl bg-white px-4 py-2.5 text-center font-semibold text-violet-800">
-            💬 {f.openChat}
+            {f.openChat}
           </Link>
         ) : canTrial ? (
           <form action={startUltraTrial}>

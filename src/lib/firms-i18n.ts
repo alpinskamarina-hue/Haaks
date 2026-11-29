@@ -24,7 +24,7 @@ const DICTS: Record<Lang, FirmsDict> = {
     title: "Фирмы рядом",
     intro:
       "Строительные фирмы рядом с вами. Это не заказы: позвоните или напишите им и предложите себя как субподрядчика.",
-    card: "🏢 Фирмы рядом",
+    card: "Фирмы рядом",
     cardText: "Строительные фирмы рядом: {n}",
     site: "Сайт",
     call: "Позвонить",
@@ -41,7 +41,7 @@ const DICTS: Record<Lang, FirmsDict> = {
     title: "Фірми поруч",
     intro:
       "Будівельні фірми поруч з вами. Це не замовлення: зателефонуйте або напишіть їм і запропонуйте себе як субпідрядника.",
-    card: "🏢 Фірми поруч",
+    card: "Фірми поруч",
     cardText: "Будівельні фірми поруч: {n}",
     site: "Сайт",
     call: "Зателефонувати",
@@ -58,7 +58,7 @@ const DICTS: Record<Lang, FirmsDict> = {
     title: "Firmy w pobliżu",
     intro:
       "Firmy budowlane w Twojej okolicy. To nie są zlecenia: zadzwoń lub napisz i zaproponuj się jako podwykonawca.",
-    card: "🏢 Firmy w pobliżu",
+    card: "Firmy w pobliżu",
     cardText: "Firmy budowlane w pobliżu: {n}",
     site: "Strona",
     call: "Zadzwoń",
@@ -75,7 +75,7 @@ const DICTS: Record<Lang, FirmsDict> = {
     title: "Firme în apropiere",
     intro:
       "Firme de construcții din apropiere. Nu sunt comenzi: sună-le sau scrie-le și oferă-te ca subcontractor.",
-    card: "🏢 Firme în apropiere",
+    card: "Firme în apropiere",
     cardText: "Firme de construcții în apropiere: {n}",
     site: "Site",
     call: "Sună",
@@ -92,7 +92,7 @@ const DICTS: Record<Lang, FirmsDict> = {
     title: "Yakındaki firmalar",
     intro:
       "Yakınınızdaki inşaat firmaları. Bunlar iş ilanı değil: arayın veya yazın ve kendinizi taşeron olarak önerin.",
-    card: "🏢 Yakındaki firmalar",
+    card: "Yakındaki firmalar",
     cardText: "Yakındaki inşaat firmaları: {n}",
     site: "Web sitesi",
     call: "Ara",
@@ -109,7 +109,7 @@ const DICTS: Record<Lang, FirmsDict> = {
     title: "Firms nearby",
     intro:
       "Construction firms near you. These are not jobs: call or write to them and offer yourself as a subcontractor.",
-    card: "🏢 Firms nearby",
+    card: "Firms nearby",
     cardText: "Construction firms nearby: {n}",
     site: "Website",
     call: "Call",
@@ -126,7 +126,7 @@ const DICTS: Record<Lang, FirmsDict> = {
     title: "Bedrijven in de buurt",
     intro:
       "Bouwbedrijven bij jou in de buurt. Dit zijn geen klussen: bel of mail ze en bied jezelf aan als onderaannemer.",
-    card: "🏢 Bedrijven in de buurt",
+    card: "Bedrijven in de buurt",
     cardText: "Bouwbedrijven in de buurt: {n}",
     site: "Website",
     call: "Bellen",

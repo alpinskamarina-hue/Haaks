@@ -200,7 +200,7 @@ export default async function OrderPage({
             className={`whitespace-nowrap rounded-xl px-1 py-2 ${k === tab ? "bg-white text-slate-900 shadow-sm" : "text-slate-600"}`}
           >
             {tabLabel[k]}
-            {tabCount[k] > 0 && <span className="ml-0.5 text-[10px] text-orange-600">{tabCount[k]}</span>}
+            {tabCount[k] > 0 && <span className="ml-0.5 text-xs text-orange-600">{tabCount[k]}</span>}
           </Link>
         ))}
       </nav>
@@ -302,13 +302,13 @@ export default async function OrderPage({
             <section className="rounded-2xl border border-orange-200 bg-orange-50 p-4">
               {work ? (
                 <Link href={`/dashboard/works/${work.id}`} className="font-semibold text-orange-800 underline">
-                  🧱 {wk.openWork}
+                  {wk.openWork}
                 </Link>
               ) : (
                 <>
                   <p className="text-sm text-orange-900">{wk.fromOrderHint}</p>
                   <Link href={`/dashboard/works/new?order=${order.id}`} className="mt-2 inline-block rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white">
-                    🧱 {wk.fromOrder}
+                    {wk.fromOrder}
                   </Link>
                 </>
               )}

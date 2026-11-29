@@ -42,7 +42,7 @@ export function WorkCard({
             <a key={x.u} href={x.u} target="_blank" rel="noopener" className="relative block aspect-square overflow-hidden rounded-md bg-slate-100">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={x.u} alt="" className="h-full w-full object-cover" />
-              {x.before && <span className="absolute bottom-1 left-1 rounded bg-black/60 px-1.5 text-[10px] font-semibold text-white">{labels.before}</span>}
+              {x.before && <span className="absolute bottom-1 left-1 rounded bg-black/60 px-1.5 text-xs font-semibold text-white">{labels.before}</span>}
             </a>
           ))}
         </div>
@@ -52,7 +52,7 @@ export function WorkCard({
           <h3 className="font-semibold">{work.title}</h3>
           {editHref && (
             <Link href={editHref} className="shrink-0 text-sm font-medium text-orange-700 underline">
-              ✏️ {labels.edit}
+              {labels.edit}
             </Link>
           )}
         </div>

@@ -25,7 +25,7 @@ export function WhatsNew({
       <div className="flex items-start gap-3">
         <Mascot size={64} className="shrink-0" />
         <div className="min-w-0">
-          <h2 className="text-lg font-bold">✨ {t.title}</h2>
+          <h2 className="text-lg font-bold">{t.title}</h2>
           <p className="text-sm text-slate-700">{t.intro}</p>
         </div>
       </div>

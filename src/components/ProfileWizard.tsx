@@ -455,7 +455,7 @@ export function ProfileWizard({
               <p className="mt-1 text-slate-600">{w.s4Hint}</p>
             </div>
             <div className={card}>
-              <p className="font-semibold">🚐 {w.vehicleTitle}</p>
+              <p className="font-semibold">{w.vehicleTitle}</p>
               <Choice options={VEHICLES} value={vehicle as (typeof VEHICLES)[number] | null} label={(v) => w.vehicle[v]} onChange={setVehicle} />
               {vehicle && vehicle !== "none" && (
                 <>
@@ -477,7 +477,7 @@ export function ProfileWizard({
               )}
             </div>
             <div className={card}>
-              <p className="font-semibold">🧰 {w.toolsTitle}</p>
+              <p className="font-semibold">{w.toolsTitle}</p>
               <Choice options={TOOLS} value={tools as (typeof TOOLS)[number] | null} label={(v) => w.tools[v]} onChange={setTools} />
               <p className="mt-3 text-sm font-medium">{w.equipmentTitle}</p>
               <div className="mt-1 flex flex-wrap gap-1.5 text-sm">
@@ -496,7 +496,7 @@ export function ProfileWizard({
               </div>
             </div>
             <div className={card}>
-              <p className="font-semibold">👷 {w.worksTitle}</p>
+              <p className="font-semibold">{w.worksTitle}</p>
               <Choice options={WORKS_WITH} value={worksWith as (typeof WORKS_WITH)[number] | null} label={(v) => w.worksWith[v]} onChange={setWorksWith} />
               {worksWith === "team" && (
                 <label className="mt-3 flex items-center justify-between gap-3 text-sm font-medium">

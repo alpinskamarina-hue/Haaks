@@ -93,17 +93,17 @@ export default async function DashboardLayout({ children }: { children: React.Re
             {name}
           </Link>
           <Link href="/dashboard/settings" className="flex items-center gap-2 text-sm text-slate-600">
-            ⚙️ {t.settingsTitle}
+            {t.settingsTitle}
           </Link>
           <Link href="/dashboard/plan" className="flex items-center gap-2 text-sm text-slate-600">
-            💳 {getPricingDict(lang).myTitle}
+            {getPricingDict(lang).myTitle}
           </Link>
           {/* Moved here from the «Ещё» tiles on home (Nasim 2026-11-29). */}
           <Link href="/dashboard/cards" className="flex items-center gap-2 text-sm text-slate-600">
-            🏦 {home.cards}
+            {home.cards}
           </Link>
           <Link href="/dashboard/trips" className="flex items-center gap-2 text-sm text-slate-600">
-            🚗 {home.trips}
+            {home.trips}
           </Link>
           <HelpButton label={help.help} variant="line" />
           <nav className="flex flex-wrap gap-x-3 text-xs text-slate-400">
@@ -139,46 +139,46 @@ export default async function DashboardLayout({ children }: { children: React.Re
             </summary>
             <div className="absolute right-0 top-10 z-20 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white text-sm shadow-lg">
               <Link href="/dashboard/profile" className="block px-4 py-3">
-                👤 {w.navProfile}
+                {w.navProfile}
               </Link>
               <Link href="/dashboard/settings" className="block border-t border-slate-100 px-4 py-3">
-                ⚙️ {t.settingsTitle}
+                {t.settingsTitle}
               </Link>
               <Link href="/dashboard/accountant" className="block border-t border-slate-100 px-4 py-3">
-                📁 {getAccountantDict(lang).title}
+                {getAccountantDict(lang).title}
               </Link>
               {/* Moved here from the «Ещё» tiles on home (Nasim 2026-11-29). */}
               <Link href="/dashboard/materials" className="block border-t border-slate-100 px-4 py-3">
-                🧱 {home.materials}
+                {home.materials}
               </Link>
               <Link href="/dashboard/helpers" className="block border-t border-slate-100 px-4 py-3">
-                👷 {home.helpers}
+                {home.helpers}
               </Link>
               <Link href="/dashboard/cards" className="block border-t border-slate-100 px-4 py-3">
-                🏦 {home.cards}
+                {home.cards}
               </Link>
               <Link href="/dashboard/trips" className="block border-t border-slate-100 px-4 py-3">
-                🚗 {home.trips}
+                {home.trips}
               </Link>
               <Link href="/dashboard/plan" className="block border-t border-slate-100 px-4 py-3">
-                💳 {getPricingDict(lang).myTitle}
+                {getPricingDict(lang).myTitle}
               </Link>
               <Link href="/dashboard/help" className="block border-t border-slate-100 px-4 py-3">
-                ❓ {help.help}
+                {help.help}
               </Link>
               {isAdmin && (
                 <Link href="/dashboard/moderation" className="flex items-center gap-2 border-t border-slate-100 px-4 py-3">
-                  🛡 Модерация
+                  Модерация
                   {pendingJobs > 0 && <span className="rounded-full bg-red-600 px-1.5 text-xs font-bold text-white">{pendingJobs}</span>}
                 </Link>
               )}
               {isAdmin && (
                 <Link href="/dashboard/analytics" className="block border-t border-slate-100 px-4 py-3">
-                  📊 Аналитика
+                  Аналитика
                 </Link>
               )}
               <form action={signOut} className="border-t border-slate-100">
-                <button className="block w-full px-4 py-3 text-left">🚪 {t.signOut}</button>
+                <button className="block w-full px-4 py-3 text-left">{t.signOut}</button>
               </form>
             </div>
           </AutoCloseMenu>

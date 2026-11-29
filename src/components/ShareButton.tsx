@@ -62,7 +62,7 @@ function SendInHaaks({ itemId, t, recent }: HaaksShare) {
 
   return (
     <div className="m-2 rounded-xl border-2 border-orange-500 bg-orange-50 p-2.5">
-      <p className="mb-2 text-sm font-bold text-orange-900">👤 {t.sendTitle}</p>
+      <p className="mb-2 text-sm font-bold text-orange-900">{t.sendTitle}</p>
       <label className="flex items-center rounded-lg border border-slate-300 bg-white px-2.5 focus-within:ring-2 focus-within:ring-orange-400">
         <span className="font-semibold text-slate-400">@</span>
         <input

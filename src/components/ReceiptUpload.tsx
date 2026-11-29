@@ -105,7 +105,7 @@ export function ReceiptUpload({
           onClick={() => cameraRef.current?.click()}
           className={`${button} bg-orange-600 text-white`}
         >
-          📷 {t.takePhoto}
+          {t.takePhoto}
         </button>
         <button
           type="button"

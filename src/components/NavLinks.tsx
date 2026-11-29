@@ -66,7 +66,7 @@ export function SideNav({ items }: { items: NavItem[] }) {
             <Icon name={item.icon} />
             <span className="flex-1">{item.label}</span>
             {badge(item) > 0 ? (
-              <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-semibold text-white">{count(badge(item))}</span>
+              <span className="rounded-full bg-orange-600 px-2 py-0.5 text-xs font-bold text-white">{count(badge(item))}</span>
             ) : (
               item.dot && <span className="h-2.5 w-2.5 rounded-full bg-orange-600" />
             )}
@@ -90,12 +90,12 @@ export function BottomNav({ items }: { items: NavItem[] }) {
             <li key={item.href}>
               <Link
                 href={item.href}
-                className={`relative flex flex-col items-center gap-0.5 px-0.5 py-2 text-[10.5px] font-medium ${active ? "text-orange-600" : "text-slate-500"}`}
+                className={`relative flex flex-col items-center gap-0.5 px-0.5 py-2 text-xs font-semibold ${active ? "text-orange-600" : "text-slate-500"}`}
               >
                 <Icon name={item.icon} className="h-6 w-6" />
                 <span className="w-full truncate text-center">{item.short ?? item.label}</span>
                 {badge(item) > 0 ? (
-                  <span className="absolute left-1/2 top-0.5 ml-1.5 min-w-[18px] rounded-full bg-red-600 px-1 text-center text-[11px] font-bold leading-[18px] text-white ring-2 ring-white">
+                  <span className="absolute left-1/2 top-0.5 ml-1.5 min-w-[18px] rounded-full bg-orange-600 px-1 text-center text-xs font-bold leading-[18px] text-white ring-2 ring-white">
                     {count(badge(item))}
                   </span>
                 ) : (

@@ -78,7 +78,7 @@ export function OrderPhotos({
           ))}
         </div>
         <label className={`block cursor-pointer rounded-xl bg-orange-600 py-3 text-center font-bold text-white ${busy ? "opacity-60" : ""}`}>
-          📸 {busy ? labels.uploading : `${labels.add} · ${labels[kind]}`}
+          {busy ? labels.uploading : `${labels.add} · ${labels[kind]}`}
           <input ref={input} type="file" accept="image/*" multiple disabled={busy} className="hidden" onChange={(e) => upload(e.target.files)} />
         </label>
         {error && <p className="text-sm text-red-700">{error}</p>}

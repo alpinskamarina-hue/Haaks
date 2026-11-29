@@ -26,11 +26,11 @@ export function MyReplies({
 }) {
   return (
     <main className="mx-auto max-w-3xl space-y-5 px-4 py-6">
-      <h1 className="text-2xl font-bold">🙋 {rt.pageTitle}</h1>
+      <h1 className="text-2xl font-bold">{rt.pageTitle}</h1>
       {top}
 
       <section id="catalog" className={`rounded-xl border p-4 ${inCatalog ? "border-green-200 bg-green-50" : "border-orange-200 bg-orange-50"}`}>
-        <h2 className="font-semibold">🔎 {rt.catalogTitle}</h2>
+        <h2 className="font-semibold">{rt.catalogTitle}</h2>
         <p className="mt-1 text-sm text-slate-700">{rt.catalogText}</p>
         {inCatalog && <p className="mt-2 text-sm font-semibold text-green-800">{rt.catalogIsOn}</p>}
         {inCatalog && catalogUntil && (
@@ -57,13 +57,13 @@ export function MyReplies({
       </section>
 
       <Link href="/dashboard/helpers" className="block rounded-xl border border-sky-200 bg-sky-50 p-4">
-        <h2 className="font-semibold">👷 {helper.nav} →</h2>
+        <h2 className="font-semibold">{helper.nav} →</h2>
         <p className="mt-1 text-sm text-slate-700">{helper.cardText}</p>
       </Link>
 
       {invites.length > 0 && (
         <section className="space-y-3">
-          <h2 className="text-lg font-semibold">✉️ {rt.invitesTitle}</h2>
+          <h2 className="text-lg font-semibold">{rt.invitesTitle}</h2>
           <ul className="space-y-3">
             {invites.map((i) => (
               <li key={i.id} className="rounded-xl border border-purple-200 bg-white p-4">
@@ -99,7 +99,7 @@ export function MyReplies({
         </section>
       )}
 
-      <h2 className="text-lg font-semibold">🙋 {rt.myTitle}</h2>
+      <h2 className="text-lg font-semibold">{rt.myTitle}</h2>
       {replies.length === 0 ? (
         <p className="rounded-xl border border-slate-200 bg-white p-5 text-center text-slate-500">
           {rt.myEmpty}{" "}
@@ -140,12 +140,12 @@ function Contacts({ rt, name, phone, email }: { rt: ReplyDict; name: string | nu
       <div className="mt-2 flex flex-wrap gap-2">
         {phone && (
           <a href={`tel:${phone.replace(/\s/g, "")}`} className="rounded-lg bg-green-600 px-3 py-2 font-semibold text-white">
-            📞 {rt.call} · {phone}
+            {rt.call} · {phone}
           </a>
         )}
         {email && (
           <a href={`mailto:${email}`} className="break-all rounded-lg border border-green-600 px-3 py-2 font-semibold text-green-800">
-            ✉️ {rt.write} · {email}
+            {rt.write} · {email}
           </a>
         )}
       </div>

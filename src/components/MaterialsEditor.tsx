@@ -124,7 +124,7 @@ export function MaterialsEditor({
       </div>
 
       <div>
-        <p className="text-sm font-medium">🔗 {m.linkLabel}</p>
+        <p className="text-sm font-medium">{m.linkLabel}</p>
         <div className="mt-1 flex gap-2">
           <input
             type="text"

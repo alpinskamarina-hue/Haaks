@@ -60,7 +60,7 @@ export function StaffDraftCard({ messageId, draft, doneHref, d }: { messageId: s
         </button>
       )}
       {error && <p className="mt-2 text-xs text-red-700">{d.failed}</p>}
-      <p className="mt-2 text-xs text-slate-500">🔒 {d.note}</p>
+      <p className="mt-2 text-xs text-slate-500">{d.note}</p>
     </div>
   );
 }

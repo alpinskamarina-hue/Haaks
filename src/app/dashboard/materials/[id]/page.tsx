@@ -63,7 +63,7 @@ export default async function MaterialListPage({ params }: { params: Promise<{ i
         </section>
       )}
       {list.status === "sent" && list.viewed_at && (
-        <p className="rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-900">👁 {m.viewed}</p>
+        <p className="rounded-lg bg-blue-50 px-3 py-2 text-sm text-blue-900">{m.viewed}</p>
       )}
 
       {cardButtons.length > 0 && (

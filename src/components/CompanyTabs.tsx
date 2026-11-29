@@ -12,10 +12,10 @@ export function CompanyTabs({ jobs, builders }: { jobs: string; builders: string
   return (
     <nav className="mx-auto flex max-w-3xl px-4">
       <Link href="/company" className={tab(!onBuilders)}>
-        📋 {jobs}
+        {jobs}
       </Link>
       <Link href="/company/builders" className={tab(onBuilders)}>
-        👷 {builders}
+        {builders}
       </Link>
     </nav>
   );

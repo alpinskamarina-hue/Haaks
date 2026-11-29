@@ -117,7 +117,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
 
       {!STAFF_PAUSED && (
       <section id="staff" className={`${card} scroll-mt-20`}>
-        <p className={head}>🤖 {sd.nav}</p>
+        <p className={head}>{sd.nav}</p>
         <Link href="/dashboard/staff/settings?from=settings" className={row}>
           <span className="flex min-w-0 items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -132,12 +132,12 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <span className="text-slate-300">›</span>
         </Link>
         <Link href="/dashboard/staff/settings?from=settings" className={`${row} font-medium text-orange-700`}>
-          ⚙ {sf.setup}
+          {sf.setup}
           <span className="text-slate-300">›</span>
         </Link>
         <Link href="/dashboard/staff/settings?from=settings#feed" className={row}>
           <span>
-            📋 {sf.rulesTitle}
+            {sf.rulesTitle}
             <span className="block text-sm text-slate-500">
               {(staffRules.staff_feed ?? true) ? sf.feedOn.replace("{n}", String(staffRules.staff_feed_max ?? 5)) : sf.feedOff}
             </span>
@@ -145,7 +145,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <span className="text-slate-300">›</span>
         </Link>
         <Link href="/dashboard/staff" className={`${row} text-slate-700`}>
-          💬 {sf.openChat}
+          {sf.openChat}
           <span className="text-slate-300">›</span>
         </Link>
       </section>
@@ -174,7 +174,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <PushToggle publicKey={vapidPublicKey()} t={pushTexts(f)} />
         </div>
         <div id="telegram" className="border-t border-slate-100 px-4 py-3">
-          <p className="font-medium">✈️ {f.tgTitle}</p>
+          <p className="font-medium">{f.tgTitle}</p>
           {extra.telegram_chat_id ? (
             <div className="mt-1 flex items-center justify-between gap-3">
               <p className="text-sm text-green-700">✓ {f.tgConnected}</p>
@@ -203,7 +203,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           )}
         </div>
         <form action={saveFeedNotifications} className="space-y-2 border-t border-slate-100 px-4 py-3 text-sm">
-          <p className="text-base font-medium">✉️ {f.notifyTitle}</p>
+          <p className="text-base font-medium">{f.notifyTitle}</p>
           {(
             [
               ["off", f.notifyOff],
@@ -288,7 +288,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           {profileUrl && (
             <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
               <a href={`/@${username}`} className="rounded-lg bg-slate-900 px-3 py-2 font-medium text-white">
-                👤 {so.nickOpen}
+                {so.nickOpen}
               </a>
               <CopyButton value={profileUrl} label={so.share} />
             </div>
@@ -298,7 +298,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <form action={setInSearch.bind(null, !inSearch)} className="border-t border-slate-100">
             <button className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left">
               <span>
-                <span className="block">🔍 {so.inSearch}</span>
+                <span className="block">{so.inSearch}</span>
                 <span className="block text-xs text-slate-500">{so.inSearchHint}</span>
               </span>
               <Switch on={inSearch} />
@@ -309,7 +309,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <form action={setShareFrom.bind(null, !shareOn)} className="border-t border-slate-100">
             <button className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left">
               <span>
-                <span className="block">📨 {js.setting}</span>
+                <span className="block">{js.setting}</span>
                 <span className="block text-xs text-slate-500">{js.settingHint}</span>
               </span>
               <Switch on={shareOn} />
@@ -319,7 +319,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         <form action={setPassportEnabled.bind(null, !profile.passport_enabled)} className="border-t border-slate-100">
           <button className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left">
             <span>
-              <span className="block">🪪 {s.passportOpen}</span>
+              <span className="block">{s.passportOpen}</span>
               <span className="block text-xs text-slate-500">{s.passportOpenHint}</span>
             </span>
             <Switch on={Boolean(profile.passport_enabled)} />

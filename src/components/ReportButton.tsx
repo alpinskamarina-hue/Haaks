@@ -16,10 +16,10 @@ export function ReportButton({
   t: ReportDict;
   sent: boolean;
 }) {
-  if (sent) return <p className="text-xs text-slate-400">⚠️ {t.sent}</p>;
+  if (sent) return <p className="text-xs text-slate-400">{t.sent}</p>;
   return (
     <details className="text-sm">
-      <summary className="cursor-pointer list-none text-xs text-slate-400 hover:text-slate-600">⚠️ {t.report}</summary>
+      <summary className="cursor-pointer list-none text-xs text-slate-400 hover:text-slate-600">{t.report}</summary>
       <form action={reportTarget} className="mt-2 space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 p-3">
         <input type="hidden" name="kind" value={kind} />
         <input type="hidden" name="target" value={target} />

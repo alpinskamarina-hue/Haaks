@@ -148,7 +148,7 @@ export default async function Dashboard({
         </div>
 
         <div className="mt-4 rounded-xl bg-orange-50 p-4">
-          <p className="font-semibold">📤 {tp.sendTitle}</p>
+          <p className="font-semibold">{tp.sendTitle}</p>
           <p className="mt-0.5 text-sm text-slate-600">{tp.sendHint}</p>
           {profile.passport_enabled ? (
             <div className="mt-3 flex flex-wrap gap-2 text-sm">
@@ -164,7 +164,7 @@ export default async function Dashboard({
                 href={`mailto:?subject=${encodeURIComponent(message.subject)}&body=${encodeURIComponent(message.body)}`}
                 className="rounded-lg bg-slate-900 px-3 py-2 font-semibold text-white"
               >
-                ✉ {tp.email}
+                {tp.email}
               </a>
               <CopyButton value={message.body} label={tp.copyText} />
               {documents.some((d) => d.show_in_passport) && (
@@ -303,7 +303,7 @@ function DocumentItem({ doc, t, fileUrl }: { doc: DocumentRow; t: Dict; fileUrl?
       {doc.ai_summary && <p className="mt-2 text-sm">{doc.ai_summary}</p>}
       {doc.ai_warnings.map((w) => (
         <p key={w} className="mt-1 text-sm text-amber-800">
-          ⚠ {w}
+          {w}
         </p>
       ))}
       {doc.ai_status === "failed" && <p className="mt-2 text-sm text-amber-800">{t.aiFailed}</p>}

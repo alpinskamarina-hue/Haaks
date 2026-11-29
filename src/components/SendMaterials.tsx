@@ -41,7 +41,7 @@ export function SendMaterials({
         onClick={() => open(`mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`)}
         className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white"
       >
-        ✉ E-mail
+        E-mail
       </button>
       <button type="button" onClick={copy} className={button}>
         {copied ? `✓ ${labels.copied}` : `⧉ ${labels.copy}`}

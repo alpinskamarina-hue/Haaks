@@ -137,7 +137,7 @@ export default async function InvoicePage({
 
       {missing.length > 0 && (
         <section className="rounded-2xl border border-amber-300 bg-amber-50 p-5 text-sm">
-          <p className="font-semibold">⚠ {t.invoiceMissingDetails}</p>
+          <p className="font-semibold">{t.invoiceMissingDetails}</p>
           <p className="mt-1">{missing.join(", ")}</p>
           <Link href="/dashboard/passport#profile" className="mt-2 inline-block underline">
             {t.fillProfile}
@@ -204,7 +204,7 @@ export default async function InvoicePage({
 
         <div className="mt-4 flex flex-wrap gap-2">
           <a href={link} target="_blank" className={button}>
-            🖨 {t.openInvoice}
+            {t.openInvoice}
           </a>
           {invoice.status !== "draft" && (
             <a href={`/dashboard/invoices/${invoice.id}/ubl`} download title={iv.ublHint} className={button}>
@@ -243,7 +243,7 @@ export default async function InvoicePage({
 
       {fixNumbers && (
         <details className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <summary className="cursor-pointer font-semibold">✏️ {iv.fix}</summary>
+          <summary className="cursor-pointer font-semibold">{iv.fix}</summary>
           <p className="mt-2 text-sm text-slate-700">{iv.fixText}</p>
           <ol className="mt-2 space-y-2 text-sm">
             <li className="rounded-xl border border-slate-200 p-3">1. {fill(iv.fixCredit, { number: fixNumbers[0]!, sum: euro(-invoiceTotals(invoice.lines, invoice.vat_mode).incl) })}</li>

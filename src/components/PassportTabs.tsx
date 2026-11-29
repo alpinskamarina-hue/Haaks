@@ -80,7 +80,7 @@ export function PassportTabsView({
           target="_blank"
           className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700"
         >
-          👁 {l.client}
+          {l.client}
         </a>
       </div>
       <nav className="grid grid-cols-4 gap-1 rounded-xl bg-slate-100 p-1" aria-label={l.title}>

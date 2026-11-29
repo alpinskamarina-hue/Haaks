@@ -308,7 +308,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
             return (
               <li key={`${g.kind}:${g.target}`} className="rounded-xl border border-red-200 bg-white p-4 sm:p-5">
                 <p className="text-xs font-semibold uppercase text-red-700">
-                  ⚠️ {g.kind === "job" ? "Жалоба на заказ" : "Жалоба на строителя в каталоге"} · {g.reasons.length}
+                  {g.kind === "job" ? "Жалоба на заказ" : "Жалоба на строителя в каталоге"} · {g.reasons.length}
                 </p>
                 <h3 className="mt-1 font-semibold">
                   {g.kind === "job" ? `${job?.title ?? "Заказ уже удалён"}${job?.city ? `, ${job.city}` : ""}` : (worker?.full_name ?? "Профиль удалён")}
@@ -354,7 +354,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
           {(reviewReports ?? []).map((r) => (
             <li key={r.id} className="space-y-3 rounded-xl border border-red-200 bg-white p-4 sm:p-5">
               <p className="text-xs font-semibold uppercase text-red-700">
-                ⚠️ Строитель {reviewWorkerName.get(r.worker_id) ?? "—"} жалуется: {r.report_reason ? rvRu.reasons[r.report_reason] : ""}
+                Строитель {reviewWorkerName.get(r.worker_id) ?? "—"} жалуется: {r.report_reason ? rvRu.reasons[r.report_reason] : ""}
                 {r.held ? " · отзыв скрыт до решения" : " · отзыв уже виден"}
               </p>
               {r.report_note && <p className="text-sm text-slate-700">«{r.report_note}»</p>}
@@ -388,7 +388,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
           {(staffRatings ?? []).map((r) => (
             <li key={r.message_id} className={`space-y-2 rounded-xl border bg-white p-4 text-sm ${r.rating === -1 ? "border-red-200" : "border-slate-200"}`}>
               <p className={`text-xs font-semibold uppercase ${r.rating === -1 ? "text-red-700" : "text-emerald-700"}`}>
-                {r.rating === -1 ? "👎 Плохой ответ" : "👍 Хороший ответ"}
+                {r.rating === -1 ? "Плохой ответ" : "Хороший ответ"}
                 {r.reason ? ` · ${rateRu.reasons[r.reason]}` : ""} · {dayMonthYear(r.updated_at.slice(0, 10))}
               </p>
               {r.comment && <p className="text-slate-800">«{r.comment}»</p>}

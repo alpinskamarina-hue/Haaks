@@ -32,7 +32,7 @@ export default async function HelperJobsPage({ searchParams }: { searchParams: P
   return (
     <main className="mx-auto max-w-3xl space-y-5 px-4 py-6">
       <div>
-        <h1 className="text-2xl font-bold">👷 {t.title}</h1>
+        <h1 className="text-2xl font-bold">{t.title}</h1>
         <FeedSourceInfo source="helper" lang={lang} text={t.intro} className="mt-2" />
       </div>
       <CompanyNotice t={t} ok={sp.ok} error={sp.error} />

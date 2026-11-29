@@ -69,7 +69,7 @@ export function StaffOrderCard({ messageId, card, doneHref, d }: { messageId: st
         </button>
       )}
       {error && <p className="mt-2 text-xs text-red-700">{d.failed}</p>}
-      {!href && <p className="mt-2 text-xs text-slate-500">🔒 {card.kind === "invoice" ? d.invoiceNote : d.note}</p>}
+      {!href && <p className="mt-2 text-xs text-slate-500">{card.kind === "invoice" ? d.invoiceNote : d.note}</p>}
     </div>
   );
 }

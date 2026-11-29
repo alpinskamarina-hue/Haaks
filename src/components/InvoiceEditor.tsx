@@ -116,7 +116,7 @@ export function InvoiceEditor({ t, invoice }: { t: Dict; invoice: Invoice }) {
         {text("client_btw", t.clientBtw)}
       </div>
       {data.vat_mode === "reverse" && !data.client_btw?.trim() && (
-        <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">⚠ {t.reverseNeedsBtw}</p>
+        <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{t.reverseNeedsBtw}</p>
       )}
       <div className="grid gap-3 sm:grid-cols-2">
         {text("project_address", t.projectAddress)}

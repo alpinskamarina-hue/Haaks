@@ -122,7 +122,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
           <div className="mt-3 flex flex-wrap gap-2">
             {mail && (
               <a href={mail} className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white">
-                ✉ E-mail
+                E-mail
               </a>
             )}
             <CopyButton value={lead.reply_nl} label={t.copyText} />

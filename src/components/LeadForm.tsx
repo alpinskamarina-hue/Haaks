@@ -68,7 +68,7 @@ export function LeadForm({ t, userId, aiEnabled }: { t: Dict; userId: string; ai
           onClick={() => fileRef.current?.click()}
           className="max-w-full truncate rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
         >
-          🖼 {image ? image.name : t.leadScreenshot}
+          {image ? image.name : t.leadScreenshot}
         </button>
         <input
           ref={fileRef}
@@ -86,7 +86,7 @@ export function LeadForm({ t, userId, aiEnabled }: { t: Dict; userId: string; ai
           disabled={busy || (!text.trim() && !image)}
           className="ml-auto rounded-lg bg-orange-600 px-4 py-2 font-semibold text-white disabled:opacity-60"
         >
-          {aiEnabled ? (busy ? t.leadAnalyzing : `✨ ${t.leadAnalyze}`) : busy ? t.uploading : t.leadSave}
+          {aiEnabled ? (busy ? t.leadAnalyzing : `${t.leadAnalyze}`) : busy ? t.uploading : t.leadSave}
         </button>
       </div>
       {error && <p className="text-sm text-red-700">{error}</p>}

@@ -266,10 +266,10 @@ function telegramJob(job: FeedItem & { score: number }, lang: Lang) {
     job.is_demo ? f.demoBadge : null,
   ].filter(Boolean) as string[];
   return [
-    `🔨 <b>${escapeHtml(title)}</b> · ${job.score}%`,
+    `<b>${escapeHtml(title)}</b> · ${job.score}%`,
     `<i>${escapeHtml(meta.join(" · "))}</i>`,
     escapeHtml(summary),
-    ...(job.contact ? [`📞 ${escapeHtml(job.contact)}`] : []),
+    ...(job.contact ? [`${escapeHtml(job.contact)}`] : []),
     ...(job.source_url ? [escapeHtml(job.source_url)] : []),
   ].join("\n");
 }

@@ -91,7 +91,7 @@ export function AboutForm({
       ) : (
         mine && (
           <p className="text-xs text-slate-500">
-            🔁 {a.meaning} «{aboutText(mine, exp, strengths)}»
+            {a.meaning} «{aboutText(mine, exp, strengths)}»
           </p>
         )
       )}

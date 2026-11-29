@@ -46,7 +46,7 @@ export function ReceiptCard({
       {receipt.ai_summary && <p className="mt-2 text-sm">{receipt.ai_summary}</p>}
       {receipt.ai_warnings.map((w) => (
         <p key={w} className="mt-1 text-sm text-amber-800">
-          ⚠ {w}
+          {w}
         </p>
       ))}
       {receipt.ai_status === "failed" && <p className="mt-2 text-sm text-amber-800">{t.receiptFailed}</p>}

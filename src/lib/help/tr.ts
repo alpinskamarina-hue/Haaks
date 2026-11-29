@@ -189,7 +189,7 @@ export const tr: HelpTexts = {
       title: "Plan ve ayarlar",
       why: "Hesapla ilgili her şey tek yerde: e-posta, dil, şifre, bildirimler, akış, görünürlük ve plan.",
       steps: [
-        "⚙ Ayarlar'ı açın (telefonda ☰ menüsünde).",
+        "Ayarlar'ı açın (telefonda ☰ menüsünde).",
         "«Hesap»: e-posta, uygulama dili ve şifre.",
         "«Akış»: meslekler ve nerede çalıştığınız. «Görünürlük»: kullanıcı adı, arama ve pasaport bağlantısı.",
         "«Planım»: Free, Pro veya Ultra. Ultra'yı 7 gün ücretsiz deneyebilirsiniz.",

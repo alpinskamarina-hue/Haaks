@@ -82,7 +82,7 @@ const flag = (code: string | null) =>
   code && /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65)) : "🌐";
 const COUNTRY = new Intl.DisplayNames(["ru"], { type: "region" });
 const countryName = (c: string) => (/^[A-Z]{2}$/.test(c) ? (COUNTRY.of(c) ?? c) : "Неизвестно");
-const sourceName = (s: string | null) => SOURCE_LABELS[s ?? "direct"] ?? `🌐 ${s}`;
+const sourceName = (s: string | null) => SOURCE_LABELS[s ?? "direct"] ?? `${s}`;
 const langName = (l: string | null) => (l && isLang(l) ? LANG_NAMES[l] : l && l !== "??" ? l : "Неизвестно");
 const dateRu = (iso: string) => new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "short", timeZone: "Europe/Amsterdam" });
 
@@ -148,7 +148,7 @@ export function AnalyticsView({ s, failed, tab, period }: { s: Stats | null; fai
   return (
     <main className="mx-auto max-w-3xl space-y-4 px-4 py-6">
       <div>
-        <h1 className="text-2xl font-bold">📊 Аналитика</h1>
+        <h1 className="text-2xl font-bold">Аналитика</h1>
         <p className="text-sm text-slate-500">
           Видно только вам.{" "}
           {s?.since ? `Заходы на сайт считаются с ${dateRu(s.since)}` : "Заходы на сайт начнут считаться с первого посетителя."}
@@ -202,14 +202,14 @@ export function AnalyticsView({ s, failed, tab, period }: { s: Stats | null; fai
                 const max = Math.max(1, ...s.days.map((x) => x.visitors));
                 return (
                   <div key={d.day} className="flex h-full flex-1 flex-col justify-end" title={`${d.day}: ${d.visitors} посетит., ${d.signups} рег.`}>
-                    {d.signups > 0 && <span className="mb-0.5 text-center text-[10px] font-bold text-green-700">+{d.signups}</span>}
+                    {d.signups > 0 && <span className="mb-0.5 text-center text-xs font-bold text-green-700">+{d.signups}</span>}
                     <span className="block rounded-t bg-orange-400" style={{ height: `${Math.max(2, (d.visitors / max) * 100)}%` }} />
                   </div>
                 );
               })}
             </div>
             {s.days.length > 1 && (
-              <div className="mt-1 flex justify-between text-[11px] text-slate-400">
+              <div className="mt-1 flex justify-between text-xs text-slate-400">
                 <span>{s.days[0].day.slice(8, 10)}.{s.days[0].day.slice(5, 7)}</span>
                 <span>{s.days[s.days.length - 1].day.slice(8, 10)}.{s.days[s.days.length - 1].day.slice(5, 7)}</span>
               </div>
@@ -245,7 +245,7 @@ export function AnalyticsView({ s, failed, tab, period }: { s: Stats | null; fai
             </Card>
           </div>
           <Card title="Устройства">
-            <List rows={s.devices.map((d) => ({ label: d.device === "mobile" ? "📱 Телефон" : d.device === "tablet" ? "📲 Планшет" : "💻 Компьютер", value: pct(d.visitors, s.visitors) }))} />
+            <List rows={s.devices.map((d) => ({ label: d.device === "mobile" ? "Телефон" : d.device === "tablet" ? "Планшет" : "Компьютер", value: pct(d.visitors, s.visitors) }))} />
           </Card>
         </>
       )}
@@ -283,7 +283,7 @@ export function AnalyticsView({ s, failed, tab, period }: { s: Stats | null; fai
                       <span className="font-bold tabular-nums">{nf.format(n)}</span>
                     </div>
                     <div className={`mt-0.5 h-3 rounded-full ${color}`} style={{ width: `${Math.max(2, (n / top) * 100)}%` }} />
-                    {i > 0 && <p className="mt-0.5 text-[11px] text-slate-500">{pct(n, all[i - 1][1])} от предыдущего шага</p>}
+                    {i > 0 && <p className="mt-0.5 text-xs text-slate-500">{pct(n, all[i - 1][1])} от предыдущего шага</p>}
                   </div>
                 );
               })}

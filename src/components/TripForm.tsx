@@ -126,7 +126,7 @@ export function TripForm({
         <div className="flex flex-wrap gap-1.5">
           {homeLabel && (
             <button type="button" className={chip(fromHome)} onClick={() => setFromHome(true)}>
-              🏠 {d.home} <span className="font-normal text-slate-500">{homeLabel}</span>
+              {d.home} <span className="font-normal text-slate-500">{homeLabel}</span>
             </button>
           )}
           <button type="button" className={chip(!fromHome)} onClick={() => setFromHome(false)}>

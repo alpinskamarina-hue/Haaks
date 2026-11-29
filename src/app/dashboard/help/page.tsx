@@ -14,7 +14,7 @@ export default async function HelpPage() {
   return (
     <main className="mx-auto max-w-2xl space-y-4 px-4 py-6">
       <div>
-        <h1 className="text-2xl font-bold">❓ {h.ui.title}</h1>
+        <h1 className="text-2xl font-bold">{h.ui.title}</h1>
         <p className="mt-1 text-sm text-slate-600">{h.ui.intro}</p>
       </div>
 
@@ -53,7 +53,7 @@ export default async function HelpPage() {
         <h2 className="font-bold">{h.ui.askTitle}</h2>
         <p className="mt-1 text-sm text-slate-600">{h.ui.askText}</p>
         <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Haaks")}`} className="mt-3 inline-block rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold">
-          ✉️ {h.ui.askButton}
+          {h.ui.askButton}
         </a>
       </section>
     </main>

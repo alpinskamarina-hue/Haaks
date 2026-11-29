@@ -168,7 +168,7 @@ export default async function SocialProfilePage({
           tiles: [...covers, ...loose].flatMap((x) => (url.get(x.path) ? [{ url: url.get(x.path)!, title: x.title }] : [])),
           reviews: rating.published,
           criteria: rv.criteria,
-          replyLabel: `💬 ${name.split(" ")[0]}`,
+          replyLabel: `${name.split(" ")[0]}`,
           bio: worker.about,
           about: [
             { label: w.rowTrades, value: d.trades.map((x) => [x.name, x.detail].filter(Boolean).join(", ")).join("\n") },

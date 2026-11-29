@@ -210,7 +210,7 @@ export default async function PassportPage({
 
       {ondernemer.length >= PUBLIC_MIN && (
         <section className="rounded-2xl border border-green-200 bg-green-50/60 p-5 shadow-sm">
-          <h2 className="text-xl font-semibold">💼 {po.title}</h2>
+          <h2 className="text-xl font-semibold">{po.title}</h2>
           <ul className="mt-3 space-y-1.5 text-sm">
             {ondernemer.map((s) => (
               <li key={s.id} className="flex gap-2">

@@ -82,7 +82,7 @@ export function ClientJobView({
       <div className="mx-auto max-w-2xl space-y-4 px-4 py-6">
         {(isNew || open) && !chosen && (
           <section className="rounded-2xl border border-orange-200 bg-orange-50 p-4">
-            <p className="font-semibold">🔖 {t.saveLink}</p>
+            <p className="font-semibold">{t.saveLink}</p>
             <p className="mt-1 text-sm text-orange-900">{t.saveLinkHint}</p>
             <div className="mt-3 flex flex-wrap gap-2">
               <CopyButton value={link} label={t.copy} />
@@ -158,7 +158,7 @@ export function ClientJobView({
                         {r.reviews > 0 && r.avg_stars ? (
                           <span className="text-amber-500">★ {ratingText(Number(r.avg_stars))} </span>
                         ) : null}
-                        {[r.reviews > 0 ? fill(t.reviews, { n: r.reviews }) : null, km != null ? `📍 ${fill(t.kmAway, { n: Math.max(1, Math.round(km)) })}` : null, r.works > 0 ? fill(t.works, { n: r.works }) : null]
+                        {[r.reviews > 0 ? fill(t.reviews, { n: r.reviews }) : null, km != null ? `${fill(t.kmAway, { n: Math.max(1, Math.round(km)) })}` : null, r.works > 0 ? fill(t.works, { n: r.works }) : null]
                           .filter(Boolean)
                           .join(" · ")}
                       </p>
@@ -184,12 +184,12 @@ export function ClientJobView({
                       <div className="mt-2 flex flex-wrap gap-2">
                         {r.phone && (
                           <a href={`tel:${r.phone.replace(/\s/g, "")}`} className="rounded-xl bg-green-600 px-4 py-2 font-semibold text-white">
-                            📞 {t.call} {r.phone}
+                            {t.call} {r.phone}
                           </a>
                         )}
                         {r.email && (
                           <a href={`mailto:${r.email}`} className="rounded-xl border border-green-600 bg-white px-4 py-2 font-semibold text-green-700">
-                            ✉️ {t.mail}
+                            {t.mail}
                           </a>
                         )}
                       </div>

@@ -36,7 +36,7 @@ export default async function MyRepliesPage() {
 function ClientReplies({ rows, t, lang }: { rows: MyClientReply[]; t: ClientCardDict; lang: Lang }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-semibold">🏠 {t.myTitle}</h2>
+      <h2 className="text-lg font-semibold">{t.myTitle}</h2>
       <ul className="space-y-3">
         {rows.map((r) => (
           <li key={r.feed_item_id} className={`rounded-xl border bg-white p-4 ${r.my_status === "chosen" ? "border-2 border-green-600" : "border-slate-200"}`}>
@@ -46,19 +46,19 @@ function ClientReplies({ rows, t, lang }: { rows: MyClientReply[]; t: ClientCard
             </p>
             {r.my_status === "chosen" ? (
               <div className="mt-2 rounded-xl bg-green-50 p-3">
-                <p className="font-semibold text-green-800">🎉 {t.chosen}</p>
+                <p className="font-semibold text-green-800">{t.chosen}</p>
                 <p className="text-sm text-green-900">
                   {t.clientContact}: {r.client_name}
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {r.client_phone && (
                     <a href={`tel:${r.client_phone.replace(/\s/g, "")}`} className="rounded-xl bg-green-600 px-4 py-2 font-semibold text-white">
-                      📞 {t.call} {r.client_phone}
+                      {t.call} {r.client_phone}
                     </a>
                   )}
                   {r.client_email && (
                     <a href={`mailto:${r.client_email}`} className="rounded-xl border border-green-600 bg-white px-4 py-2 font-semibold text-green-700">
-                      ✉️ {t.mail}
+                      {t.mail}
                     </a>
                   )}
                 </div>

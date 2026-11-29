@@ -71,7 +71,7 @@ export default async function OwnerLetterPage({
         <Link href="/dashboard/leads/feed?section=soon" className="text-sm text-slate-500">
           {t.back}
         </Link>
-        <h1 className="text-2xl font-bold">✉️ {t.title}</h1>
+        <h1 className="text-2xl font-bold">{t.title}</h1>
         <p className="text-slate-600">{t.intro}</p>
         {item.source_url && (
           <a href={item.source_url} target="_blank" rel="noreferrer" className="inline-block text-sm font-medium text-orange-700 underline">

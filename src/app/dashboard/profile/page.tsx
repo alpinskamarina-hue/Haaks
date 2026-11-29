@@ -142,7 +142,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
         {publicPath && publicUrl && (
           <div className="mt-3 grid grid-cols-2 gap-2 text-sm font-bold">
             <a href={publicPath} className="rounded-xl border border-orange-600 py-2.5 text-center text-orange-700">
-              👁 {a.open}
+              {a.open}
             </a>
             <ShareButton
               url={publicUrl}
@@ -228,7 +228,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="font-semibold">
-              🧱 {wk.title} · {works.length}
+              {wk.title} · {works.length}
             </p>
             <p className="text-sm text-slate-600">{a.worksHint}</p>
           </div>
@@ -334,7 +334,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
       </section>
 
       <Link href="/dashboard/settings" className={`${card} flex items-center justify-between font-semibold`}>
-        ⚙️ {getSettingsDict(lang).title}
+        {getSettingsDict(lang).title}
         <span className="text-slate-300">›</span>
       </Link>
     </main>

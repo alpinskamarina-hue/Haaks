@@ -53,7 +53,7 @@ export default async function ReviewsPage() {
                 replyLabel={r.yourReply}
                 note={
                   x.report_reason ? (
-                    <p className="text-xs font-medium text-red-700">⚠️ {x.held ? r.reportedHeld : r.reported}</p>
+                    <p className="text-xs font-medium text-red-700">{x.held ? r.reportedHeld : r.reported}</p>
                   ) : x.publish_at && new Date(x.publish_at) > now ? (
                     <p className="text-xs font-medium text-amber-700">⏳ {r.publishesOn.replace("{d}", date(x.publish_at))}</p>
                   ) : (
@@ -65,7 +65,7 @@ export default async function ReviewsPage() {
                 <div className="mt-2 flex flex-wrap gap-2 text-sm">
                   {!x.reply && (
                     <details className="w-full rounded-lg border border-slate-200 p-2 open:bg-slate-50">
-                      <summary className="cursor-pointer font-medium text-orange-700">💬 {r.reply}</summary>
+                      <summary className="cursor-pointer font-medium text-orange-700">{r.reply}</summary>
                       <form action={replyReview} className="mt-2 space-y-2">
                         <input type="hidden" name="id" value={x.id} />
                         <p className="text-xs text-slate-500">{r.replyHint}</p>
@@ -76,7 +76,7 @@ export default async function ReviewsPage() {
                   )}
                   {!x.reported_at && (
                     <details className="w-full rounded-lg border border-slate-200 p-2 open:bg-slate-50">
-                      <summary className="cursor-pointer text-slate-500">⚑ {r.report}</summary>
+                      <summary className="cursor-pointer text-slate-500">{r.report}</summary>
                       <form action={reportReview} className="mt-2 space-y-2">
                         <input type="hidden" name="id" value={x.id} />
                         <p className="text-xs text-slate-500">{r.reportHint}</p>

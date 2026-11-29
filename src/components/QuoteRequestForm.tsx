@@ -149,7 +149,7 @@ export function QuoteRequestForm({
             onClick={() => cameraRef.current?.click()}
             className={`${button} border border-slate-300 bg-white`}
           >
-            📷 {t.takePhoto}
+            {t.takePhoto}
           </button>
           <button
             type="button"
@@ -211,7 +211,7 @@ export function QuoteRequestForm({
         disabled={busy || (aiEnabled && !description.trim() && !photos.length)}
         className="w-full rounded-lg bg-orange-600 px-4 py-3 font-semibold text-white disabled:opacity-60"
       >
-        {aiEnabled ? (busy ? t.drafting : `✨ ${t.makeDraft}`) : busy ? t.uploading : t.makeQuoteManual}
+        {aiEnabled ? (busy ? t.drafting : `${t.makeDraft}`) : busy ? t.uploading : t.makeQuoteManual}
       </button>
       {error && <p className="text-sm text-red-700">{error}</p>}
     </form>

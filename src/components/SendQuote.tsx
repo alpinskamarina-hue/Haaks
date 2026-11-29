@@ -46,7 +46,7 @@ export function SendQuote({
   return (
     <div className="flex flex-wrap gap-2">
       <button type="button" onClick={() => open(email)} className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white">
-        ✉ {labels.email}
+        {labels.email}
       </button>
       {original && (
         <button type="button" onClick={() => copy(original)} className={button}>

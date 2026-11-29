@@ -8,7 +8,7 @@ const card = "absolute rounded-2xl bg-white text-slate-900 shadow-[0_30px_60px_-
 
 function Row({ left, right, bold }: { left: string; right: string; bold?: boolean }) {
   return (
-    <div className={`flex justify-between gap-3 text-[11px] ${bold ? "font-bold" : "text-slate-600"}`}>
+    <div className={`flex justify-between gap-3 text-xs ${bold ? "font-bold" : "text-slate-600"}`}>
       <span>{left}</span>
       <span>{right}</span>
     </div>
@@ -24,7 +24,7 @@ export function HeroDocs({ lead }: { lead: LandingDict["leadCard"] }) {
           <div className={`${card} right-0 top-0 w-[230px] p-4 [transform:translateZ(-60px)_rotate(4deg)] motion-safe:animate-[float_7s_ease-in-out_infinite]`}>
             <div className="flex items-center justify-between">
               <span className="text-sm font-bold">Factuur</span>
-              <span className="text-[10px] text-slate-500">2026-014</span>
+              <span className="text-xs text-slate-500">2026-014</span>
             </div>
             <div className="my-3 h-px bg-slate-200" />
             <div className="space-y-1.5">
@@ -34,7 +34,7 @@ export function HeroDocs({ lead }: { lead: LandingDict["leadCard"] }) {
             </div>
             <div className="my-2 h-px bg-slate-200" />
             <Row left="Totaal" right="€ 2.100,00" bold />
-            <span className="mt-3 inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+            <span className="mt-3 inline-block rounded-md bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700">
               Betaald
             </span>
           </div>
@@ -42,20 +42,20 @@ export function HeroDocs({ lead }: { lead: LandingDict["leadCard"] }) {
           {/* Quote */}
           <div className={`${card} left-0 top-6 w-[210px] p-4 [transform:translateZ(-90px)_rotate(-6deg)] motion-safe:animate-[float_8s_ease-in-out_infinite_.5s]`}>
             <span className="text-sm font-bold">Offerte</span>
-            <p className="mt-1 text-[11px] text-slate-500">Keuken plaatsen, Amersfoort</p>
+            <p className="mt-1 text-xs text-slate-500">Keuken plaatsen, Amersfoort</p>
             <div className="mt-3 space-y-1.5">
               <Row left="Arbeid 3 dagen" right="€ 1.350" />
               <Row left="Materiaal" right="€ 420" />
             </div>
-            <div className="mt-3 flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2 py-1.5 text-[11px] font-semibold text-emerald-700">
-              <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-500 text-[9px] text-white">✓</span>
+            <div className="mt-3 flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2 py-1.5 text-xs font-semibold text-emerald-700">
+              <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-500 text-xs text-white">✓</span>
               Akkoord door klant
             </div>
           </div>
 
           {/* Receipt */}
           <div className={`${card} bottom-2 left-6 w-[150px] rounded-b-none px-3 pb-5 pt-3 font-mono [transform:translateZ(-30px)_rotate(5deg)] motion-safe:animate-[float_6s_ease-in-out_infinite_1s]`}>
-            <p className="text-center text-[11px] font-bold tracking-widest">BOUWMARKT</p>
+            <p className="text-center text-xs font-bold tracking-widest">BOUWMARKT</p>
             <div className="my-2 border-t border-dashed border-slate-300" />
             <div className="space-y-1">
               <Row left="Tegellijm" right="18,99" />
@@ -74,12 +74,12 @@ export function HeroDocs({ lead }: { lead: LandingDict["leadCard"] }) {
               <span className="grid h-8 w-8 place-items-center rounded-lg bg-orange-600 text-xs font-bold text-white">ZZP</span>
               <div>
                 <p className="text-xs font-bold">ZZP-paspoort</p>
-                <p className="text-[10px] text-slate-500">haaks.nl/p/…</p>
+                <p className="text-xs text-slate-500">haaks.nl/p/…</p>
               </div>
             </div>
             <div className="mt-3 flex gap-1.5">
               {["KvK", "VCA", "AVB"].map((d) => (
-                <span key={d} className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                <span key={d} className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">
                   ✓ {d}
                 </span>
               ))}

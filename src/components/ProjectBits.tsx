@@ -24,7 +24,7 @@ export function StageBars({ stage }: { stage: Stage }) {
 export function StageLine({ stage, p }: { stage: Stage; p: ProjectDict }) {
   const at = STAGES.indexOf(stage);
   return (
-    <ol className="mt-4 grid grid-cols-5 text-center text-[11px] leading-tight">
+    <ol className="mt-4 grid grid-cols-5 text-center text-xs leading-tight">
       {STAGES.map((s, i) => (
         <li key={s} className="relative pt-5">
           {i > 0 && <span className={`absolute left-[-50%] top-[7px] h-0.5 w-full ${i <= at ? "bg-orange-500" : "bg-slate-200"}`} />}
