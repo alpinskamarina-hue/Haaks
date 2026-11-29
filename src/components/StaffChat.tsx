@@ -27,6 +27,7 @@ import type { StaffPriceChange } from "@/lib/staff-prices";
 import { StaffPriceCard } from "@/components/StaffPriceCard";
 import { StaffLetterCard, type StaffLetterView } from "@/components/StaffLetterCard";
 import type { StaffLetterDict } from "@/lib/staff-letter-i18n";
+import { Icon } from "@/components/icons";
 
 export type ShownStaffMessage = {
   id: string;
@@ -360,7 +361,7 @@ export function StaffChat({
           </p>
         </div>
         <Link href="/dashboard/staff/settings" aria-label={d.settings} className="rounded-full border px-2.5 py-1.5 text-sm">
-          ⚙
+          <Icon name="settings" className="h-4 w-4" />
         </Link>
       </div>
 
@@ -486,7 +487,7 @@ export function StaffChat({
         )}
         <div className="flex items-end gap-2">
           <button type="button" onClick={() => fileRef.current?.click()} aria-label={d.photo} className="pb-2 text-2xl">
-            📷
+            <Icon name="camera" className="h-7 w-7" />
           </button>
           <input ref={fileRef} type="file" accept="image/*" multiple className="hidden" onChange={(e) => pickPhotos(e.target.files)} />
           <textarea

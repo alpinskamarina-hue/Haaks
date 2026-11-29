@@ -7,6 +7,7 @@ import type { Dict } from "@/lib/i18n";
 import { prepareUpload } from "@/lib/prepare-upload";
 import { createClient } from "@/lib/supabase/client";
 import type { WorkerDict } from "@/lib/worker-profile-text";
+import { Icon } from "@/components/icons";
 
 // Round profile photo: tap it to pick a photo from the gallery or take one.
 export function AvatarUpload({
@@ -80,7 +81,7 @@ export function AvatarUpload({
           )}
         </span>
         <span className="absolute -bottom-1 -right-1 grid h-8 w-8 place-items-center rounded-full bg-orange-600 text-sm text-white ring-2 ring-white">
-          📷
+          <Icon name="camera" className="h-4 w-4" />
         </span>
         <input
           ref={inputRef}

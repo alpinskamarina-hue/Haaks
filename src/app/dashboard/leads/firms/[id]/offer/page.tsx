@@ -10,6 +10,7 @@ import { siteUrl } from "@/lib/lang";
 import { createServerAccountClient } from "@/lib/supabase/server";
 import { loadWorkspace } from "@/lib/workspace";
 import { getWorkerDict } from "@/lib/worker-profile-text";
+import { Icon } from "@/components/icons";
 
 type Firm = { id: string; name: string; phone: string | null; website: string | null; email: string | null; email_checked_at: string | null };
 
@@ -56,7 +57,7 @@ export default async function FirmOfferPage({ params }: { params: Promise<{ id: 
         <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
           {t.noPassport}{" "}
           <Link href="/dashboard/settings" className="font-semibold underline">
-            ⚙
+            <Icon name="settings" className="inline h-4 w-4" />
           </Link>
         </p>
       ) : missing ? (
