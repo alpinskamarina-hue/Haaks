@@ -2,7 +2,8 @@ import Link from "next/link";
 import { signOut } from "@/app/actions";
 import { HelpButton } from "@/components/HelpButton";
 import { HtmlLang } from "@/components/HtmlLang";
-import { Icon } from "@/components/icons";
+import { Icon, type IconName } from "@/components/icons";
+import type { Lang } from "@/lib/i18n";
 import { StaffFab } from "@/components/StaffFab";
 import { STAFF_PAUSED } from "@/lib/staff";
 import { AutoCloseMenu } from "@/components/AutoCloseMenu";
@@ -21,6 +22,17 @@ import { getStaffDict } from "@/lib/staff-i18n";
 import { getWorkerDict } from "@/lib/worker-profile-text";
 import { createServerAccountClient } from "@/lib/supabase/server";
 import { loadWorkspace, signedUrls } from "@/lib/workspace";
+
+// Group titles of the ☰ menu on a phone.
+const MENU_GROUPS: Record<Lang, { work: string; money: string; account: string }> = {
+  pl: { work: "Praca", money: "Pieniądze i dokumenty", account: "Konto" },
+  ro: { work: "Lucru", money: "Bani și documente", account: "Cont" },
+  uk: { work: "Робота", money: "Гроші та документи", account: "Акаунт" },
+  ru: { work: "Работа", money: "Деньги и документы", account: "Аккаунт" },
+  tr: { work: "İş", money: "Para ve belgeler", account: "Hesap" },
+  en: { work: "Work", money: "Money and documents", account: "Account" },
+  nl: { work: "Werk", money: "Geld en documenten", account: "Account" },
+};
 
 // One cabinet for every service: sidebar on a computer, tab bar on a phone.
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
@@ -80,6 +92,33 @@ export default async function DashboardLayout({ children }: { children: React.Re
       .slice(0, 2)
       .map((x) => x[0]!.toUpperCase())
       .join("") || "🙂";
+
+  // The ☰ menu on a phone, in groups.
+  const mg = MENU_GROUPS[lang];
+  const menuGroups: { title: string; links: { href: string; label: string; icon: IconName; badge?: number }[] }[] = [
+    {
+      title: mg.work,
+      links: [
+        { href: "/dashboard/materials", label: home.materials, icon: "cart" },
+        { href: "/dashboard/helpers", label: home.helpers, icon: "handshake" },
+        { href: "/dashboard/trips", label: home.trips, icon: "car" },
+        { href: "/dashboard/cards", label: home.cards, icon: "card" },
+      ],
+    },
+    { title: mg.money, links: [{ href: "/dashboard/accountant", label: getAccountantDict(lang).title, icon: "folder" }] },
+    { title: mg.account, links: [{ href: "/dashboard/settings", label: t.settingsTitle, icon: "settings" }] },
+    ...(isAdmin
+      ? [
+          {
+            title: "Админ",
+            links: [
+              { href: "/dashboard/moderation", label: "Модерация", icon: "search" as IconName, badge: pendingJobs },
+              { href: "/dashboard/analytics", label: "Аналитика", icon: "chart" as IconName },
+            ],
+          },
+        ]
+      : []),
+  ];
 
   return (
     <div lang={lang} className="min-h-screen lg:flex">
@@ -142,48 +181,26 @@ export default async function DashboardLayout({ children }: { children: React.Re
             <summary className="list-none p-1 text-slate-500 [&::-webkit-details-marker]:hidden" aria-label={t.settingsTitle}>
               <Icon name="menu" />
             </summary>
-            <div className="absolute right-0 top-10 z-20 w-56 overflow-hidden rounded-xl border border-slate-200 bg-white text-sm shadow-lg">
-              <Link href="/dashboard/profile" className="block px-4 py-3">
-                {w.navProfile}
-              </Link>
-              <Link href="/dashboard/settings" className="block border-t border-slate-100 px-4 py-3">
-                {t.settingsTitle}
-              </Link>
-              <Link href="/dashboard/accountant" className="block border-t border-slate-100 px-4 py-3">
-                {getAccountantDict(lang).title}
-              </Link>
-              {/* Moved here from the «Ещё» tiles on home (Nasim 2026-11-29). */}
-              <Link href="/dashboard/materials" className="block border-t border-slate-100 px-4 py-3">
-                {home.materials}
-              </Link>
-              <Link href="/dashboard/helpers" className="block border-t border-slate-100 px-4 py-3">
-                {home.helpers}
-              </Link>
-              <Link href="/dashboard/cards" className="block border-t border-slate-100 px-4 py-3">
-                {home.cards}
-              </Link>
-              <Link href="/dashboard/trips" className="block border-t border-slate-100 px-4 py-3">
-                {home.trips}
-              </Link>
-              <Link href="/dashboard/plan" className="block border-t border-slate-100 px-4 py-3">
-                {getPricingDict(lang).myTitle}
-              </Link>
-              <Link href="/dashboard/help" className="block border-t border-slate-100 px-4 py-3">
-                {help.help}
-              </Link>
-              {isAdmin && (
-                <Link href="/dashboard/moderation" className="flex items-center gap-2 border-t border-slate-100 px-4 py-3">
-                  Модерация
-                  {pendingJobs > 0 && <span className="rounded-full bg-red-600 px-1.5 text-xs font-bold text-white">{pendingJobs}</span>}
-                </Link>
-              )}
-              {isAdmin && (
-                <Link href="/dashboard/analytics" className="block border-t border-slate-100 px-4 py-3">
-                  Аналитика
-                </Link>
-              )}
-              <form action={signOut} className="border-t border-slate-100">
-                <button className="block w-full px-4 py-3 text-left">{t.signOut}</button>
+            {/* Nasim 2026-11-29: shorter menu in groups. Profile (photo), help («?») and plan (inside
+                Settings) are one tap away elsewhere, so they are not repeated here. */}
+            <div className="absolute right-0 top-10 z-20 max-h-[80vh] w-60 overflow-y-auto rounded-xl border border-slate-200 bg-white text-sm shadow-lg">
+              {menuGroups.map((g) => (
+                <div key={g.title} className="border-b border-slate-100 py-1">
+                  <p className="px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">{g.title}</p>
+                  {g.links.map((l) => (
+                    <Link key={l.href} href={l.href} className="flex items-center gap-3 px-4 py-2.5">
+                      <Icon name={l.icon} className="h-5 w-5 text-slate-500" />
+                      <span className="flex-1">{l.label}</span>
+                      {!!l.badge && <span className="rounded-full bg-red-600 px-1.5 text-xs font-bold text-white">{l.badge}</span>}
+                    </Link>
+                  ))}
+                </div>
+              ))}
+              <form action={signOut}>
+                <button className="flex w-full items-center gap-3 px-4 py-3 text-left text-red-600">
+                  <Icon name="logout" className="h-5 w-5" />
+                  {t.signOut}
+                </button>
               </form>
             </div>
           </AutoCloseMenu>
