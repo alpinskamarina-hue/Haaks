@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Manrope } from "next/font/google";
 import "./globals.css";
 import { requestLang } from "@/lib/lang";
 import { Tracker } from "@/components/Tracker";
+
+// Manrope: reads well on a phone and covers Polish, Romanian, Turkish, Ukrainian and Russian letters.
+const manrope = Manrope({ subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"], variable: "--font-manrope", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Haaks",
@@ -13,13 +17,13 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ea580c",
+  themeColor: "#e8590c",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang={await requestLang()}>
-      <body className="bg-slate-50 text-slate-900 antialiased">
+    <html lang={await requestLang()} className={manrope.variable}>
+      <body className="bg-sand text-ink antialiased">
         {children}
         <Tracker />
       </body>
