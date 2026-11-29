@@ -6,16 +6,15 @@ import { WHATS_NEW_COOKIE, WHATS_NEW_VERSION } from "@/lib/whats-new";
 import { getHelp, type GuideId } from "@/lib/help";
 import { SubmitButton } from "@/components/SubmitButton";
 import { hideFeedItem } from "@/app/feed-actions";
-import { addHours } from "@/app/hours-actions";
 import { getTripsDict } from "@/lib/trips-i18n";
 import { getHomeDict } from "@/lib/home-i18n";
 import { fill, getFeedDict } from "@/lib/feed-i18n";
 import { feedText, timeAgo, tradeLabel } from "@/lib/feed";
 import { FIT_SCORE, loadFeed, newFittingCount, type ScoredFeedItem } from "@/lib/feed-server";
-import { docStatus, readiness, REQUIREMENTS, type DocumentRow } from "@/lib/documents";
+import { docStatus, type DocumentRow } from "@/lib/documents";
 import { invoiceTotals, type Invoice } from "@/lib/invoices";
 import { euro, type Order } from "@/lib/orders";
-import { addDays, dutchToday, quoteTotals, type Quote } from "@/lib/quotes";
+import { addDays, dutchToday, type Quote } from "@/lib/quotes";
 import { daysSince } from "@/lib/quotes-i18n";
 import type { Lang } from "@/lib/i18n";
 import { redirect } from "next/navigation";
@@ -30,6 +29,7 @@ import { daysBetween, recentQuarters, vatDeadline } from "@/lib/accountant";
 import { getAccountantDict } from "@/lib/accountant-i18n";
 import { cookies } from "next/headers";
 import { DailyQuote } from "@/components/DailyQuote";
+import { AutoCloseMenu } from "@/components/AutoCloseMenu";
 import { StaffHomeCard } from "@/components/StaffHomeCard";
 import { STAFF_PAUSED } from "@/lib/staff";
 import { planOf } from "@/lib/plans";
@@ -87,8 +87,6 @@ export default async function Home() {
   const unpaid = invoices.filter((i) => i.status === "sent");
   const today = dutchToday();
   const overdue = unpaid.filter((i) => i.due_date && i.due_date < today);
-  const ready = readiness(profile, docs ?? []);
-  const readyCount = REQUIREMENTS.filter((r) => ready[r]).length;
   const firstName = profile.full_name?.split(" ")[0];
   const w = getWorkerDict(lang);
   const filled = completeness(worker, (docs ?? []).filter((d) => d.doc_type === "kvk_extract"), worksCount ?? 0).percent;
@@ -181,7 +179,6 @@ export default async function Home() {
     .map((o) => ({ ...o, rank: o.id === current?.id ? "9" : (lastWorked.get(o.id) ?? "") }))
     .sort((a, b) => b.rank.localeCompare(a.rank))
     .slice(0, 12);
-  const weekHours = Math.round((recentHours ?? []).filter((r) => r.work_date >= monday).reduce((s, r) => s + Number(r.hours), 0) * 100) / 100;
   if (new Date(`${today}T12:00:00Z`).getUTCDay() % 6 === 0 || new Date(`${today}T12:00:00Z`).getUTCDay() === 5) {
     const missing = hourOrders.find((o) => lastWorked.has(o.id) && lastWorked.get(o.id)! < monday);
     if (missing) {
@@ -226,42 +223,34 @@ export default async function Home() {
   const stepsDone = steps.filter((s) => s.done).length;
   const nextStep = steps.find((s) => !s.done);
 
+  // Nasim 2026-11-29: one «Нужно сделать» list instead of separate blocks. Today's hours (the current
+  // order first) and an unfinished profile become to-dos; urgent ones stay on top.
+  const hoursToday = (recentHours ?? []).some((r) => r.work_date === today);
+  if (hourOrders.length > 0 && !hoursToday) {
+    todos.push({ key: "hours-today", icon: "⏱", text: `${h.hoursTitle}: ${hourOrders[0].title}`, href: `/dashboard/orders/${hourOrders[0].id}?tab=hours`, button: h.hoursSave });
+  }
+  if (!nextStep && filled < 100) {
+    todos.push({ key: "profile", icon: "📝", text: w.homeNudge.replace("{p}", String(filled)), href: "/dashboard/profile", button: w.homeNudgeButton });
+  }
+  const todoRank = (x: Todo) => (x.warn ? 0 : x.key === "hours-today" ? 1 : x.key === "profile" ? 3 : 2);
+  todos.sort((a, b) => todoRank(a) - todoRank(b));
+  const TODOS_SHOWN = 3;
+
   // Money: paid this month, waiting for payment, open in sent quotes.
   const month = today.slice(0, 7);
   const earned = invoices
     .filter((i) => i.status === "paid" && (i.paid_at ?? "").slice(0, 7) === month)
     .reduce((sum, i) => sum + invoiceTotals(i.lines, i.vat_mode).incl, 0);
-  const stats: { href: string; label: string; value: string; note?: string; warn?: boolean }[] = [
-    { href: "/dashboard/invoices", label: h.earned, value: euro(earned) },
-    {
-      href: "/dashboard/invoices",
-      label: h.waiting,
-      value: euro(unpaid.reduce((s, i) => s + invoiceTotals(i.lines, i.vat_mode).incl, 0)),
-      note: overdue.length ? t.homeOverdue.replace("{n}", String(overdue.length)) : undefined,
-      warn: overdue.length > 0,
-    },
-    {
-      href: "/dashboard/quotes",
-      label: h.inQuotes,
-      value: euro(quotes.filter((q) => q.status === "sent").reduce((s, q) => s + quoteTotals(q.lines).incl, 0)),
-    },
-  ];
+  const waitingSum = unpaid.reduce((s, i) => s + invoiceTotals(i.lines, i.vat_mode).incl, 0);
 
   const actions: { href: string; label: string; icon: IconName }[] = [
     { href: "/dashboard/quotes/new", label: h.actQuote, icon: "quote" },
     { href: "/dashboard/invoices", label: h.actInvoice, icon: "invoice" },
     { href: current ? `/dashboard/orders/${current.id}?tab=docs#receipt` : "/dashboard/orders?receipt=1#receipt", label: h.actReceipt, icon: "camera" },
     { href: "/dashboard/orders", label: h.actOrder, icon: "orders" },
+    ...(hourOrders.length > 0 ? [{ href: `/dashboard/orders/${hourOrders[0].id}?tab=hours`, label: h.actHours, icon: "plus" as IconName }] : []),
   ];
 
-  const more = [
-    { href: "/dashboard/cards", icon: "💳", label: h.cards },
-    { href: "/dashboard/trips", icon: "🚗", label: h.trips },
-    { href: "/dashboard/passport", icon: "🪪", label: h.passport, note: `${readyCount}/${REQUIREMENTS.length}` },
-    { href: "/dashboard/materials", icon: "🧱", label: h.materials },
-    { href: "/dashboard/helpers", icon: "👷", label: h.helpers },
-    { href: "/dashboard/reviews", icon: "⭐", label: h.reviews },
-  ];
 
   // «Фраза дня»: unless the builder closed it today.
 
@@ -334,22 +323,19 @@ export default async function Home() {
           {todos.length === 0 ? (
             <p className="text-slate-600">👍 {h.todoEmpty}</p>
           ) : (
-            <ul className="divide-y divide-slate-100">
-              {todos.slice(0, 6).map((todo) => (
-                <li key={todo.key} className="flex items-center gap-3 py-2.5">
-                  <span className="text-xl" aria-hidden>
-                    {todo.icon}
-                  </span>
-                  <p className={`min-w-0 flex-1 text-sm ${todo.warn ? "font-medium text-red-700" : "text-slate-800"}`}>{todo.text}</p>
-                  <Link
-                    href={todo.href}
-                    className="shrink-0 rounded-lg border border-orange-600 px-3 py-1.5 text-sm font-semibold text-orange-700 hover:bg-orange-50"
-                  >
-                    {todo.button}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <>
+              <TodoList items={todos.slice(0, TODOS_SHOWN)} />
+              {todos.length > TODOS_SHOWN && (
+                <details className="group">
+                  <summary className="cursor-pointer list-none pt-2 text-center text-sm font-semibold text-orange-700 group-open:hidden [&::-webkit-details-marker]:hidden">
+                    {fill(h.todoMore, { n: todos.length - TODOS_SHOWN })} ↓
+                  </summary>
+                  <div className="border-t border-slate-100">
+                    <TodoList items={todos.slice(TODOS_SHOWN)} />
+                  </div>
+                </details>
+              )}
+            </>
           )}
         </section>
       </div>
@@ -413,119 +399,36 @@ export default async function Home() {
             ))}
           </ol>
         </section>
-      ) : (
-        filled < 100 && (
-          <Link
-            href="/dashboard/profile"
-            className="flex items-center gap-4 rounded-2xl border border-orange-200 bg-orange-50 p-4 hover:border-orange-300"
-          >
-            <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium text-slate-800">{w.homeNudge.replace("{p}", String(filled))}</p>
-              <div className="mt-2 h-2 rounded-full bg-white">
-                <div className="h-2 rounded-full bg-orange-500" style={{ width: `${filled}%` }} />
-              </div>
-            </div>
-            <span className="shrink-0 rounded-lg bg-orange-600 px-3 py-2 text-sm font-semibold text-white">{w.homeNudgeButton}</span>
-          </Link>
-        )
-      )}
+      ) : null}
 
-      {near.known && near.firms.length > 0 && <FirmsHomeBlock firms={near.firms} offers={near.offers} o={getFirmOfferDict(lang)} about={getFirmAboutDict(lang).button} />}
+      {/* Money in one line: waiting for payment and earned this month. */}
+      <Link href="/dashboard/invoices" className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm shadow-sm hover:border-orange-300">
+        <span>
+          <span className="text-slate-500">{h.waiting}</span> <b className="whitespace-nowrap">{euro(waitingSum)}</b>
+          {overdue.length > 0 && <span className="ml-1 text-xs text-red-700">· {t.homeOverdue.replace("{n}", String(overdue.length))}</span>}
+        </span>
+        <span>
+          <span className="text-slate-500">{h.earned}</span> <b className="whitespace-nowrap text-green-700">{euro(earned)}</b>
+        </span>
+      </Link>
 
-      <section className="grid grid-cols-4 gap-2">
-        {actions.map((a) => (
-          <Link
-            key={a.label}
-            href={a.href}
-            className="flex flex-col items-center gap-1 min-w-0 break-words rounded-xl bg-orange-600 px-0.5 py-3 text-center text-[11px] font-semibold text-white shadow-sm hover:bg-orange-700 sm:text-sm"
-          >
-            <Icon name={a.icon} className="h-6 w-6" />
-            {a.label}
-          </Link>
-        ))}
-      </section>
-
-      {hourOrders.length > 0 && (
-        <section className={card}>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold">⏱ {h.hoursTitle}</h2>
-            <span className="text-sm text-slate-500">{fill(h.hoursWeek, { h: weekHours.toLocaleString(LOCALES[lang]) })}</span>
-          </div>
-          <form action={addHours} className="mt-3 grid grid-cols-[5rem_1fr] gap-2 sm:grid-cols-[minmax(0,14rem)_5rem_1fr_auto]">
-            <input type="hidden" name="work_date" value={today} />
-            {hourOrders.length > 1 ? (
-              <select name="order_id" defaultValue={hourOrders[0].id} aria-label={t.currentOrder} className="col-span-2 min-w-0 rounded-lg border border-slate-300 px-3 py-2 sm:col-span-1">
-                {hourOrders.map((o) => (
-                  <option key={o.id} value={o.id}>
-                    {o.title}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <>
-                <input type="hidden" name="order_id" value={hourOrders[0].id} />
-                <p className="col-span-2 truncate py-2 font-medium sm:col-span-1">{hourOrders[0].title}</p>
-              </>
-            )}
-            <input
-              name="hours"
-              inputMode="decimal"
-              required
-              placeholder="8"
-              aria-label={h.hoursLabel}
-              className="min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-center"
-            />
-            <input name="note" maxLength={200} placeholder={h.hoursNotePh} className="min-w-0 rounded-lg border border-slate-300 px-3 py-2" />
-            <SubmitButton className="col-span-2 rounded-lg bg-orange-600 px-4 py-2 font-semibold text-white hover:bg-orange-700 disabled:opacity-60 sm:col-span-1">
-              {h.hoursSave}
-            </SubmitButton>
-          </form>
-          <Link href={`/dashboard/orders/${hourOrders[0].id}?tab=hours`} className="mt-2 inline-block text-sm text-orange-700 underline">
-            {h.hoursAll} →
-          </Link>
-        </section>
-      )}
-
-      <section className="grid grid-cols-3 gap-2 sm:gap-3">
-        {stats.map((s) => (
-          <Link key={s.label} href={s.href} className={`${card} !p-3 hover:border-orange-300 sm:!p-4`}>
-            <p className="text-xs font-medium text-slate-500">{s.label}</p>
-            <p className="mt-1 whitespace-nowrap text-base font-bold sm:text-2xl">{s.value}</p>
-            {s.note && <p className={`text-xs ${s.warn ? "text-red-700" : "text-slate-500"}`}>{s.note}</p>}
-          </Link>
-        ))}
-      </section>
-
-      <section className={card}>
-        <h2 className="text-sm font-medium text-slate-500">🔨 {t.currentOrder}</h2>
-        {current ? (
-          <Link href={`/dashboard/orders/${current.id}`} className="mt-1 block">
-            <p className="text-lg font-semibold">{current.title}</p>
-            <p className="text-sm text-slate-600">{[current.client_name, current.address].filter(Boolean).join(" · ")}</p>
-          </Link>
-        ) : (
-          <p className="mt-1 text-sm text-slate-600">{t.noCurrentOrder}</p>
-        )}
-      </section>
-
-      <section>
-        <h2 className="mb-2 text-sm font-semibold text-slate-500">{h.more}</h2>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-          {more.map((x) => (
-            <Link
-              key={x.href}
-              href={x.href}
-              className="flex flex-col items-center gap-1 min-w-0 break-words rounded-xl border border-slate-200 bg-white px-0.5 py-3 text-center text-[11px] font-medium text-slate-700 shadow-sm hover:border-orange-300 sm:text-sm"
-            >
-              <span className="text-2xl" aria-hidden>
-                {x.icon}
-              </span>
-              {x.label}
-              {x.note && <span className="text-[11px] font-semibold text-orange-700">{x.note}</span>}
+      {/* One «＋ Создать» button instead of four: quote, invoice, receipt, job, hours. */}
+      <AutoCloseMenu className="relative">
+        <summary className="flex cursor-pointer list-none items-center justify-center gap-2 rounded-xl bg-orange-600 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-orange-700 [&::-webkit-details-marker]:hidden">
+          <Icon name="plus" className="h-5 w-5" />
+          {h.create}
+        </summary>
+        <div className="absolute inset-x-0 top-full z-20 mt-2 grid grid-cols-2 gap-2 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg sm:grid-cols-5">
+          {actions.map((a) => (
+            <Link key={a.label} href={a.href} className="flex items-center gap-2 rounded-xl px-3 py-3 font-medium text-slate-800 hover:bg-orange-50">
+              <Icon name={a.icon} className="h-5 w-5 text-orange-600" />
+              {a.label}
             </Link>
           ))}
         </div>
-      </section>
+      </AutoCloseMenu>
+
+      {near.known && near.firms.length > 0 && <FirmsHomeBlock firms={near.firms} offers={near.offers} o={getFirmOfferDict(lang)} about={getFirmAboutDict(lang).button} />}
 
       {!STAFF_PAUSED && <StaffHomeCard
         s={getStaffLanding(lang)}
@@ -565,5 +468,24 @@ function JobRow({ job, lang, h, lockedTitle }: { job: ScoredFeedItem; lang: Lang
         </form>
       </div>
     </li>
+  );
+}
+
+// Rows of «Нужно сделать»: what, and one button to do it.
+function TodoList({ items }: { items: Todo[] }) {
+  return (
+    <ul className="divide-y divide-slate-100">
+      {items.map((todo) => (
+        <li key={todo.key} className="flex items-center gap-3 py-2.5">
+          <span className="text-xl" aria-hidden>
+            {todo.icon}
+          </span>
+          <p className={`min-w-0 flex-1 text-sm ${todo.warn ? "font-medium text-red-700" : "text-slate-800"}`}>{todo.text}</p>
+          <Link href={todo.href} className="shrink-0 rounded-lg border border-orange-600 px-3 py-1.5 text-sm font-semibold text-orange-700 hover:bg-orange-50">
+            {todo.button}
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

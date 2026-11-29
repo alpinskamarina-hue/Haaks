@@ -53,6 +53,9 @@ const ru = {
   actInvoice: "Счёт",
   actReceipt: "Чек",
   actOrder: "Заказ",
+  create: "Создать",
+  todoMore: "Ещё {n}",
+  actHours: "Часы",
 };
 export type HomeDict = typeof ru;
 
@@ -110,6 +113,9 @@ const DICTS: Record<Lang, HomeDict> = {
     actInvoice: "Рахунок",
     actReceipt: "Чек",
     actOrder: "Замовлення",
+    create: "Створити",
+    todoMore: "Ще {n}",
+    actHours: "Години",
   },
   pl: {
     jobsTitle: "Zlecenia dla Ciebie",
@@ -163,6 +169,9 @@ const DICTS: Record<Lang, HomeDict> = {
     actInvoice: "Faktura",
     actReceipt: "Paragon",
     actOrder: "Zlecenie",
+    create: "Utwórz",
+    todoMore: "Jeszcze {n}",
+    actHours: "Godziny",
   },
   ro: {
     jobsTitle: "Lucrări pentru tine",
@@ -216,6 +225,9 @@ const DICTS: Record<Lang, HomeDict> = {
     actInvoice: "Factură",
     actReceipt: "Bon",
     actOrder: "Lucrare",
+    create: "Creează",
+    todoMore: "Încă {n}",
+    actHours: "Ore",
   },
   tr: {
     jobsTitle: "Size uygun işler",
@@ -269,6 +281,9 @@ const DICTS: Record<Lang, HomeDict> = {
     actInvoice: "Fatura",
     actReceipt: "Fiş",
     actOrder: "İş",
+    create: "Oluştur",
+    todoMore: "{n} tane daha",
+    actHours: "Saatler",
   },
   en: {
     jobsTitle: "Jobs for you",
@@ -322,6 +337,9 @@ const DICTS: Record<Lang, HomeDict> = {
     actInvoice: "Invoice",
     actReceipt: "Receipt",
     actOrder: "Job",
+    create: "Create",
+    todoMore: "{n} more",
+    actHours: "Hours",
   },
   nl: {
     jobsTitle: "Klussen voor u",
@@ -375,6 +393,9 @@ const DICTS: Record<Lang, HomeDict> = {
     actInvoice: "Factuur",
     actReceipt: "Bon",
     actOrder: "Klus",
+    create: "Maken",
+    todoMore: "Nog {n}",
+    actHours: "Uren",
   },
 };
 
