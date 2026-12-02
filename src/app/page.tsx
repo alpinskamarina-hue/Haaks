@@ -169,6 +169,7 @@ export default async function Home({
                 initialRole={as === "company" ? "company" : "worker"}
                 initialMode={mode === "signin" ? "signin" : "signup"}
                 consent={<SignupConsent lang={lang} />}
+                google={{ label: g.google, or: g.or }}
                 heads={{
                   signin: { title: l.signinTitle, text: l.signinText },
                   signup: { title: l.signupTitle, text: l.signupText },

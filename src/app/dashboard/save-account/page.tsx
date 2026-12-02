@@ -1,13 +1,14 @@
 import { redirect } from "next/navigation";
 import { Sticker } from "@/components/Sticker";
 import { SaveAccountForm } from "@/components/SaveAccountForm";
+import { GoogleButton } from "@/components/GoogleButton";
 import { getGuestDict, guestExpired } from "@/lib/guest-i18n";
 import { loadWorkspace } from "@/lib/workspace";
 
 // «Save account» for a guest (and the screen after the 7 trial days). After the e-mail link the
 // same page asks for a password (?step=password).
-export default async function SaveAccountPage({ searchParams }: { searchParams: Promise<{ step?: string; why?: string }> }) {
-  const { step, why } = await searchParams;
+export default async function SaveAccountPage({ searchParams }: { searchParams: Promise<{ step?: string; why?: string; error?: string }> }) {
+  const { step, why, error } = await searchParams;
   const { supabase, user, lang } = await loadWorkspace();
   const g = getGuestDict(lang);
 
@@ -65,6 +66,13 @@ export default async function SaveAccountPage({ searchParams }: { searchParams: 
             <p className="mb-5 mt-2 text-slate-600">{g.saveText}</p>
           </>
         )}
+        {error === "google_taken" && <p className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-800">{g.googleTaken}</p>}
+        <GoogleButton label={g.saveGoogle} errorText={g.error} mode="link" />
+        <p className="my-4 flex items-center gap-3 text-xs uppercase text-slate-400">
+          <span className="h-px flex-1 bg-slate-200" />
+          {g.or}
+          <span className="h-px flex-1 bg-slate-200" />
+        </p>
         <SaveAccountForm g={g} step="email" />
         {ended && <p className="mt-4 text-center text-sm text-slate-500">{g.freeNote}</p>}
       </div>

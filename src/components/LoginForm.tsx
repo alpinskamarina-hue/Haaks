@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { Dict } from "@/lib/i18n";
+import { GoogleButton } from "@/components/GoogleButton";
 
 export type LoginMode = "signin" | "signup" | "forgot";
 
@@ -19,6 +20,7 @@ export function LoginForm({
   heads,
   roles,
   initialRole = "worker",
+  google,
 }: {
   t: Dict;
   initialMode?: LoginMode;
@@ -28,6 +30,8 @@ export function LoginForm({
   // Sign-up choice "builder / company"; the database trigger reads it from the user metadata.
   roles?: { label: string; worker: string; company: string; companyText: string };
   initialRole?: "worker" | "company";
+  // «Continue with Google» above the fields (builder accounts only).
+  google?: { label: string; or: string };
 }) {
   const [mode, setMode] = useState<LoginMode>(initialMode);
   const [role, setRole] = useState<"worker" | "company">(initialRole);
@@ -108,6 +112,16 @@ export function LoginForm({
   return (
     <>
     {heading}
+    {google && mode !== "forgot" && !(mode === "signup" && role === "company") && (
+      <div className="mb-4">
+        <GoogleButton label={google.label} errorText={t.loginError} />
+        <p className="mt-4 flex items-center gap-3 text-xs uppercase text-slate-400">
+          <span className="h-px flex-1 bg-slate-200" />
+          {google.or}
+          <span className="h-px flex-1 bg-slate-200" />
+        </p>
+      </div>
+    )}
     <form onSubmit={onSubmit} className="space-y-3">
       {mode === "signup" && roles && (
         <fieldset>
