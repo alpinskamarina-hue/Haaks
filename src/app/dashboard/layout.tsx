@@ -7,6 +7,8 @@ import type { Lang } from "@/lib/i18n";
 import { StaffFab } from "@/components/StaffFab";
 import { STAFF_PAUSED } from "@/lib/staff";
 import { AutoCloseMenu } from "@/components/AutoCloseMenu";
+import { ViewToggle } from "@/components/ViewToggle";
+import { cookies } from "next/headers";
 import { BottomNav, SideNav, type NavItem } from "@/components/NavLinks";
 import { loadNewFittingCount } from "@/lib/feed-server";
 import { legalSummary } from "@/lib/legal";
@@ -66,6 +68,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
       : Promise.resolve(null),
   ]);
 
+  // Admin's phone view on a computer, unless switched to the wide one (cookie haaks_view=wide).
+  const phoneView = isAdmin && (await cookies()).get("haaks_view")?.value !== "wide";
   const w = getWorkerDict(lang);
   const items: NavItem[] = [
     { href: "/dashboard", label: t.navHome, icon: "home" },
@@ -122,7 +126,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     // Nasim 2026-12-02: the admin sees the phone layout on a computer too (for testing); others keep the wide one.
-    <div lang={lang} className={`min-h-screen lg:flex${isAdmin ? " phone-view" : ""}`}>
+    <div lang={lang} className={`min-h-screen lg:flex${phoneView ? " phone-view" : ""}`}>
       <HtmlLang lang={lang} />
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white p-4 lg:sticky lg:top-0 lg:flex lg:h-screen print:hidden">
         <Link href="/dashboard" className="mb-6 flex items-center gap-2 px-3 text-xl font-bold">
@@ -151,6 +155,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             {home.trips}
           </Link>
           <HelpButton label={help.help} variant="line" />
+          {isAdmin && <ViewToggle wide className="flex items-center gap-2 text-sm text-slate-600" />}
           <nav className="flex flex-wrap gap-x-3 text-xs text-slate-400">
             <Link href="/privacy">{legalSummary(lang).links.privacy}</Link>
             <Link href="/terms">{legalSummary(lang).links.terms}</Link>
@@ -197,6 +202,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
                   ))}
                 </div>
               ))}
+              {/* Only matters on a computer: on a phone the screen is narrow anyway. */}
+              {isAdmin && (
+                <div className="hidden border-b border-slate-100 py-1 [@media(width>=30rem)]:block">
+                  <ViewToggle wide={false} className="flex w-full items-center gap-3 px-4 py-2.5 text-left" />
+                </div>
+              )}
               <form action={signOut}>
                 <button className="flex w-full items-center gap-3 px-4 py-3 text-left text-red-600">
                   <Icon name="logout" className="h-5 w-5" />
