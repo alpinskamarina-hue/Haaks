@@ -12,7 +12,7 @@ let configured = false;
 function configure() {
   if (configured) return;
   webpush.setVapidDetails(
-    process.env.VAPID_SUBJECT || "https://haaks-nl.vercel.app",
+    process.env.VAPID_SUBJECT || "https://haaks.app",
     process.env.VAPID_PUBLIC_KEY!,
     process.env.VAPID_PRIVATE_KEY!,
   );
