@@ -86,7 +86,7 @@ export default async function Home({
               </ul>
               {/* Nasim 2026-12-02: straight into the cabinet as a guest, 7 days everything open, no e-mail. */}
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <GuestStart label={g.start} busyLabel={g.starting} errorText={g.startError} className={ctaClass}>
+                <GuestStart label={g.start} busyLabel={g.starting} errorText={g.startError} limitText={g.startLimit} className={ctaClass}>
                   <Icon name="arrow" />
                 </GuestStart>
                 <span className="text-sm text-slate-300">{g.startNote}</span>
@@ -169,6 +169,7 @@ export default async function Home({
                 initialRole={as === "company" ? "company" : "worker"}
                 initialMode={mode === "signin" ? "signin" : "signup"}
                 consent={<SignupConsent lang={lang} />}
+                google={{ label: g.google, or: g.or }}
                 heads={{
                   signin: { title: l.signinTitle, text: l.signinText },
                   signup: { title: l.signupTitle, text: l.signupText },
