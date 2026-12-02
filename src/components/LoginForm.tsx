@@ -57,7 +57,8 @@ export function LoginForm({
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: callback, data: { account_type: role } },
+        // lang = page language; the confirmation e-mail and the cabinet start in it.
+        options: { emailRedirectTo: callback, data: { account_type: role, lang: document.documentElement.lang } },
       });
       if (error) {
         setError(
