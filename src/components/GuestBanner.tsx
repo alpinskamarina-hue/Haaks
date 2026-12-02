@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { Lang } from "@/lib/i18n";
-import { daysWord, getGuestDict, guestDaysLeft } from "@/lib/guest-i18n";
+import { daysWord, getGuestDict, guestDaysLeft, guestExpired } from "@/lib/guest-i18n";
 
 // Top of every cabinet page for a guest: how many trial days are left and «Save account».
 export function GuestBanner({ lang, createdAt }: { lang: Lang; createdAt: string }) {
+  // After the 7 days the page itself says so; no banner on top of it.
+  if (guestExpired(createdAt)) return null;
   const g = getGuestDict(lang);
   const left = guestDaysLeft(createdAt);
   return (
