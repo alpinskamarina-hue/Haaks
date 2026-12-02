@@ -9,6 +9,7 @@ export type GuestDict = {
   startNote: string;
   starting: string;
   startError: string;
+  startLimit: string;
   guest: string;
   bannerTitle: string; // {days}
   bannerLastDay: string;
@@ -70,6 +71,7 @@ const dicts: Record<Lang, GuestDict> = {
     startNote: "7 дней всё открыто. Почта не нужна.",
     starting: "Открываем кабинет…",
     startError: "Не получилось открыть кабинет. Попробуйте ещё раз или зарегистрируйтесь ниже.",
+    startLimit: "С вашего интернета сегодня уже открыли много пробных кабинетов. Зарегистрируйтесь ниже, это бесплатно.",
     guest: "Гость",
     bannerTitle: "Пробный доступ: осталось {days}.",
     bannerLastDay: "Пробный доступ: сегодня последний день.",
@@ -105,6 +107,7 @@ const dicts: Record<Lang, GuestDict> = {
     startNote: "7 днів усе відкрито. Пошта не потрібна.",
     starting: "Відкриваємо кабінет…",
     startError: "Не вдалося відкрити кабінет. Спробуйте ще раз або зареєструйтеся нижче.",
+    startLimit: "З вашого інтернету сьогодні вже відкрили багато пробних кабінетів. Зареєструйтеся нижче, це безкоштовно.",
     guest: "Гість",
     bannerTitle: "Пробний доступ: залишилось {days}.",
     bannerLastDay: "Пробний доступ: сьогодні останній день.",
@@ -140,6 +143,7 @@ const dicts: Record<Lang, GuestDict> = {
     startNote: "7 dni wszystko otwarte. E-mail niepotrzebny.",
     starting: "Otwieramy panel…",
     startError: "Nie udało się otworzyć panelu. Spróbuj jeszcze raz albo zarejestruj się niżej.",
+    startLimit: "Z Twojego internetu otwarto już dziś wiele kont próbnych. Zarejestruj się poniżej, to nic nie kosztuje.",
     guest: "Gość",
     bannerTitle: "Dostęp próbny: zostało {days}.",
     bannerLastDay: "Dostęp próbny: dziś ostatni dzień.",
@@ -175,6 +179,7 @@ const dicts: Record<Lang, GuestDict> = {
     startNote: "7 zile totul deschis. Fără e-mail.",
     starting: "Deschidem contul…",
     startError: "Nu am putut deschide contul. Încearcă din nou sau înregistrează-te mai jos.",
+    startLimit: "Din internetul dvs. s-au deschis deja azi multe conturi de probă. Înregistrați-vă mai jos, este gratuit.",
     guest: "Vizitator",
     bannerTitle: "Acces de probă: mai ai {days}.",
     bannerLastDay: "Acces de probă: azi e ultima zi.",
@@ -210,6 +215,7 @@ const dicts: Record<Lang, GuestDict> = {
     startNote: "7 gün her şey açık. E-posta gerekmez.",
     starting: "Hesap açılıyor…",
     startError: "Hesap açılamadı. Tekrar dene ya da aşağıdan kayıt ol.",
+    startLimit: "İnternetinizden bugün çok sayıda deneme hesabı açıldı. Aşağıdan ücretsiz kayıt olun.",
     guest: "Misafir",
     bannerTitle: "Deneme erişimi: {days} kaldı.",
     bannerLastDay: "Deneme erişimi: bugün son gün.",
@@ -245,6 +251,7 @@ const dicts: Record<Lang, GuestDict> = {
     startNote: "Everything open for 7 days. No e-mail needed.",
     starting: "Opening your cabinet…",
     startError: "Could not open the cabinet. Try again or sign up below.",
+    startLimit: "Many trial accounts were already opened from your internet connection today. Please sign up below, it is free.",
     guest: "Guest",
     bannerTitle: "Trial access: {days} left.",
     bannerLastDay: "Trial access: today is the last day.",
@@ -280,6 +287,7 @@ const dicts: Record<Lang, GuestDict> = {
     startNote: "7 dagen alles open. Geen e-mail nodig.",
     starting: "Je omgeving wordt geopend…",
     startError: "Openen is niet gelukt. Probeer het opnieuw of meld je hieronder aan.",
+    startLimit: "Vanaf uw internetverbinding zijn vandaag al veel proefaccounts geopend. Registreer hieronder, het is gratis.",
     guest: "Gast",
     bannerTitle: "Proeftoegang: nog {days}.",
     bannerLastDay: "Proeftoegang: vandaag is de laatste dag.",
