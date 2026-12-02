@@ -14,7 +14,7 @@ export function StaffFab({ face, label }: { face: string; label: string }) {
       href="/dashboard/staff"
       aria-label={label}
       title={label}
-      className="fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-4 z-30 lg:bottom-6 lg:right-6 print:hidden"
+      className="staff-fab-pos fixed bottom-[calc(76px+env(safe-area-inset-bottom))] right-4 z-30 lg:bottom-6 lg:right-6 print:hidden"
     >
       <span className="staff-fab relative block h-16 w-16 rounded-full border-[3px] border-violet-500 bg-white p-0.5">
         <img src={face} alt="" className="h-full w-full rounded-full object-cover" />
