@@ -26,6 +26,7 @@ import { suggestUsername } from "@/lib/username";
 import { withDefaults, type WorkerProfile } from "@/lib/worker-profile";
 import { describeProfile, getWorkerDict } from "@/lib/worker-profile-text";
 import { loadWorkspace } from "@/lib/workspace";
+import { getGuestDict } from "@/lib/guest-i18n";
 
 const card = "rounded-2xl border border-slate-200 bg-white shadow-sm";
 const head = "px-4 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-slate-500";
@@ -99,13 +100,20 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         <div className={row}>
           <span className="min-w-0">
             {t.emailLabel}
-            <span className="block break-all text-sm text-slate-500">{user.email}</span>
+            <span className="block break-all text-sm text-slate-500">{user.email || getGuestDict(lang).guest}</span>
           </span>
+          {user.is_anonymous && (
+            <Link href="/dashboard/save-account" className="shrink-0 rounded-lg bg-orange-600 px-3 py-2 text-sm font-semibold text-white">
+              {getGuestDict(lang).save}
+            </Link>
+          )}
         </div>
         <div className={row}>
           <span>{t.language}</span>
           <LanguageSwitcher current={lang} label={t.language} alignRight />
         </div>
+        {/* A guest has no e-mail yet, so no password either: «Save account» sets both. */}
+        {!user.is_anonymous && (
         <div className="border-t border-slate-100 px-4 py-3">
           <p className="mb-2 flex items-center gap-2">
             <Icon name="key" className="h-4 w-4" />
@@ -113,6 +121,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           </p>
           <PasswordForm t={t} />
         </div>
+        )}
       </section>
 
       {!STAFF_PAUSED && (
@@ -335,12 +344,14 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <span className="text-slate-300">›</span>
           </Link>
         ))}
+        {!user.is_anonymous && (
         <form action={signOut} className="border-t border-slate-100">
           <button className="flex w-full items-center gap-2 px-4 py-3 text-left font-medium text-slate-700">
             <Icon name="logout" className="h-4 w-4" />
             {t.signOut}
           </button>
         </form>
+        )}
       </section>
     </main>
   );

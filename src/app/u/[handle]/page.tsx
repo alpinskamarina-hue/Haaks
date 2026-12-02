@@ -58,7 +58,7 @@ export default async function SocialProfilePage({
 
   const admin = await createServerAccountClient();
   const { data: profile } = USERNAME_RE.test(handle)
-    ? await admin.from("profiles").select("*").eq("username", handle).eq("passport_enabled", true).maybeSingle<Row>()
+    ? await admin.from("profiles").select("*").eq("username", handle).eq("passport_enabled", true).eq("is_guest", false).maybeSingle<Row>()
     : { data: null };
   if (!profile) {
     return (

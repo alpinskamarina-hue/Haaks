@@ -5,35 +5,63 @@
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px">
 <tr><td style="padding:0 4px 16px"><a href="https://haaks.app" style="text-decoration:none"><img src="https://haaks.app/icon-192.png" width="40" height="40" alt="" style="vertical-align:middle;border-radius:10px;border:0"> <span style="vertical-align:middle;font-size:22px;font-weight:800;color:#1d1f22">Haaks</span></a></td></tr>
 <tr><td style="background:#ffffff;border:1px solid #e8e2d8;border-top:4px solid #e8590c;border-radius:14px;padding:28px 24px">
-{{ if and .Data.lang (eq .Data.lang "pl") }}
+{{ if and .Data.lang (eq .Data.lang "pl") }}{{ if .Email }}
 <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Zmiana e-maila</h1>
 <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Kliknij przycisk, aby potwierdzić nowy adres: {{ .NewEmail }}</p>
 <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Potwierdź e-mail</a>
-<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Jeśli to nie Ty zmieniasz e-mail, zignoruj tę wiadomość i zmień hasło.</p>{{ else if and .Data.lang (eq .Data.lang "ro") }}
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Jeśli to nie Ty zmieniasz e-mail, zignoruj tę wiadomość i zmień hasło.</p>{{ else }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Witaj w Haaks!</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Kliknij przycisk, aby potwierdzić adres e-mail i otworzyć swoje konto.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Potwierdź e-mail</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Jeśli nie zakładałeś konta w Haaks, zignoruj tę wiadomość.</p>{{ end }}{{ else if and .Data.lang (eq .Data.lang "ro") }}{{ if .Email }}
 <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Schimbarea e-mailului</h1>
 <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Apasă butonul ca să confirmi noua adresă: {{ .NewEmail }}</p>
 <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Confirmă e-mailul</a>
-<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Dacă nu tu schimbi e-mailul, ignoră acest mesaj și schimbă-ți parola.</p>{{ else if and .Data.lang (eq .Data.lang "uk") }}
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Dacă nu tu schimbi e-mailul, ignoră acest mesaj și schimbă-ți parola.</p>{{ else }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Bine ai venit în Haaks!</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Apasă butonul ca să confirmi adresa de e-mail și să intri în contul tău.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Confirmă e-mailul</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Dacă nu ți-ai creat cont în Haaks, ignoră acest e-mail.</p>{{ end }}{{ else if and .Data.lang (eq .Data.lang "uk") }}{{ if .Email }}
 <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Зміна e-mail</h1>
 <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Натисніть кнопку, щоб підтвердити нову адресу: {{ .NewEmail }}</p>
 <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Підтвердити e-mail</a>
-<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Якщо це не ви змінюєте e-mail, проігноруйте лист і змініть пароль.</p>{{ else if and .Data.lang (eq .Data.lang "ru") }}
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Якщо це не ви змінюєте e-mail, проігноруйте лист і змініть пароль.</p>{{ else }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Вітаємо в Haaks!</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Натисніть кнопку, щоб підтвердити e-mail і відкрити свій кабінет.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Підтвердити e-mail</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Якщо ви не реєструвалися в Haaks, просто проігноруйте цей лист.</p>{{ end }}{{ else if and .Data.lang (eq .Data.lang "ru") }}{{ if .Email }}
 <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Смена e-mail</h1>
 <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Нажмите кнопку, чтобы подтвердить новый адрес: {{ .NewEmail }}</p>
 <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Подтвердить e-mail</a>
-<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Если это не вы меняете e-mail, проигнорируйте письмо и смените пароль.</p>{{ else if and .Data.lang (eq .Data.lang "tr") }}
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Если это не вы меняете e-mail, проигнорируйте письмо и смените пароль.</p>{{ else }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Добро пожаловать в Haaks!</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Нажмите кнопку, чтобы подтвердить e-mail и открыть свой кабинет.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Подтвердить e-mail</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Если вы не регистрировались в Haaks, просто проигнорируйте это письмо.</p>{{ end }}{{ else if and .Data.lang (eq .Data.lang "tr") }}{{ if .Email }}
 <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">E-posta değişikliği</h1>
 <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Yeni adresi onaylamak için butona bas: {{ .NewEmail }}</p>
 <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">E-postayı onayla</a>
-<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">E-postayı değiştiren sen değilsen bu mesajı dikkate alma ve şifreni değiştir.</p>{{ else if and .Data.lang (eq .Data.lang "nl") }}
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">E-postayı değiştiren sen değilsen bu mesajı dikkate alma ve şifreni değiştir.</p>{{ else }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Haaks'a hoş geldin!</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">E-posta adresini onaylamak ve hesabını açmak için butona bas.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">E-postayı onayla</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Haaks'a kayıt olmadıysan bu e-postayı dikkate alma.</p>{{ end }}{{ else if and .Data.lang (eq .Data.lang "nl") }}{{ if .Email }}
 <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">E-mail wijzigen</h1>
 <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Klik op de knop om je nieuwe adres te bevestigen: {{ .NewEmail }}</p>
 <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">E-mail bevestigen</a>
 <p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Wijzig jij je e-mail niet? Negeer dit bericht en verander je wachtwoord.</p>{{ else }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Welkom bij Haaks!</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Klik op de knop om je e-mailadres te bevestigen en je account te openen.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">E-mail bevestigen</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Heb je je niet aangemeld bij Haaks? Dan kun je deze e-mail negeren.</p>{{ end }}{{ else }}{{ if .Email }}
 <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Change of e-mail</h1>
 <p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Tap the button to confirm your new address: {{ .NewEmail }}</p>
 <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Confirm e-mail</a>
-<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">If you are not changing your e-mail, ignore this message and change your password.</p>{{ end }}
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">If you are not changing your e-mail, ignore this message and change your password.</p>{{ else }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Welcome to Haaks!</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Tap the button to confirm your e-mail address and open your account.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Confirm e-mail</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">If you did not sign up for Haaks, you can ignore this e-mail.</p>{{ end }}{{ end }}
 </td></tr>
 <tr><td style="padding:16px 4px;font-size:12px;color:#6e6a63">Haaks · <a href="https://haaks.app" style="color:#6e6a63">haaks.app</a></td></tr>
 </table></td></tr></table></body></html>

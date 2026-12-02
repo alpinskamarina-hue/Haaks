@@ -9,7 +9,8 @@ import { createClient, createServerAccountClient } from "@/lib/supabase/server";
 
 // "Ask for a review" on an order or an invoice: makes (or finds) the one-time review link.
 export async function requestReview(formData: FormData) {
-  const { supabase } = await requireUser();
+  const { supabase, user } = await requireUser();
+  if (user.is_anonymous) redirect("/dashboard/save-account?why=send");
   const order = String(formData.get("order") ?? "") || null;
   const invoice = String(formData.get("invoice") ?? "") || null;
   const back = invoice ? `/dashboard/invoices/${invoice}` : order ? `/dashboard/orders/${order}` : "/dashboard/reviews";

@@ -67,7 +67,9 @@ T = {
   "note": "magic_link",
  },
  "email_change": {
-  "subject": {"pl": "Nowy e-mail", "ro": "E-mail nou", "uk": "Новий e-mail", "ru": "Новый e-mail", "tr": "Yeni e-posta", "nl": "Nieuw e-mailadres", "en": "New e-mail address"},
+  # Also sent when a guest (anonymous account, no e-mail yet) saves the account: then .Email is empty
+  # and the body says «confirm your e-mail» instead of «change of e-mail» (see body()). Neutral subject.
+  "subject": "confirmation",
   "title": {"pl": "Zmiana e-maila", "ro": "Schimbarea e-mailului", "uk": "Зміна e-mail", "ru": "Смена e-mail",
             "tr": "E-posta değişikliği", "nl": "E-mail wijzigen", "en": "Change of e-mail"},
   "text": {"pl": "Kliknij przycisk, aby potwierdzić nowy adres: {{ .NewEmail }}",
@@ -110,6 +112,12 @@ def subject_switch(parts):
     return out
 
 def body(kind, lang):
+    if kind == "email_change":
+        # A guest saving the account has no old address: show the sign-up text then.
+        return "{{ if .Email }}" + body_of(kind, lang) + "{{ else }}" + body_of("confirmation", lang) + "{{ end }}"
+    return body_of(kind, lang)
+
+def body_of(kind, lang):
     f = lambda k: field(kind, k)[lang]
     return f"""
 <h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">{f('title')}</h1>

@@ -196,6 +196,7 @@ export async function clearStaffChat() {
 export type StaffJobResult = { ok: true } | { error: "request_closed" | "request_full" | "card_locked" | "free_limit" | "failed" };
 export async function staffSendJob(messageId: string, draft: string): Promise<StaffJobResult> {
   const { supabase, user } = await requireUser();
+  if (user.is_anonymous) redirect("/dashboard/save-account?why=send");
   const { data: m } = await supabase
     .from("staff_messages")
     .select("id, feed_item_id, job, job_status")

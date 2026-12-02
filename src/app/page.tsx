@@ -4,6 +4,8 @@ import { HeroDocs } from "@/components/HeroDocs";
 import { Icon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LoginForm } from "@/components/LoginForm";
+import { GuestStart } from "@/components/GuestStart";
+import { getGuestDict } from "@/lib/guest-i18n";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getDict } from "@/lib/i18n";
 import { getLanding } from "@/lib/landing";
@@ -39,6 +41,7 @@ export default async function Home({
   const t = getDict(lang);
   const l = getLanding(lang);
   const a = getAdvantages(lang);
+  const g = getGuestDict(lang);
   const { error, mode, as } = await searchParams;
 
   return (
@@ -81,13 +84,19 @@ export default async function Home({
                   </li>
                 ))}
               </ul>
+              {/* Nasim 2026-12-02: straight into the cabinet as a guest, 7 days everything open, no e-mail. */}
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <a href="#signup" className={ctaClass}>
-                  {l.cta}
+                <GuestStart label={g.start} busyLabel={g.starting} errorText={g.startError} className={ctaClass}>
                   <Icon name="arrow" />
-                </a>
-                <span className="text-sm text-slate-400">{l.ctaNote}</span>
+                </GuestStart>
+                <span className="text-sm text-slate-300">{g.startNote}</span>
               </div>
+              <p className="mt-2 max-w-md text-xs text-slate-400">
+                <SignupConsent lang={lang} />
+              </p>
+              <a href="#signup" className="mt-4 block text-sm font-semibold text-orange-200 underline underline-offset-4 hover:text-white">
+                {l.cta}
+              </a>
               <Link
                 href="/?mode=signin#signup"
                 className="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-base font-semibold text-white transition hover:bg-white/20"

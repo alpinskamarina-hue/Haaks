@@ -2,5 +2,5 @@
   "confirmation": "{{$l:=.Data.lang}}{{if eq $l \"ru\"}}Подтвердите e-mail{{else if eq $l \"uk\"}}Підтвердіть e-mail{{else if eq $l \"pl\"}}Potwierdź e-mail{{else if eq $l \"ro\"}}Confirmă e-mailul{{else if eq $l \"tr\"}}E-postanı onayla{{else}}Confirm your e-mail{{end}}",
   "magic_link": "{{$l:=.Data.lang}}{{if eq $l \"ru\"}}Ссылка для входа{{else if eq $l \"uk\"}}Посилання для входу{{else if eq $l \"pl\"}}Link do logowania{{else if eq $l \"ro\"}}Link de conectare{{else if eq $l \"tr\"}}Giriş bağlantısı{{else}}Your sign-in link{{end}}",
   "recovery": "{{$l:=.Data.lang}}{{if eq $l \"ru\"}}Новый пароль{{else if eq $l \"uk\"}}Новий пароль{{else if eq $l \"pl\"}}Nowe hasło{{else if eq $l \"ro\"}}Parolă nouă{{else if eq $l \"tr\"}}Yeni şifre{{else}}New password{{end}}",
-  "email_change": "{{$l:=.Data.lang}}{{if eq $l \"ru\"}}Новый e-mail{{else if eq $l \"uk\"}}Новий e-mail{{else if eq $l \"pl\"}}Nowy e-mail{{else if eq $l \"ro\"}}E-mail nou{{else if eq $l \"tr\"}}Yeni e-posta{{else}}New e-mail address{{end}}"
+  "email_change": "{{$l:=.Data.lang}}{{if eq $l \"ru\"}}Подтвердите e-mail{{else if eq $l \"uk\"}}Підтвердіть e-mail{{else if eq $l \"pl\"}}Potwierdź e-mail{{else if eq $l \"ro\"}}Confirmă e-mailul{{else if eq $l \"tr\"}}E-postanı onayla{{else}}Confirm your e-mail{{end}}"
 }

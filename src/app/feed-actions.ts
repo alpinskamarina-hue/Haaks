@@ -65,7 +65,8 @@ export async function unlockFeedItem(id: string) {
 
 // "Reply" to a company job: the company sees the worker's profile; contacts open when it accepts.
 export async function replyToCompanyJob(id: string) {
-  const { supabase } = await requireUser();
+  const { supabase, user } = await requireUser();
+  if (user.is_anonymous) redirect("/dashboard/save-account?why=send");
   const { error } = await supabase.rpc("reply_to_job", { p_item: id });
   if (error) console.error("Reply to company job failed", error.message);
   refresh();
@@ -274,7 +275,9 @@ export async function decideInvite(id: string, accept: boolean) {
 // The client sees the reply on their secret page; contacts open only when the client chooses.
 export type ClientReplyState = { ok?: boolean; error?: "request_closed" | "request_full" | "card_locked" | "free_limit" | "failed" };
 export async function replyToClientRequest(itemId: string, _prev: ClientReplyState, formData: FormData): Promise<ClientReplyState> {
-  const { supabase } = await requireUser();
+  const { supabase, user } = await requireUser();
+  // Nothing reaches a real client from a guest account.
+  if (user.is_anonymous) redirect("/dashboard/save-account?why=send");
   const phrases = formData.getAll("phrase").map(String).slice(0, 10);
   const message = String(formData.get("message") ?? "").slice(0, 1000);
   const { error } = await supabase.rpc("reply_to_client_request", { p_item: itemId, p_phrases: phrases, p_message: message });

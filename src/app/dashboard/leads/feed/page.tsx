@@ -42,6 +42,7 @@ import { catalogActive, getReplyDict, type MyReply, type ReplyDict } from "@/lib
 import { contactPhones, emailLink, resumeMessage, scoreColor } from "@/lib/leads";
 import { siteUrl } from "@/lib/lang";
 import { loadWorkspace } from "@/lib/workspace";
+import { getGuestDict } from "@/lib/guest-i18n";
 import { FeedSourceInfo } from "@/components/FeedSourceInfo";
 import { freeLeft, limitText, type FreeQuota } from "@/lib/free-limits";
 
@@ -422,6 +423,7 @@ export default async function FeedPage({
                 f={f}
                 lang={lang}
                 pro={pro}
+                guestHint={user.is_anonymous ? getGuestDict(lang).contactHidden : undefined}
                 opensLeft={opensLeft}
                 worker={worker}
                 isNew={isNewJob(item, since)}
@@ -502,6 +504,7 @@ function FeedCard({
   f,
   lang,
   pro: isPro,
+  guestHint,
   opensLeft,
   worker,
   isNew,
@@ -523,6 +526,7 @@ function FeedCard({
   f: FeedDict;
   lang: Lang;
   pro: boolean;
+  guestHint?: string;
   opensLeft: number;
   worker: Worker;
   isNew: boolean;
@@ -748,6 +752,12 @@ function FeedCard({
             </a>
           ))}
         {pro && item.contact && !item.leadId && <span className="break-all text-slate-500">{item.contact}</span>}
+        {/* Guests never get client contacts (see migration 20261202150000_guest_mode). */}
+        {guestHint && !item.contact && (item.kind === "private" || item.kind === "business") && item.source !== "haaks" && item.source !== "client" && (
+          <Link href="/dashboard/save-account" className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-600">
+            📞 {guestHint}
+          </Link>
+        )}
       </div>
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-100 pt-2.5">
         <ShareButton
