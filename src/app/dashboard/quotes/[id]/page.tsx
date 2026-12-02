@@ -6,6 +6,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { QuoteEditor } from "@/components/QuoteEditor";
 import { QuoteStatusBadge } from "@/components/QuoteStatusBadge";
 import { SendQuote } from "@/components/SendQuote";
+import { GuestNeedAccount } from "@/components/GuestNeedAccount";
 import { siteUrl } from "@/lib/lang";
 import { emailLink, quoteMessage, type Lead } from "@/lib/leads";
 import type { Quote } from "@/lib/quotes";
@@ -23,7 +24,7 @@ const card = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
 
 export default async function QuotePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const { supabase, profile, lang, t } = await loadWorkspace();
+  const { supabase, user, profile, lang, t } = await loadWorkspace();
 
   const { data: quote } = await supabase
     .from("quotes")
@@ -177,7 +178,10 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
               {quote.status === "draft" && <b>{t.sendQuoteCheck} </b>}
               {t.sendQuoteHint}
             </p>
-            <SendQuote
+{user.is_anonymous ? (
+              <GuestNeedAccount lang={lang} />
+            ) : (
+                        <SendQuote
               lang={lang}
               quoteId={quote.id}
               message={message}
@@ -191,6 +195,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
                 original: t.sendQuoteOriginal,
               }}
             />
+            )}
             <details className="mt-3 text-sm">
               <summary className="cursor-pointer text-slate-600">{t.sendQuotePreview}</summary>
               <p className="mt-2 whitespace-pre-line break-words rounded-lg bg-white p-3">{message}</p>

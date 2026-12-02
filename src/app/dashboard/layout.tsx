@@ -8,6 +8,8 @@ import { StaffFab } from "@/components/StaffFab";
 import { STAFF_PAUSED } from "@/lib/staff";
 import { AutoCloseMenu } from "@/components/AutoCloseMenu";
 import { ViewToggle } from "@/components/ViewToggle";
+import { GuestBanner } from "@/components/GuestBanner";
+import { getGuestDict } from "@/lib/guest-i18n";
 import { cookies } from "next/headers";
 import { BottomNav, SideNav, type NavItem } from "@/components/NavLinks";
 import { loadNewFittingCount } from "@/lib/feed-server";
@@ -85,7 +87,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
     ...(STAFF_PAUSED ? [] : [{ href: "/dashboard/staff", label: getStaffDict(lang).nav, icon: "sparkle" as const }]),
     ...(isAdmin ? [{ href: "/dashboard/moderation", label: "Модерация", icon: "search" as const, badge: pendingJobs }, { href: "/dashboard/analytics", label: "Аналитика", icon: "chart" as const }] : []),
   ];
-  const name = profile.company_name || profile.full_name || user.email;
+  const guest = Boolean(user.is_anonymous);
+  const g = getGuestDict(lang);
+  const name = profile.company_name || profile.full_name || user.email || (guest ? g.guest : "");
   const so = getSocialDict(lang);
   const help = getHelp(lang).ui;
   const home = getHomeDict(lang);
@@ -208,15 +212,24 @@ export default async function DashboardLayout({ children }: { children: React.Re
                   <ViewToggle wide={false} className="flex w-full items-center gap-3 px-4 py-2.5 text-left" />
                 </div>
               )}
-              <form action={signOut}>
-                <button className="flex w-full items-center gap-3 px-4 py-3 text-left text-red-600">
-                  <Icon name="logout" className="h-5 w-5" />
-                  {t.signOut}
-                </button>
-              </form>
+              {/* A guest who signs out loses everything: «Save account» instead of «Sign out». */}
+              {guest ? (
+                <Link href="/dashboard/save-account" className="flex w-full items-center gap-3 px-4 py-3 font-semibold text-orange-700">
+                  <Icon name="user" className="h-5 w-5" />
+                  {g.save}
+                </Link>
+              ) : (
+                <form action={signOut}>
+                  <button className="flex w-full items-center gap-3 px-4 py-3 text-left text-red-600">
+                    <Icon name="logout" className="h-5 w-5" />
+                    {t.signOut}
+                  </button>
+                </form>
+              )}
             </div>
           </AutoCloseMenu>
         </header>
+        {guest && <GuestBanner lang={lang} createdAt={user.created_at} />}
         {children}
       </div>
 

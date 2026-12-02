@@ -107,6 +107,8 @@ export async function sendFeedEmails(supabase: SupabaseClient, mode: "daily" | "
     supabase
       .from("profiles")
       .select(`id, language, ${MATCH_COLUMNS}, plan, plan_until, feed_email, notify_email`)
+      // Guests get no client contacts, so no e-mail or Telegram digests either.
+      .eq("is_guest", false)
       .in("feed_email", modes)
       .not("notify_email", "is", null)
       .returns<Recipient[]>(),
@@ -210,6 +212,7 @@ export async function sendFeedTelegram(supabase: SupabaseClient, siteUrl: string
     supabase
       .from("profiles")
       .select(`id, language, ${MATCH_COLUMNS}, plan, plan_until, telegram_chat_id`)
+      .eq("is_guest", false)
       .in("plan", ["pro", "ultra"])
       .not("telegram_chat_id", "is", null)
       .returns<TelegramRecipient[]>(),

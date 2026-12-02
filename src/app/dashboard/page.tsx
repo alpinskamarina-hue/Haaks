@@ -57,7 +57,8 @@ export default async function Home() {
   // First visit after sign-up: the four profile questions (they can be skipped).
   if (!worker.onboarded_at) redirect("/dashboard/onboarding");
   // Name and phone are required; older accounts are asked for them once.
-  if (!profile.full_name?.trim() || !profile.phone?.trim()) redirect("/dashboard/onboarding?step=0&edit=1&must=1");
+  // Guests are not asked for name and phone first (Nasim 2026-12-02: no registration up front).
+  if (!user.is_anonymous && (!profile.full_name?.trim() || !profile.phone?.trim())) redirect("/dashboard/onboarding?step=0&edit=1&must=1");
 
   const nearPromise = loadNearFirms(supabase, profile);
   // Speed (2026-11-29): the smaller home blocks (trips, hours, accountant, «Фраза дня») are asked

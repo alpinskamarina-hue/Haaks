@@ -15,11 +15,12 @@ export default async function Onboarding({
 }: {
   searchParams: Promise<{ step?: string; edit?: string; must?: string; back?: string }>;
 }) {
-  const { profile, lang } = await loadWorkspace();
+  const { user, profile, lang } = await loadWorkspace();
   const { step, edit, must, back } = await searchParams;
-  const n = step === undefined ? 0 : Number(step);
+  // Guests start with their trades, not with name and phone (no registration up front).
+  const n = step === undefined ? (user.is_anonymous ? 1 : 0) : Number(step);
   const startStep = (n >= 0 && n <= 4 ? n : 0) as 0 | 1 | 2 | 3 | 4;
-  // «Заполнить с сотрудником»: Ultra already, or the free 3 days not used yet.
+  // «Заполнить с сотрудником»: Ultra already, or the free 7 days not used yet.
   const plan = profile as typeof profile & { plan?: string | null; plan_until?: string | null; trial_started_at?: string | null };
   const ultra = planOf(plan) === "ultra";
   const fill = getStaffFillDict(lang);

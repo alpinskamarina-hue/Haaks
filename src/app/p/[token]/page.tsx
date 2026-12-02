@@ -58,6 +58,7 @@ export default async function PassportPage({
     .select("*")
     .eq("passport_token", token)
     .eq("passport_enabled", true)
+    .eq("is_guest", false)
     .maybeSingle<Profile>();
 
   if (!profile) {

@@ -10,6 +10,7 @@ import { InvoiceEditor } from "@/components/InvoiceEditor";
 import { InvoiceStatusBadge } from "@/components/InvoiceStatusBadge";
 import { Sticker } from "@/components/Sticker";
 import { SendInvoice } from "@/components/SendInvoice";
+import { GuestNeedAccount } from "@/components/GuestNeedAccount";
 import { invoiceEmail, invoiceSubject, nextSendKind } from "@/lib/invoice-messages";
 import { invoiceTotals, type Invoice } from "@/lib/invoices";
 import { getInvoicesDict } from "@/lib/invoices-i18n";
@@ -30,7 +31,7 @@ export default async function InvoicePage({
 }) {
   const { id } = await params;
   const { review: reviewError } = await searchParams;
-  const { supabase, profile, lang, t } = await loadWorkspace();
+  const { supabase, user, profile, lang, t } = await loadWorkspace();
   const rv = getReviewsDict(lang);
 
   const { data: invoice } = await supabase.from("invoices").select("*").eq("id", id).maybeSingle<Invoice>();
@@ -93,7 +94,9 @@ export default async function InvoicePage({
         : null,
   });
   const send =
-    invoice.status === "paid" || closed ? null : (
+    invoice.status === "paid" || closed ? null : user.is_anonymous ? (
+      <GuestNeedAccount lang={lang} />
+    ) : (
       <SendInvoice
         key={`${kind}|${message}|${invoice.client_email ?? ""}`}
         invoiceId={invoice.id}

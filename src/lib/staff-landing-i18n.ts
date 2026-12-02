@@ -27,7 +27,7 @@ const DICTS: Record<Lang, StaffLandingDict> = {
       { icon: "📷", title: "Помогает с письмами и бумагами", text: "Пришлите фото письма из налоговой: объяснит, что делать, и подготовит ответ. Считает btw за квартал." },
     ],
     choose: "Выберите лицо и имя, обращение на «вы» или «ты» и характер: коротко, подробно или с юмором.",
-    cta: "Попробовать 3 дня бесплатно",
+    cta: "Попробовать 7 дней бесплатно",
     note: "Без карты. Потом сами решаете, оставить ли Ultra.",
     chat: {
       found: "Нашёл заказ для вас",
@@ -51,7 +51,7 @@ const DICTS: Record<Lang, StaffLandingDict> = {
       { icon: "📷", title: "Допомагає з листами й паперами", text: "Надішліть фото листа з податкової: пояснить, що робити, і підготує відповідь. Рахує btw за квартал." },
     ],
     choose: "Оберіть обличчя та ім'я, звертання на «ви» чи «ти» і характер: коротко, докладно або з гумором.",
-    cta: "Спробувати 3 дні безкоштовно",
+    cta: "Спробувати 7 днів безкоштовно",
     note: "Без картки. Потім самі вирішуєте, чи залишити Ultra.",
     chat: {
       found: "Знайшов замовлення для вас",
@@ -75,7 +75,7 @@ const DICTS: Record<Lang, StaffLandingDict> = {
       { icon: "📷", title: "Pomaga z listami i papierami", text: "Wyślij zdjęcie listu z urzędu skarbowego: wyjaśni, co zrobić, i przygotuje odpowiedź. Liczy btw za kwartał." },
     ],
     choose: "Wybierz twarz i imię, formę «Pan/Pani» lub «ty» i charakter: krótko, szczegółowo lub z humorem.",
-    cta: "Wypróbuj 3 dni za darmo",
+    cta: "Wypróbuj 7 dni za darmo",
     note: "Bez karty. Potem sam decydujesz, czy zostać przy Ultra.",
     chat: {
       found: "Znalazłem dla Ciebie zlecenie",
@@ -99,7 +99,7 @@ const DICTS: Record<Lang, StaffLandingDict> = {
       { icon: "📷", title: "Ajută cu scrisori și acte", text: "Trimite poza unei scrisori de la fisc: îți explică ce să faci și pregătește răspunsul. Calculează btw pe trimestru." },
     ],
     choose: "Alege fața și numele, formula «dumneavoastră» sau «tu» și caracterul: scurt, detaliat sau cu umor.",
-    cta: "Încearcă 3 zile gratuit",
+    cta: "Încearcă 7 zile gratuit",
     note: "Fără card. Apoi decizi singur dacă păstrezi Ultra.",
     chat: {
       found: "Am găsit o lucrare pentru tine",
@@ -123,7 +123,7 @@ const DICTS: Record<Lang, StaffLandingDict> = {
       { icon: "📷", title: "Mektup ve evrakta yardım eder", text: "Vergi dairesinden gelen mektubun fotoğrafını gönderin: ne yapacağınızı açıklar ve cevabı hazırlar. Çeyreklik btw'yi hesaplar." },
     ],
     choose: "Yüzünü ve adını, «siz» ya da «sen» hitabını ve karakterini seçin: kısa, detaylı veya esprili.",
-    cta: "3 gün ücretsiz deneyin",
+    cta: "7 gün ücretsiz deneyin",
     note: "Kart gerekmez. Sonra Ultra'da kalıp kalmayacağınıza siz karar verirsiniz.",
     chat: {
       found: "Size uygun bir iş buldum",
@@ -147,7 +147,7 @@ const DICTS: Record<Lang, StaffLandingDict> = {
       { icon: "📷", title: "Helps with letters and paperwork", text: "Send a photo of a tax office letter: it explains what to do and drafts a reply. It works out your quarterly btw." },
     ],
     choose: "Pick a face and a name, formal or informal, and a character: short, detailed or with humour.",
-    cta: "Try it free for 3 days",
+    cta: "Try it free for 7 days",
     note: "No card needed. Afterwards you decide whether to keep Ultra.",
     chat: {
       found: "I found a job for you",
@@ -171,7 +171,7 @@ const DICTS: Record<Lang, StaffLandingDict> = {
       { icon: "📷", title: "Helpt met brieven en papierwerk", text: "Stuur een foto van een brief van de Belastingdienst: hij legt uit wat u moet doen en maakt een antwoord. Rekent uw kwartaal-btw uit." },
     ],
     choose: "Kies een gezicht en naam, «u» of «je» en een karakter: kort, uitgebreid of met humor.",
-    cta: "Probeer 3 dagen gratis",
+    cta: "Probeer 7 dagen gratis",
     note: "Geen creditcard nodig. Daarna beslist u zelf of u Ultra houdt.",
     chat: {
       found: "Ik heb een klus voor u gevonden",

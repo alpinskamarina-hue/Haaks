@@ -48,7 +48,7 @@ const ru = {
     "Проверяет договоры: штрафы, оплата, DBA",
     "Считает btw за квартал по вашим счетам",
   ],
-  tryTrial: "Попробовать 3 дня бесплатно",
+  tryTrial: "Попробовать 7 дней бесплатно",
   seePlans: "Посмотреть тарифы",
 };
 export type StaffDict = typeof ru;
@@ -101,7 +101,7 @@ const DICTS: Record<Lang, StaffDict> = {
       "Перевіряє договори: штрафи, оплата, DBA",
       "Рахує btw за квартал за вашими рахунками",
     ],
-    tryTrial: "Спробувати 3 дні безкоштовно",
+    tryTrial: "Спробувати 7 днів безкоштовно",
     seePlans: "Переглянути тарифи",
   },
   pl: {
@@ -150,7 +150,7 @@ const DICTS: Record<Lang, StaffDict> = {
       "Sprawdza umowy: kary, płatności, DBA",
       "Liczy btw za kwartał z Twoich faktur",
     ],
-    tryTrial: "Wypróbuj 3 dni za darmo",
+    tryTrial: "Wypróbuj 7 dni za darmo",
     seePlans: "Zobacz plany",
   },
   ro: {
@@ -199,7 +199,7 @@ const DICTS: Record<Lang, StaffDict> = {
       "Verifică contractele: penalități, plată, DBA",
       "Calculează btw pe trimestru din facturile tale",
     ],
-    tryTrial: "Încearcă 3 zile gratuit",
+    tryTrial: "Încearcă 7 zile gratuit",
     seePlans: "Vezi planurile",
   },
   tr: {
@@ -248,7 +248,7 @@ const DICTS: Record<Lang, StaffDict> = {
       "Sözleşmeleri kontrol eder: cezalar, ödeme, DBA",
       "Faturalarınızdan çeyrek btw'yi hesaplar",
     ],
-    tryTrial: "3 gün ücretsiz deneyin",
+    tryTrial: "7 gün ücretsiz deneyin",
     seePlans: "Paketlere bak",
   },
   en: {
@@ -297,7 +297,7 @@ const DICTS: Record<Lang, StaffDict> = {
       "Checks contracts: penalties, payment, DBA",
       "Works out quarterly btw from your invoices",
     ],
-    tryTrial: "Try 3 days free",
+    tryTrial: "Try 7 days free",
     seePlans: "See plans",
   },
   nl: {
@@ -346,7 +346,7 @@ const DICTS: Record<Lang, StaffDict> = {
       "Checkt contracten: boetes, betaling, DBA",
       "Rekent de kwartaal-btw uit op basis van uw facturen",
     ],
-    tryTrial: "3 dagen gratis proberen",
+    tryTrial: "7 dagen gratis proberen",
     seePlans: "Bekijk abonnementen",
   },
 };

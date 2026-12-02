@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { HtmlLang } from "@/components/HtmlLang";
 import { PublicFooter } from "@/components/PublicFooter";
@@ -65,6 +66,8 @@ export default async function PublicInvoicePage({
   }
 
   const { data: worker } = await admin.from("profiles").select("*").eq("id", invoice.user_id).single<Profile>();
+  // Documents of a guest account (no e-mail yet) are not shown to clients.
+  if ((worker as (Profile & { is_guest?: boolean }) | null)?.is_guest) notFound();
   const sum = invoiceTotals(invoice.lines, invoice.vat_mode);
   const company = worker?.company_name || worker?.full_name || "";
   const note = vatNote(invoice);
