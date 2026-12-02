@@ -121,7 +121,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
   ];
 
   return (
-    <div lang={lang} className="min-h-screen lg:flex">
+    // Nasim 2026-12-02: the admin sees the phone layout on a computer too (for testing); others keep the wide one.
+    <div lang={lang} className={`min-h-screen lg:flex${isAdmin ? " phone-view" : ""}`}>
       <HtmlLang lang={lang} />
       <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white p-4 lg:sticky lg:top-0 lg:flex lg:h-screen print:hidden">
         <Link href="/dashboard" className="mb-6 flex items-center gap-2 px-3 text-xl font-bold">

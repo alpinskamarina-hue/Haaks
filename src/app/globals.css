@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+/* Phone view on a computer (Nasim 2026-12-02, admin only): inside .phone-view the sm/md/lg/xl
+   layouts never switch on, so a wide screen shows the same screens as a phone, in a centred column.
+   Outside .phone-view (everyone else, public pages) the breakpoints work as usual. */
+@custom-variant sm {
+  @media (width >= 40rem) {
+    &:not(.phone-view, .phone-view *) {
+      @slot;
+    }
+  }
+}
+@custom-variant md {
+  @media (width >= 48rem) {
+    &:not(.phone-view, .phone-view *) {
+      @slot;
+    }
+  }
+}
+@custom-variant lg {
+  @media (width >= 64rem) {
+    &:not(.phone-view, .phone-view *) {
+      @slot;
+    }
+  }
+}
+@custom-variant xl {
+  @media (width >= 80rem) {
+    &:not(.phone-view, .phone-view *) {
+      @slot;
+    }
+  }
+}
+
 /* Haaks style «Каска» (Nasim chose it 2026-11-29): one main colour, sand background, graphite text,
    green for money, amber for attention; Manrope; text 16px+; one shape for buttons and cards. */
 @theme {
@@ -276,5 +308,27 @@ body {
   .staff-fab img,
   .staff-spark {
     animation: none;
+  }
+}
+
+/* The phone column on a wide screen: 440px wide, centred, on a darker sand background.
+   Fixed bars and sheets (bottom tab bar, pop-up sheets, full-screen dialogs) stay inside it. */
+@media (width >= 30rem) {
+  body:has(.phone-view) {
+    background: #e4ded3;
+  }
+  .phone-view {
+    max-width: 440px;
+    margin-inline: auto;
+    background: var(--color-sand);
+    box-shadow: 0 0 0 1px var(--color-line), 0 10px 40px rgba(0, 0, 0, 0.08);
+  }
+  .phone-view .fixed.inset-x-0,
+  .phone-view .fixed.inset-0 {
+    max-width: 440px;
+    margin-inline: auto;
+  }
+  .phone-view .staff-fab-pos {
+    right: calc(50vw - 220px + 1rem);
   }
 }
