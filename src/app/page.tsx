@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { HeroDocs } from "@/components/HeroDocs";
+import { HeroPhone, PainScene, FeatureScene } from "@/components/landing/Scenes";
+import { CountUp } from "@/components/landing/CountUp";
+import { GoogleButton } from "@/components/GoogleButton";
+import { getLandingV2 } from "@/lib/landing-v2-i18n";
+import "./landing.css";
 import { Icon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LoginForm } from "@/components/LoginForm";
@@ -21,9 +25,6 @@ import { createClient } from "@/lib/supabase/server";
 const ctaClass =
   "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-orange-500 to-orange-600 px-6 py-4 text-lg font-semibold text-white shadow-[0_6px_0_#9a3412,0_14px_24px_-6px_rgba(234,88,12,.6)] transition hover:-translate-y-0.5 hover:shadow-[0_8px_0_#9a3412,0_18px_28px_-6px_rgba(234,88,12,.7)] active:translate-y-1 active:shadow-[0_2px_0_#9a3412] sm:w-auto";
 
-// Cards lift and tilt slightly toward the pointer on computers.
-const tilt =
-  "transition duration-300 hover:[transform:perspective(900px)_rotateX(4deg)_rotateY(-5deg)_translateY(-4px)] hover:shadow-xl";
 
 // Landing page for visitors; signed-in workers go straight to their dashboard.
 export default async function Home({
@@ -42,19 +43,22 @@ export default async function Home({
   const l = getLanding(lang);
   const a = getAdvantages(lang);
   const g = getGuestDict(lang);
+  const v = getLandingV2(lang);
   const { error, mode, as } = await searchParams;
 
   return (
-    <div className="min-h-screen">
-      <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-          <span className="text-xl font-bold">
+    <div className="min-h-screen bg-sand pb-24 sm:pb-0">
+      <header className="sticky top-0 z-20 border-b border-line bg-sand/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+          <span className="text-xl font-extrabold">
             Haaks<span className="text-orange-600">.</span>
           </span>
+          <nav className="hidden items-center gap-6 text-sm font-semibold text-slate-600 md:flex">
+            <a href="#how" className="hover:text-orange-700">{v.navHow}</a>
+            <a href="#features" className="hover:text-orange-700">{v.navFeatures}</a>
+            <Link href="/pricing" className="hover:text-orange-700">{getPricingDict(lang).nav}</Link>
+          </nav>
           <div className="flex items-center gap-3">
-            <Link href="/pricing" className="hidden text-sm font-medium text-slate-700 hover:text-orange-700 sm:inline">
-              {getPricingDict(lang).nav}
-            </Link>
             <LanguageSwitcher current={lang} label={t.language} />
             <Link
               href="/?mode=signin#signup"
@@ -67,85 +71,145 @@ export default async function Home({
       </header>
 
       <main>
-        <section className="relative isolate overflow-hidden bg-slate-950 text-white">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_75%_45%,rgba(232,89,12,.40),transparent_55%),radial-gradient(circle_at_10%_0%,rgba(232,89,12,.12),transparent_45%)]" />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.05)_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:linear-gradient(to_bottom,black,transparent)]" />
-          <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 pb-10 pt-12 sm:pt-16 lg:grid-cols-[1fr_540px] lg:gap-4 lg:py-20">
-            <div>
-              <p className="inline-block rounded-full bg-orange-500/20 px-3 py-1 text-xs font-medium sm:text-sm text-orange-200 ring-1 ring-orange-400/40">
-                {l.badge}
-              </p>
-              <h1 className="mt-5 max-w-2xl text-3xl font-bold leading-tight sm:text-5xl">{a.heroTitle}</h1>
-              <p className="mt-4 max-w-xl text-base text-slate-300 sm:mt-5 sm:text-lg">{a.heroSubtitle}</p>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {a.pills.map((p) => (
-                  <li key={p} className="rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold text-orange-100 ring-1 ring-white/25">
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              {/* Nasim 2026-12-02: straight into the cabinet as a guest, 7 days everything open, no e-mail. */}
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <GuestStart label={g.start} busyLabel={g.starting} errorText={g.startError} limitText={g.startLimit} className={ctaClass}>
-                  <Icon name="arrow" />
-                </GuestStart>
-                <span className="text-sm text-slate-300">{g.startNote}</span>
+        {/* 1. Hero: client search first, guest start + Google on top (Nasim 2026-12-02). */}
+        <section className="mx-auto grid max-w-6xl items-center gap-4 px-4 pb-10 pt-8 sm:pt-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-8 lg:pb-16">
+          <div>
+            <span className="lx-eyebrow">{v.eyebrow}</span>
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[54px]">
+              {v.title[0]}
+              <span className="text-orange-600">{v.title[1]}</span>
+              {v.title[2]}
+            </h1>
+            <p className="mt-4 max-w-xl text-lg text-slate-600">{v.lead}</p>
+            <div className="mt-7 flex max-w-xl flex-col gap-3">
+              <GuestStart label={g.start} busyLabel={g.starting} errorText={g.startError} limitText={g.startLimit} className={ctaClass}>
+                <Icon name="arrow" />
+              </GuestStart>
+              <div className="sm:max-w-xs">
+                <GoogleButton label={g.google} errorText={t.loginError} />
               </div>
-              <p className="mt-2 max-w-md text-xs text-slate-400">
-                <SignupConsent lang={lang} />
-              </p>
-              <a href="#signup" className="mt-4 block text-sm font-semibold text-orange-200 underline underline-offset-4 hover:text-white">
-                {l.cta}
-              </a>
-              <Link
-                href="/?mode=signin#signup"
-                className="mt-5 inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-3 text-base font-semibold text-white transition hover:bg-white/20"
-              >
-                {t.toSignIn}
-              </Link>
-              <Link href="/?mode=signup&as=company#signup" className="mt-4 block text-sm text-slate-300 underline underline-offset-4 hover:text-white">
-                {l.companyLink}
-              </Link>
             </div>
-            <HeroDocs lead={l.leadCard} />
+            <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-slate-600">
+              {v.chips.map((c) => (
+                <li key={c}>
+                  <span className="text-green-700">✓</span> {c}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3 max-w-md text-xs text-slate-500">
+              <SignupConsent lang={lang} />
+            </p>
+            <p className="mt-3 text-sm text-slate-600">
+              {v.haveAccount}{" "}
+              <Link href="/?mode=signin#signup" className="font-bold text-orange-700 underline underline-offset-4">
+                {v.signIn}
+              </Link>
+              {" · "}
+              {v.isCompany}{" "}
+              <Link href="/?mode=signup&as=company#signup" className="font-bold text-orange-700 underline underline-offset-4">
+                {v.companyLink}
+              </Link>
+            </p>
+          </div>
+          <HeroPhone d={v} />
+        </section>
+
+        {/* 2. Pain first, like Ogledko: six numbered cards, each with its own scene. */}
+        <section className="border-y border-line bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-16">
+            <div className="text-center">
+              <span className="lx-eyebrow">{v.painEyebrow}</span>
+              <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-[42px] sm:leading-tight">{v.painTitle}</h2>
+              <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{v.painLead}</p>
+            </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {v.pains.map((p, i) => (
+                <div key={p.title} className={sceneCard}>
+                  <PainScene n={i} d={v} />
+                  <div className="p-5">
+                    <div className="text-3xl font-extrabold text-orange-600">0{i + 1}</div>
+                    <h3 className="mt-1 text-xl font-bold">{p.title}</h3>
+                    <p className="mt-2 text-slate-600">{p.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-3xl bg-slate-900 p-7 text-white sm:flex-row sm:items-center">
+              <div>
+                <h3 className="text-2xl font-extrabold">{v.turnTitle}</h3>
+                <p className="mt-1 text-slate-300">{v.turnText}</p>
+              </div>
+              <a href="#start" className={`${ctaClass} sm:shrink-0`}>
+                {v.turnCta}
+                <Icon name="arrow" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. How it works: a dot runs along the steps. */}
+        <section id="how" className="scroll-mt-20">
+          <div className="mx-auto max-w-6xl px-4 py-16">
+            <h2 className="text-center text-3xl font-extrabold tracking-tight sm:text-[42px] sm:leading-tight">{v.howTitle}</h2>
+            <ol className="lx-flow mt-10 grid gap-6 sm:grid-cols-4">
+              <span className="lx-tok" aria-hidden="true" />
+              {v.how.map((s, i) => (
+                <li key={s.title} className="relative flex items-center gap-4 sm:block sm:text-center">
+                  <span className="relative z-10 grid h-[76px] w-[76px] shrink-0 place-items-center rounded-3xl border-2 border-line bg-white text-orange-600 sm:mx-auto">
+                    <Icon name={stepIcons[i]} className="h-9 w-9" />
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-bold sm:mt-4">{s.title}</h3>
+                    <p className="mt-1 text-slate-600">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 4. Features, each with a scene. */}
+        <section id="features" className="scroll-mt-20 border-y border-line bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-16">
+            <div className="text-center">
+              <span className="lx-eyebrow">{v.navFeatures}</span>
+              <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-extrabold tracking-tight sm:text-[42px] sm:leading-tight">{v.featTitle}</h2>
+              <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">{v.featLead}</p>
+            </div>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {v.feats.map((f, i) => (
+                <div key={f.title} className={sceneCard}>
+                  <FeatureScene n={i} d={v} lang={lang} />
+                  <div className="p-5">
+                    <h3 className="text-xl font-bold">{f.title}</h3>
+                    <p className="mt-2 text-slate-600">{f.text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Numbers that run down to zero / up to seven. */}
+        <section className="mx-auto max-w-6xl px-4 py-14">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            {v.stats.map((s, i) => (
+              <div key={s.label} className="rounded-2xl border border-line bg-white p-5 text-center">
+                <div className="text-4xl font-extrabold text-orange-600 sm:text-5xl">
+                  <CountUp text={s.n} from={[15, 96, 1, 1][i]} />
+                </div>
+                <div className="mt-1 font-semibold text-slate-600">{s.label}</div>
+              </div>
+            ))}
           </div>
         </section>
 
         <Advantages a={a} />
 
-        <section className="mx-auto max-w-5xl px-4 py-14">
-          <h2 className="text-3xl font-bold">{l.problemsTitle}</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            {l.problems.map((p) => (
-              <div key={p.title} className={`relative overflow-hidden rounded-2xl border border-red-100 bg-white p-5 pl-7 shadow-[0_10px_30px_-12px_rgba(15,23,42,.25)] ${tilt}`}>
-                <span className="absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-red-400 to-red-600" />
-                <h3 className="text-lg font-semibold">{p.title}</h3>
-                <p className="mt-2 text-slate-600">{p.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-
-        <section className="mx-auto max-w-5xl px-4 py-14">
-          <h2 className="text-3xl font-bold">{l.stepsTitle}</h2>
-          <ol className="mt-8 grid gap-4 sm:grid-cols-3">
-            {l.steps.map((s, i) => (
-              <li key={s.title} className={`rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_10px_30px_-12px_rgba(15,23,42,.25)] ${tilt}`}>
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-b from-orange-400 to-orange-600 text-lg font-bold text-white shadow-[inset_0_2px_0_rgba(255,255,255,.4),0_4px_0_#9a3412,0_10px_16px_-4px_rgba(234,88,12,.5)]">
-                  {i + 1}
-                </span>
-                <h3 className="mt-3 text-lg font-semibold">{s.title}</h3>
-                <p className="mt-1 text-slate-600">{s.text}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="bg-white">
+        <section className="border-t border-line bg-white">
           <div className="mx-auto max-w-3xl px-4 py-14">
-            <h2 className="text-3xl font-bold">{l.faqTitle}</h2>
-            <div className="mt-6 divide-y divide-slate-200 rounded-2xl border border-slate-200">
+            <h2 className="text-3xl font-extrabold">{l.faqTitle}</h2>
+            <div className="mt-6 divide-y divide-line rounded-2xl border border-line">
               {[...a.faq, ...l.faq.slice(1)].map((f) => (
                 <details key={f.q} className="group p-5">
                   <summary className="cursor-pointer list-none text-lg font-semibold marker:hidden">
@@ -155,6 +219,21 @@ export default async function Home({
                   <p className="mt-2 text-slate-600">{f.a}</p>
                 </details>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Last screen: the same two buttons again. */}
+        <section id="start" className="scroll-mt-20 bg-slate-900 text-white">
+          <div className="mx-auto max-w-3xl px-4 py-16 text-center">
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-[42px] sm:leading-tight">{v.finalTitle}</h2>
+            <p className="mt-4 text-lg text-slate-300">{v.finalText}</p>
+            <div className="mx-auto mt-8 flex max-w-md flex-col gap-3">
+              <GuestStart label={g.start} busyLabel={g.starting} errorText={g.startError} limitText={g.startLimit} className={ctaClass}>
+                <Icon name="arrow" />
+              </GuestStart>
+              <GoogleButton label={g.google} errorText={t.loginError} />
+              <span className="text-sm text-slate-400">{g.startNote}</span>
             </div>
           </div>
         </section>
@@ -183,9 +262,20 @@ export default async function Home({
       </main>
 
       <SiteFooter lang={lang} note={l.footer} />
+
+      {/* Phone: the guest button stays at the bottom of the screen. */}
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-sand/95 p-3 backdrop-blur sm:hidden">
+        <a href="#start" className={ctaClass}>
+          {g.start}
+          <Icon name="arrow" />
+        </a>
+      </div>
     </div>
   );
 }
+
+const stepIcons = ["pin", "mail", "quote", "euro"] as const;
+const sceneCard = "overflow-hidden rounded-3xl border border-line bg-white shadow-[0_10px_30px_-18px_rgba(15,23,42,.3)]";
 
 // "By creating an account you accept the Terms and have read the Privacy statement."
 function SignupConsent({ lang }: { lang: Parameters<typeof legalSummary>[0] }) {
@@ -209,65 +299,12 @@ function SignupConsent({ lang }: { lang: Parameters<typeof legalSummary>[0] }) {
 }
 
 const card = "rounded-2xl border border-slate-200 bg-white shadow-[0_10px_30px_-12px_rgba(15,23,42,.25)]";
-const tile =
-  "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-400 to-orange-600 text-2xl shadow-[inset_0_2px_0_rgba(255,255,255,.35),inset_0_-5px_0_rgba(124,45,18,.35),0_10px_18px_-6px_rgba(234,88,12,.6)] [transform:perspective(300px)_rotateX(12deg)_rotateY(-12deg)]";
-const trustTags = ["bg-green-100 text-green-800", "bg-blue-100 text-blue-800", "bg-amber-100 text-amber-800", "bg-purple-100 text-purple-800"];
 
 // Advantages from the competitor research: what a job costs elsewhere, permits first, one service instead of four,
 // trust for companies, faster payment and the native language.
 function Advantages({ a }: { a: AdvantagesDict }) {
   return (
     <>
-      <section className="bg-white">
-        <div className="mx-auto max-w-3xl px-4 py-14">
-          <h2 className="text-3xl font-bold">{a.costTitle}</h2>
-          <p className="mt-2 text-slate-600">{a.costLead}</p>
-          <div className={`mt-6 overflow-hidden ${card}`}>
-            {a.costRows.map((r) => (
-              <div key={r.who} className="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
-                <span className="text-slate-700">{r.who}</span>
-                <span className="text-right">
-                  <span className="block text-lg font-bold text-red-700">{r.cost}</span>
-                  <span className="block text-xs text-slate-500">{r.unit}</span>
-                </span>
-              </div>
-            ))}
-            <div className="flex items-center justify-between gap-3 bg-orange-50 px-5 py-4">
-              <span className="text-lg font-bold">{a.costUs.who}</span>
-              <span className="text-right">
-                <span className="block text-xl font-bold text-green-700">{a.costUs.cost}</span>
-                <span className="block text-sm font-semibold text-green-700">{a.costUs.unit}</span>
-              </span>
-            </div>
-          </div>
-          <p className="mt-3 text-xs text-slate-400">{a.costNote}</p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-4 py-14">
-        <h2 className="text-3xl font-bold">{a.earlyTitle}</h2>
-        <p className="mt-2 max-w-2xl text-slate-600">{a.earlyLead}</p>
-        <ol className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
-          {a.earlySteps.map((s, i) => (
-            <li key={s} className="rounded-xl border border-orange-200 bg-orange-50 p-3 text-center text-sm font-semibold text-orange-900 sm:text-base">
-              <span className="mb-1 block text-2xl">{["🏗️", "✉️", "📄"][i]}</span>
-              {s}
-            </li>
-          ))}
-        </ol>
-        <div className="mt-4 grid gap-4 sm:grid-cols-3">
-          {a.early.map((f, i) => (
-            <div key={f.title} className={`flex gap-4 p-5 sm:block ${card} ${tilt}`}>
-              <span className={tile}>{["🗺️", "🏛️", "🔔"][i]}</span>
-              <div>
-                <h3 className="text-lg font-semibold sm:mt-4">{f.title}</h3>
-                <p className="mt-1 text-slate-600">{f.text}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section className="bg-white">
         <div className="mx-auto max-w-3xl px-4 py-14">
           <h2 className="text-3xl font-bold">{a.bundleTitle}</h2>
@@ -291,38 +328,6 @@ function Advantages({ a }: { a: AdvantagesDict }) {
           <p className="mt-3 text-sm text-slate-500">
             {a.bundleNote}
           </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-5xl px-4 py-14">
-        <h2 className="text-3xl font-bold">{a.trustTitle}</h2>
-        <p className="mt-2 max-w-2xl text-slate-600">{a.trustLead}</p>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-          {a.trust.map((t, i) => (
-            <div key={t.title} className={`p-4 ${card} ${tilt}`}>
-              <span className={`inline-block rounded-md px-2 py-0.5 text-xs font-bold ${trustTags[i]}`}>{t.tag}</span>
-              <h3 className="mt-2 font-semibold">{t.title}</h3>
-              <p className="mt-1 text-sm text-slate-600">{t.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="bg-white">
-        <div className="mx-auto max-w-5xl px-4 py-14">
-          <h2 className="text-3xl font-bold">{a.moneyTitle}</h2>
-          <p className="mt-2 max-w-2xl text-slate-600">{a.moneyLead}</p>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            {a.money.map((f, i) => (
-              <div key={f.title} className={`flex gap-4 p-5 sm:block ${card} ${tilt}`}>
-                <span className={tile}>{["⏱️", "💶", "🧾"][i]}</span>
-                <div>
-                  <h3 className="text-lg font-semibold sm:mt-4">{f.title}</h3>
-                  <p className="mt-1 text-slate-600">{f.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
