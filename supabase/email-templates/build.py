@@ -10,9 +10,7 @@ LANGS = ["pl", "ro", "uk", "ru", "tr", "nl", "en"]  # en last = fallback
 
 T = {
  "confirmation": {
-  "subject": {"pl": "Potwierdź e-mail w Haaks", "ro": "Confirmă e-mailul în Haaks", "uk": "Підтвердіть e-mail у Haaks",
-              "ru": "Подтвердите e-mail в Haaks", "tr": "Haaks e-postanı onayla", "nl": "Bevestig je e-mail bij Haaks",
-              "en": "Confirm your e-mail for Haaks"},
+  "subject": {"pl": "Potwierdź e-mail", "ro": "Confirmă e-mailul", "uk": "Підтвердіть e-mail", "ru": "Подтвердите e-mail", "tr": "E-postanı onayla", "nl": "Bevestig je e-mail", "en": "Confirm your e-mail"},
   "title": {"pl": "Witaj w Haaks!", "ro": "Bine ai venit în Haaks!", "uk": "Вітаємо в Haaks!", "ru": "Добро пожаловать в Haaks!",
             "tr": "Haaks'a hoş geldin!", "nl": "Welkom bij Haaks!", "en": "Welcome to Haaks!"},
   "text": {"pl": "Kliknij przycisk, aby potwierdzić adres e-mail i otworzyć swoje konto.",
@@ -33,9 +31,7 @@ T = {
            "en": "If you did not sign up for Haaks, you can ignore this e-mail."},
  },
  "magic_link": {
-  "subject": {"pl": "Twój link do logowania w Haaks", "ro": "Linkul tău de conectare la Haaks", "uk": "Ваше посилання для входу в Haaks",
-              "ru": "Ваша ссылка для входа в Haaks", "tr": "Haaks giriş bağlantın", "nl": "Je inloglink voor Haaks",
-              "en": "Your sign-in link for Haaks"},
+  "subject": {"pl": "Link do logowania", "ro": "Link de conectare", "uk": "Посилання для входу", "ru": "Ссылка для входа", "tr": "Giriş bağlantısı", "nl": "Je inloglink", "en": "Your sign-in link"},
   "title": {"pl": "Logowanie do Haaks", "ro": "Conectare la Haaks", "uk": "Вхід у Haaks", "ru": "Вход в Haaks",
             "tr": "Haaks'a giriş", "nl": "Inloggen bij Haaks", "en": "Sign in to Haaks"},
   "text": {"pl": "Kliknij przycisk, aby się zalogować. Potem możesz ustawić nowe hasło.",
@@ -56,9 +52,7 @@ T = {
            "en": "The link works for 1 hour and only once. If you did not ask for it, ignore this e-mail."},
  },
  "recovery": {
-  "subject": {"pl": "Nowe hasło do Haaks", "ro": "Parolă nouă pentru Haaks", "uk": "Новий пароль для Haaks",
-              "ru": "Новый пароль для Haaks", "tr": "Haaks için yeni şifre", "nl": "Nieuw wachtwoord voor Haaks",
-              "en": "New password for Haaks"},
+  "subject": {"pl": "Nowe hasło", "ro": "Parolă nouă", "uk": "Новий пароль", "ru": "Новый пароль", "tr": "Yeni şifre", "nl": "Nieuw wachtwoord", "en": "New password"},
   "title": {"pl": "Ustaw nowe hasło", "ro": "Setează o parolă nouă", "uk": "Задайте новий пароль", "ru": "Задайте новый пароль",
             "tr": "Yeni şifre belirle", "nl": "Stel een nieuw wachtwoord in", "en": "Set a new password"},
   "text": {"pl": "Kliknij przycisk, aby zalogować się i ustawić nowe hasło.",
@@ -73,9 +67,7 @@ T = {
   "note": "magic_link",
  },
  "email_change": {
-  "subject": {"pl": "Potwierdź nowy e-mail w Haaks", "ro": "Confirmă noul e-mail în Haaks", "uk": "Підтвердіть новий e-mail у Haaks",
-              "ru": "Подтвердите новый e-mail в Haaks", "tr": "Haaks'ta yeni e-postanı onayla", "nl": "Bevestig je nieuwe e-mail bij Haaks",
-              "en": "Confirm your new e-mail for Haaks"},
+  "subject": {"pl": "Nowy e-mail", "ro": "E-mail nou", "uk": "Новий e-mail", "ru": "Новый e-mail", "tr": "Yeni e-posta", "nl": "Nieuw e-mailadres", "en": "New e-mail address"},
   "title": {"pl": "Zmiana e-maila", "ro": "Schimbarea e-mailului", "uk": "Зміна e-mail", "ru": "Смена e-mail",
             "tr": "E-posta değişikliği", "nl": "E-mail wijzigen", "en": "Change of e-mail"},
   "text": {"pl": "Kliknij przycisk, aby potwierdzić nowy adres: {{ .NewEmail }}",
@@ -107,6 +99,16 @@ def switch(parts):
         out += ("{{ if" if i == 0 else "{{ else if") + f' and .Data.lang (eq .Data.lang "{lang}") }}}}' + parts[lang]
     return out + "{{ else }}" + parts["en"] + "{{ end }}"
 
+def subject_switch(parts):
+    """Short switch for subjects (the sender name already says Haaks) (Supabase limits a subject to 255 characters): Dutch gets the English subject."""
+    langs = ["ru", "uk", "pl", "ro", "tr"]
+    out = "{{$l:=.Data.lang}}"
+    for i, lang in enumerate(langs):
+        out += ("{{if" if i == 0 else "{{else if") + f' eq $l "{lang}"}}}}' + parts[lang]
+    out += "{{else}}" + parts["en"] + "{{end}}"
+    assert len(out) <= 255, (len(out), out)
+    return out
+
 def body(kind, lang):
     f = lambda k: field(kind, k)[lang]
     return f"""
@@ -134,6 +136,6 @@ here = pathlib.Path(__file__).parent
 subjects = {}
 for kind in T:
     (here / f"{kind}.html").write_text(page(kind))
-    subjects[kind] = switch(field(kind, "subject"))
+    subjects[kind] = subject_switch(field(kind, "subject"))
 (here / "subjects.json").write_text(json.dumps(subjects, ensure_ascii=False, indent=2) + "\n")
 print("ok", {k: len((here / f"{k}.html").read_text()) for k in T})
