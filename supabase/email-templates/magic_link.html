@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ if and .Data.lang (eq .Data.lang "pl") }}pl{{ else if and .Data.lang (eq .Data.lang "ro") }}ro{{ else if and .Data.lang (eq .Data.lang "uk") }}uk{{ else if and .Data.lang (eq .Data.lang "ru") }}ru{{ else if and .Data.lang (eq .Data.lang "tr") }}tr{{ else if and .Data.lang (eq .Data.lang "nl") }}nl{{ else }}en{{ end }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;padding:0;background:#f6f3ee;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f3ee"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px">
+<tr><td style="padding:0 4px 16px"><a href="https://haaks.app" style="text-decoration:none"><img src="https://haaks.app/icon-192.png" width="40" height="40" alt="" style="vertical-align:middle;border-radius:10px;border:0"> <span style="vertical-align:middle;font-size:22px;font-weight:800;color:#1d1f22">Haaks</span></a></td></tr>
+<tr><td style="background:#ffffff;border:1px solid #e8e2d8;border-top:4px solid #e8590c;border-radius:14px;padding:28px 24px">
+{{ if and .Data.lang (eq .Data.lang "pl") }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Logowanie do Haaks</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Kliknij przycisk, aby się zalogować. Potem możesz ustawić nowe hasło.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Zaloguj się</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Link działa przez 1 godzinę i tylko raz. Jeśli to nie Ty, zignoruj tę wiadomość.</p>{{ else if and .Data.lang (eq .Data.lang "ro") }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Conectare la Haaks</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Apasă butonul ca să te conectezi. După aceea poți seta o parolă nouă.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Conectează-te</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Linkul funcționează o oră și o singură dată. Dacă nu ai cerut tu, ignoră acest e-mail.</p>{{ else if and .Data.lang (eq .Data.lang "uk") }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Вхід у Haaks</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Натисніть кнопку, щоб увійти. Після цього можна задати новий пароль.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Увійти</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Посилання діє 1 годину і лише один раз. Якщо це були не ви, проігноруйте лист.</p>{{ else if and .Data.lang (eq .Data.lang "ru") }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Вход в Haaks</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Нажмите кнопку, чтобы войти. После этого можно задать новый пароль.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Войти</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Ссылка действует 1 час и только один раз. Если это были не вы, проигнорируйте письмо.</p>{{ else if and .Data.lang (eq .Data.lang "tr") }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Haaks'a giriş</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Giriş yapmak için butona bas. Sonra yeni bir şifre belirleyebilirsin.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Giriş yap</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">Bağlantı 1 saat geçerlidir ve bir kez kullanılabilir. Sen istemediysen bu e-postayı dikkate alma.</p>{{ else if and .Data.lang (eq .Data.lang "nl") }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Inloggen bij Haaks</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Klik op de knop om in te loggen. Daarna kun je een nieuw wachtwoord instellen.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Inloggen</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">De link werkt 1 uur en maar één keer. Heb jij dit niet aangevraagd? Negeer deze e-mail dan.</p>{{ else }}
+<h1 style="margin:0 0 12px;font-size:24px;line-height:1.25;color:#1d1f22">Sign in to Haaks</h1>
+<p style="margin:0 0 24px;font-size:16px;line-height:1.5;color:#1d1f22">Tap the button to sign in. After that you can set a new password.</p>
+<a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e8590c;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;padding:14px 28px;border-radius:10px">Sign in</a>
+<p style="margin:24px 0 0;font-size:13px;line-height:1.5;color:#6e6a63">The link works for 1 hour and only once. If you did not ask for it, ignore this e-mail.</p>{{ end }}
+</td></tr>
+<tr><td style="padding:16px 4px;font-size:12px;color:#6e6a63">Haaks · <a href="https://haaks.app" style="color:#6e6a63">haaks.app</a></td></tr>
+</table></td></tr></table></body></html>
