@@ -48,8 +48,6 @@ begin
     raise exception 'guest_limit';
   end if;
   insert into public.guest_tickets (ip) values (coalesce(p_ip, '')) returning id into ticket;
-  -- Old tickets are not needed after a few days.
-  delete from public.guest_tickets where created_at < now() - interval '3 days';
   return ticket;
 end;
 $$;
@@ -65,7 +63,7 @@ set search_path = ''
 as $$
 declare
   lim record;
-  ip text := coalesce(event -> 'metadata' ->> 'ip_address', '');
+  req_ip text := coalesce(event -> 'metadata' ->> 'ip_address', '');
   raw_ticket text := event -> 'user' -> 'user_metadata' ->> 'ticket';
   ticket uuid;
   ok uuid;
@@ -82,16 +80,16 @@ begin
     ticket := null;
   end;
 
-  update public.guest_tickets t set used_at = now(), used_ip = ip
+  update public.guest_tickets t set used_at = now(), used_ip = req_ip
   where t.id = ticket and t.used_at is null and t.created_at > now() - interval '15 minutes'
   returning t.id into ok;
   if ok is null then
     return jsonb_build_object('error', jsonb_build_object('http_code', 403, 'message', 'guest_check_failed'));
   end if;
 
-  if ip <> '' and (
+  if req_ip <> '' and (
     select count(*) from public.guest_tickets t
-    where t.used_ip = ip and t.used_at > now() - interval '24 hours'
+    where t.used_ip = req_ip and t.used_at > now() - interval '24 hours'
   ) > lim.per_ip_day then
     return jsonb_build_object('error', jsonb_build_object('http_code', 429, 'message', 'guest_limit'));
   end if;
