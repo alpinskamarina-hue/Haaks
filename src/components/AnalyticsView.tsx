@@ -229,7 +229,7 @@ export function AnalyticsView({ s, failed, tab, period }: { s: Stats | null; fai
           </Card>
           <Card
             title="Ваши метки (кампании)"
-            note="Добавляйте метку к ссылке в рекламе или посте, например haaks-nl.vercel.app/?ref=fb-polska или ?utm_source=facebook&utm_campaign=noyabr. Тогда здесь будет видно, сколько людей пришло именно оттуда."
+            note="Добавляйте метку к ссылке в рекламе или посте, например haaks.app/?ref=fb-polska или ?utm_source=facebook&utm_campaign=noyabr. Тогда здесь будет видно, сколько людей пришло именно оттуда."
           >
             <List rows={s.campaigns.map((c) => ({ label: c.campaign.replace(/^ref:/, ""), value: `${nf.format(c.visitors)} · ${c.signups} рег.` }))} />
           </Card>

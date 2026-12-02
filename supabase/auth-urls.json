@@ -1,4 +1,4 @@
 {
-  "site_url": "https://haaks-nl.vercel.app",
-  "uri_allow_list": "https://haaks-nl.vercel.app/**,https://haaks.vercel.app/**"
+  "site_url": "https://haaks.app",
+  "uri_allow_list": "https://haaks.app/**,https://www.haaks.app/**,https://haaks-nl.vercel.app/**,https://haaks.vercel.app/**"
 }
