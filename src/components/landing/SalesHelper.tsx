@@ -11,7 +11,8 @@ type Msg = { from: "bot" | "me"; text: string };
 type Step = "trade" | "source" | "pain" | "impl" | "need" | "done" | "free";
 type Guest = { start: string; starting: string; startError: string; startLimit: string; google: string; loginError: string };
 
-const SEEN = "haaks-bas-seen";
+const SEEN = "haaks-helper-seen";
+const FACE = "/staff/face-1.jpg"; // Anna, the same face as the digital employee in the cabinet
 const store = {
   get(k: string) {
     try {
@@ -27,7 +28,7 @@ const store = {
   },
 };
 
-// The floating sales helper on the landing: pulses in the corner, after a few seconds pops a teaser
+// The floating sales helper «Anna» on the landing: pulses in the corner, after a few seconds pops a teaser
 // that "types" its first message, then walks the visitor through SPIN questions to the guest start.
 export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
   const d = getSalesHelper(lang);
@@ -137,7 +138,7 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
         <div className="sh-panel" role="dialog" aria-label={d.name}>
           <div className="flex items-center gap-3 border-b border-line bg-white px-4 py-3">
             <span className="relative">
-              <img src="/mascot.webp" alt="" className="h-11 w-11 rounded-full object-cover ring-2 ring-orange-300" />
+              <img src={FACE} alt="" className="h-11 w-11 rounded-full object-cover ring-2 ring-orange-300" />
               <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-green-600" />
             </span>
             <div className="min-w-0 flex-1">
@@ -232,8 +233,9 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
         <button type="button" onClick={start} aria-label={d.open} className={`sh-fab ${teaser === "on" ? "sh-fab-call" : ""}`}>
           <span className="sh-ring" />
           <span className="sh-ring [animation-delay:1s]" />
-          <img src="/mascot.webp" alt="" className="relative h-full w-full rounded-full object-cover" />
+          <img src={FACE} alt="" className="relative h-full w-full rounded-full object-cover" />
           <span className="sh-wave">👋</span>
+          <span className="sh-online" />
           {teaser !== "off" && <span className="sh-badge">1</span>}
         </button>
       )}

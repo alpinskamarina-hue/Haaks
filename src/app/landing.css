@@ -1189,3 +1189,4 @@
 @media (prefers-reduced-motion: reduce) {
   .sh-fab, .sh-ring, .sh-wave, .sh-yes, .sh-fab-call { animation: none; }
 }
+.sh-online { position: absolute; right: 3px; bottom: 3px; width: 15px; height: 15px; border-radius: 9999px; border: 2.5px solid #fff; background: #16a34a; }

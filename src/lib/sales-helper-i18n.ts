@@ -1,4 +1,5 @@
-// «Bas», the sales helper on the landing (Nasim 2026-12-03): a floating builder who opens by himself
+// «Anna», the sales helper on the landing (Nasim 2026-12-03; first a builder «Bas», then Nasim asked for a woman,
+// same face as the digital employee Anna): a floating helper who opens by herself
 // and talks the visitor through SPIN questions (Situation, Problem, Implication, Need-payoff)
 // to the free 7-day guest start. Buttons do the talking; a free question goes to the AI.
 // Machine-assisted translations: have a native speaker review.
@@ -39,16 +40,16 @@ export type SalesHelperDict = {
 const eur = (n: number) => `€${Math.round(n / 50) * 50}`.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
 const ru: SalesHelperDict = {
-  name: "Bas",
+  name: "Анна",
   role: "помощник Haaks · онлайн",
   open: "Открыть чат с помощником",
   close: "Закрыть",
-  teaser: "Привет! Я Bas 👋 За минуту посчитаю, сколько денег вы теряете на заказах. Ответите на 3 вопроса?",
+  teaser: "Привет! Я Анна 👋 За минуту посчитаю, сколько денег вы теряете на заказах. Ответите на 3 вопроса?",
   teaserYes: "Давай посчитаем",
-  hello: "Отлично! Я сам строитель и знаю эту кухню изнутри. Начнём: кем вы работаете?",
+  hello: "Отлично! Я каждый день помогаю строителям в Нидерландах и знаю, где они теряют деньги. Начнём: кем вы работаете?",
   trade: { q: "", opts: ["Плитка", "Сантехника", "Электрика", "Ремонт и отделка", "Плотник", "Другое"] },
   source: {
-    q: "Понял. А откуда сейчас берёте заказы?",
+    q: "Поняла. А откуда сейчас берёте заказы?",
     opts: ["Через посредника / бюро", "Знакомые, сарафан", "Сайты вроде Werkspot", "Пока почти нет заказов"],
   },
   pain: {
