@@ -116,7 +116,7 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
     setThinking(false);
     if (res.ok) {
       setMsgs((m) => [...m, { from: "bot", text: res.text }]);
-      setStep("done");
+      setStep(res.cta ? "done" : "free");
     } else say([res.error === "limit" ? d.limit : d.aiOff], "done");
   };
 
@@ -166,7 +166,7 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
           <div ref={body} className="flex-1 space-y-2.5 overflow-y-auto bg-sand px-3 py-4">
             {msgs.map((m, i) => (
               <div key={i} className={`sh-msg ${m.from === "bot" ? "sh-bot" : "sh-me"}`}>
-                {m.text}
+                {m.from === "bot" ? <RichText text={m.text} /> : m.text}
               </div>
             ))}
             {(typing || thinking) && (
@@ -265,5 +265,45 @@ function Typewriter({ text }: { text: string }) {
       {text.slice(0, n)}
       {n < text.length && <span className="sh-caret" />}
     </p>
+  );
+}
+
+// Sofia's AI answers come as light markdown: paragraphs, "- " lists and **bold**. Rendered as React
+// elements (no HTML injection), so the answer reads in short blocks instead of one wall of text.
+function RichText({ text }: { text: string }) {
+  const bold = (line: string) =>
+    line.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+      part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <strong key={i}>{part.slice(2, -2)}</strong> : part,
+    );
+  const blocks = text.replace(/\r/g, "").split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+  return (
+    <div className="space-y-2">
+      {blocks.map((block, i) => {
+        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+        const isList = lines.every((l) => /^[-•*]\s+/.test(l));
+        if (isList)
+          return (
+            <ul key={i} className="space-y-1">
+              {lines.map((l, j) => (
+                <li key={j} className="flex gap-2">
+                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
+                  <span>{bold(l.replace(/^[-•*]\s+/, ""))}</span>
+                </li>
+              ))}
+            </ul>
+          );
+        return (
+          <p key={i}>
+            {lines.map((l, j) => (
+              <span key={j}>
+                {j > 0 && <br />}
+                {/^[-•*]\s+/.test(l) ? "• " : ""}
+                {bold(l.replace(/^[-•*]\s+/, ""))}
+              </span>
+            ))}
+          </p>
+        );
+      })}
+    </div>
   );
 }
