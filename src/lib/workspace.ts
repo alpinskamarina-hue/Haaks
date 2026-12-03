@@ -3,12 +3,20 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import type { Profile } from "@/lib/documents";
 import { getDict, isLang } from "@/lib/i18n";
+import { clearDemo } from "@/lib/demo";
 
 // Signed-in worker with their profile and interface language. cache(): the cabinet layout and the
 // page read it once per request instead of twice.
 export const loadWorkspace = cache(async function loadWorkspace() {
   const { supabase, user } = await requireUser();
-  const profile = await ensureProfile(supabase, user.id);
+  let profile = await ensureProfile(supabase, user.id);
+  // Demo cabinet: once the visitor saved the account (e-mail or Google), Marek's samples go and
+  // the cabinet is theirs alone.
+  const demoAt = (profile as { demo_at?: string | null } | null)?.demo_at;
+  if (profile && demoAt && !user.is_anonymous) {
+    await clearDemo(supabase, user.id, demoAt);
+    profile = await ensureProfile(supabase, user.id);
+  }
   // "/" sends signed-in users back here, so redirecting there would loop.
   if (!profile) throw new Error("Profile not found");
   // Companies (BV) have their own cabinet.

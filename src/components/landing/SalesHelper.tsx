@@ -7,6 +7,7 @@ import { getSalesHelper, type Pain } from "@/lib/sales-helper-i18n";
 import { GuestStart } from "@/components/GuestStart";
 import { GoogleButton } from "@/components/GoogleButton";
 import { askSales } from "@/app/sales-actions";
+import { getDemoDict } from "@/lib/demo-i18n";
 
 type Msg = { from: "bot" | "me"; text: string };
 type Step = "trade" | "source" | "pain" | "impl" | "need" | "done" | "free";
@@ -33,6 +34,7 @@ const store = {
 // that "types" its first message, then walks the visitor through SPIN questions to the guest start.
 export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
   const d = getSalesHelper(lang);
+  const demo = getDemoDict(lang);
   const [open, setOpen] = useState(false);
   const [teaser, setTeaser] = useState<"off" | "typing" | "on">("off");
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -138,7 +140,7 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
             : step === "need"
               ? d.needOpts.map((o, i) => ({
                   label: o,
-                  go: () => say(i === 2 ? [d.doubt, d.offer[pain], d.free] : [d.how, d.offer[pain], d.free], "done"),
+                  go: () => say(i === 2 ? [d.doubt, d.offer[pain], d.free, demo.offer] : [d.how, d.offer[pain], d.free, demo.offer], "done"),
                 }))
               : [];
 
@@ -187,6 +189,14 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
             )}
             {!typing && !thinking && step === "done" && (
               <div className="sh-cta space-y-2 pt-1">
+                <GuestStart
+                  demo
+                  label={demo.open}
+                  busyLabel={demo.opening}
+                  errorText={guest.startError}
+                  limitText={guest.startLimit}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3.5 text-base font-bold text-white shadow-[0_5px_0_#000] active:translate-y-1 active:shadow-[0_1px_0_#000]"
+                />
                 <GuestStart
                   label={guest.start}
                   busyLabel={guest.starting}
