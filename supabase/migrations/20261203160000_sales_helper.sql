@@ -1,6 +1,6 @@
 -- Sales helper «Sofia» on the landing (Nasim 2026-12-03): visitors can type a free question and the AI
 -- answers. Each question is counted here so one visitor (IP) cannot burn the AI credits:
--- 12 questions per IP per 24 h and 600 for the whole site per 24 h. The question is kept 60 days so
+-- 12 questions per IP per 24 h and 600 for the whole site per 24 h. Questions are kept so
 -- Nasim can see what visitors ask; the IP is stored only as a hash.
 create table if not exists public.sales_questions (
   id bigint generated always as identity primary key,
@@ -32,7 +32,6 @@ begin
   if (select count(*) from public.sales_questions q where q.created_at > now() - interval '24 hours') >= 600 then
     raise exception 'sales_limit';
   end if;
-  delete from public.sales_questions q where q.created_at < now() - interval '60 days';
   insert into public.sales_questions (ip_hash, lang, question)
   values (coalesce(p_ip_hash, ''), left(p_lang, 5), left(p_question, 500));
 end;
