@@ -85,7 +85,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     { href: "/dashboard/profile", label: w.navProfile, icon: "user" },
     { href: "/dashboard/helpers", label: getHelperDict(lang).nav, icon: "plus" },
     ...(STAFF_PAUSED ? [] : [{ href: "/dashboard/staff", label: getStaffDict(lang).nav, icon: "sparkle" as const }]),
-    ...(isAdmin ? [{ href: "/dashboard/moderation", label: "Модерация", icon: "search" as const, badge: pendingJobs }, { href: "/dashboard/analytics", label: "Аналитика", icon: "chart" as const }] : []),
+    ...(isAdmin ? [{ href: "/dashboard/moderation", label: "Модерация", icon: "search" as const, badge: pendingJobs }, { href: "/dashboard/analytics", label: "Аналитика", icon: "chart" as const }, { href: "/dashboard/sales-questions", label: "Вопросы к Софии", icon: "chat" as const }] : []),
   ];
   const guest = Boolean(user.is_anonymous);
   const g = getGuestDict(lang);
@@ -122,6 +122,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             links: [
               { href: "/dashboard/moderation", label: "Модерация", icon: "search" as IconName, badge: pendingJobs },
               { href: "/dashboard/analytics", label: "Аналитика", icon: "chart" as IconName },
+              { href: "/dashboard/sales-questions", label: "Вопросы к Софии", icon: "chat" as IconName },
             ],
           },
         ]
