@@ -43,6 +43,7 @@ export function GuestStart({
   errorText,
   limitText,
   className,
+  demo = false,
   children,
 }: {
   label: string;
@@ -50,6 +51,8 @@ export function GuestStart({
   errorText: string;
   limitText: string;
   className: string;
+  // Demo cabinet (Sofia's offer): the new guest account is filled with sample data of «Marek».
+  demo?: boolean;
   children?: React.ReactNode;
 }) {
   const [busy, setBusy] = useState(false);
@@ -129,6 +132,11 @@ export function GuestStart({
     if (error) {
       console.error("Guest start failed", error.message);
       return fail(error.message.includes("guest_limit") ? limitText : errorText);
+    }
+    if (demo) {
+      // If the samples cannot be made, the visitor still gets an ordinary empty guest cabinet.
+      const seeded = await supabase.rpc("seed_demo");
+      if (seeded.error) console.error("Demo seed failed", seeded.error.message);
     }
     window.location.assign("/dashboard");
   }

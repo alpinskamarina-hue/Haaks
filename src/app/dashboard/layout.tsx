@@ -9,6 +9,8 @@ import { STAFF_PAUSED } from "@/lib/staff";
 import { AutoCloseMenu } from "@/components/AutoCloseMenu";
 import { ViewToggle } from "@/components/ViewToggle";
 import { GuestBanner } from "@/components/GuestBanner";
+import { DemoBanner } from "@/components/DemoBanner";
+import { getDemoDict } from "@/lib/demo-i18n";
 import { getGuestDict } from "@/lib/guest-i18n";
 import { cookies } from "next/headers";
 import { BottomNav, SideNav, type NavItem } from "@/components/NavLinks";
@@ -88,6 +90,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     ...(isAdmin ? [{ href: "/dashboard/moderation", label: "Модерация", icon: "search" as const, badge: pendingJobs }, { href: "/dashboard/analytics", label: "Аналитика", icon: "chart" as const }, { href: "/dashboard/sales-questions", label: "Вопросы к Софии", icon: "chat" as const }] : []),
   ];
   const guest = Boolean(user.is_anonymous);
+  const demo = guest && Boolean((profile as typeof profile & { demo_at?: string | null }).demo_at);
   const g = getGuestDict(lang);
   const name = profile.company_name || profile.full_name || user.email || (guest ? g.guest : "");
   const so = getSocialDict(lang);
@@ -230,7 +233,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             </div>
           </AutoCloseMenu>
         </header>
-        {guest && <GuestBanner lang={lang} createdAt={user.created_at} />}
+        {demo ? <DemoBanner d={getDemoDict(lang)} /> : guest && <GuestBanner lang={lang} createdAt={user.created_at} />}
         {children}
       </div>
 
