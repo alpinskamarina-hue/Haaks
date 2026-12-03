@@ -6,6 +6,7 @@ import type { Lang } from "@/lib/i18n";
 import { getSalesHelper, type Pain } from "@/lib/sales-helper-i18n";
 import { GuestStart } from "@/components/GuestStart";
 import { GoogleButton } from "@/components/GoogleButton";
+import { askSales } from "@/app/sales-actions";
 
 type Msg = { from: "bot" | "me"; text: string };
 type Step = "trade" | "source" | "pain" | "impl" | "need" | "done" | "free";
@@ -39,6 +40,7 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
   const [step, setStep] = useState<Step>("trade");
   const [pain, setPain] = useState<Pain>("few");
   const [text, setText] = useState("");
+  const [thinking, setThinking] = useState(false);
   const timers = useRef<number[]>([]);
   const body = useRef<HTMLDivElement>(null);
 
@@ -56,7 +58,7 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
   useEffect(() => {
     body.current?.scrollTo({ top: body.current.scrollHeight, behavior: "smooth" });
-  }, [msgs, typing, step]);
+  }, [msgs, typing, thinking, step]);
 
   // Bot messages come one by one, each after a short "typing…".
   const say = useCallback((lines: string[], next?: Step) => {
@@ -101,13 +103,21 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
     say([d.hello], "trade");
   };
 
-  const ask = (e: React.FormEvent) => {
+  const ask = async (e: React.FormEvent) => {
     e.preventDefault();
     const q = text.trim();
-    if (!q) return;
+    if (!q || thinking) return;
     setText("");
+    const history = msgs;
     setMsgs((m) => [...m, { from: "me", text: q }]);
-    say([d.aiOff], "done");
+    setStep("free");
+    setThinking(true);
+    const res = await askSales(lang, history, q).catch(() => ({ ok: false as const, error: "failed" as const }));
+    setThinking(false);
+    if (res.ok) {
+      setMsgs((m) => [...m, { from: "bot", text: res.text }]);
+      setStep("done");
+    } else say([res.error === "limit" ? d.limit : d.aiOff], "done");
   };
 
   const chips: { label: string; go: () => void }[] =
@@ -159,14 +169,14 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
                 {m.text}
               </div>
             ))}
-            {typing && (
+            {(typing || thinking) && (
               <div className="sh-msg sh-bot sh-typing" aria-label="…">
                 <i />
                 <i />
                 <i />
               </div>
             )}
-            {!typing && chips.length > 0 && (
+            {!typing && !thinking && chips.length > 0 && (
               <div className="flex flex-wrap justify-end gap-2 pt-1">
                 {chips.map((c, i) => (
                   <button key={c.label} type="button" onClick={() => answer(c.label, c.go)} className="sh-chip" style={{ animationDelay: `${i * 70}ms` }}>
@@ -175,7 +185,7 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
                 ))}
               </div>
             )}
-            {!typing && step === "done" && (
+            {!typing && !thinking && step === "done" && (
               <div className="sh-cta space-y-2 pt-1">
                 <GuestStart
                   label={guest.start}
