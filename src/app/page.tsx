@@ -9,6 +9,7 @@ import { Icon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { LoginForm } from "@/components/LoginForm";
 import { GuestStart } from "@/components/GuestStart";
+import { SalesHelper } from "@/components/landing/SalesHelper";
 import { getGuestDict } from "@/lib/guest-i18n";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getDict } from "@/lib/i18n";
@@ -262,6 +263,12 @@ export default async function Home({
       </main>
 
       <SiteFooter lang={lang} note={l.footer} />
+
+      {/* «Bas», the sales helper: opens by himself and talks SPIN to the guest start (Nasim 2026-12-03). */}
+      <SalesHelper
+        lang={lang}
+        guest={{ start: g.start, starting: g.starting, startError: g.startError, startLimit: g.startLimit, google: g.google, loginError: t.loginError }}
+      />
 
       {/* Phone: the guest button stays at the bottom of the screen. */}
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-sand/95 p-3 backdrop-blur sm:hidden">

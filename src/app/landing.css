@@ -1125,3 +1125,68 @@
     opacity: 1;
   }
 }
+
+/* ── «Bas», the sales helper (SalesHelper.tsx, Nasim 2026-12-03) ───────────────────────── */
+.sh-root { position: fixed; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom)); z-index: 40; }
+@media (min-width: 640px) { .sh-root { right: 24px; bottom: 24px; } }
+
+.sh-fab {
+  position: relative; display: block; width: 68px; height: 68px; padding: 3px; border-radius: 9999px;
+  background: linear-gradient(135deg, #fb923c, #e8590c); box-shadow: 0 10px 28px -8px rgba(232, 89, 12, .7);
+  animation: sh-bob 3.2s ease-in-out infinite; cursor: pointer;
+}
+.sh-fab-call { animation: sh-shake 2.6s ease-in-out infinite; }
+.sh-ring {
+  position: absolute; inset: 0; border-radius: 9999px; border: 3px solid #f97316;
+  animation: sh-ring 2s ease-out infinite; pointer-events: none;
+}
+.sh-wave { position: absolute; left: -10px; top: -8px; font-size: 24px; transform-origin: 70% 80%; animation: sh-wave 2.4s ease-in-out infinite; }
+.sh-badge {
+  position: absolute; right: -2px; top: -2px; min-width: 22px; height: 22px; border-radius: 9999px; border: 2px solid #fff;
+  background: #dc2626; color: #fff; font: 800 12px/18px system-ui, sans-serif; text-align: center; animation: sh-pop .35s ease-out both;
+}
+
+.sh-teaser {
+  position: absolute; right: 0; bottom: 84px; width: min(300px, calc(100vw - 32px)); padding: 12px 14px 14px;
+  border-radius: 18px 18px 4px 18px; background: #fff; border: 1px solid var(--color-line);
+  box-shadow: 0 18px 40px -16px rgba(15, 23, 42, .35); transform-origin: bottom right; animation: sh-pop .4s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+.sh-caret { display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: -2px; background: #e8590c; animation: sh-blink .7s steps(1) infinite; }
+.sh-yes { animation: sh-pop .35s ease-out both, sh-glow 1.8s ease-in-out .4s infinite; }
+
+.sh-panel {
+  position: fixed; inset: auto 0 0 0; height: min(86vh, 640px); display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 22px 22px 0 0; background: #fff; box-shadow: 0 -10px 40px -10px rgba(15, 23, 42, .35);
+  animation: sh-up .35s cubic-bezier(.2, 1, .3, 1) both; z-index: 41;
+}
+@media (min-width: 640px) {
+  .sh-panel { position: absolute; inset: auto 0 0 auto; width: 380px; height: 580px; border-radius: 22px; border: 1px solid var(--color-line); }
+}
+.sh-msg { max-width: 86%; padding: 9px 13px; border-radius: 16px; font-size: 15px; line-height: 1.4; animation: sh-in .3s ease-out both; white-space: pre-line; }
+.sh-bot { background: #fff; border: 1px solid var(--color-line); border-bottom-left-radius: 4px; }
+.sh-me { margin-left: auto; background: #e8590c; color: #fff; border-bottom-right-radius: 4px; }
+.sh-chip {
+  padding: 8px 13px; border-radius: 9999px; border: 2px solid #f97316; background: #fff; color: #c2410c;
+  font-size: 14px; font-weight: 700; animation: sh-in .3s ease-out both; transition: background .15s;
+}
+.sh-chip:hover { background: #fff7ed; }
+.sh-cta { animation: sh-in .4s ease-out both; }
+.sh-typing { display: inline-flex; gap: 4px; align-items: center; padding: 12px 14px; }
+.sh-typing i { width: 7px; height: 7px; border-radius: 9999px; background: #94a3b8; animation: sh-dot 1s ease-in-out infinite; }
+.sh-typing i:nth-child(2) { animation-delay: .15s; }
+.sh-typing i:nth-child(3) { animation-delay: .3s; }
+
+@keyframes sh-ring { from { transform: scale(1); opacity: .7; } to { transform: scale(1.75); opacity: 0; } }
+@keyframes sh-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes sh-shake { 0%, 70%, 100% { transform: rotate(0); } 74% { transform: rotate(-9deg); } 78% { transform: rotate(9deg); } 82% { transform: rotate(-6deg); } 86% { transform: rotate(5deg); } 90% { transform: rotate(0); } }
+@keyframes sh-wave { 0%, 55%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(18deg); } 20%, 40% { transform: rotate(-10deg); } }
+@keyframes sh-pop { from { transform: scale(.6) translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sh-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sh-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sh-dot { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes sh-blink { 50% { opacity: 0; } }
+@keyframes sh-glow { 0%, 100% { box-shadow: 0 4px 0 #9a3412, 0 0 0 0 rgba(249, 115, 22, .5); } 50% { box-shadow: 0 4px 0 #9a3412, 0 0 0 8px rgba(249, 115, 22, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .sh-fab, .sh-ring, .sh-wave, .sh-yes, .sh-fab-call { animation: none; }
+}
+.sh-online { position: absolute; right: 3px; bottom: 3px; width: 15px; height: 15px; border-radius: 9999px; border: 2.5px solid #fff; background: #16a34a; }
