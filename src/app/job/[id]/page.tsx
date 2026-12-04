@@ -10,6 +10,7 @@ import { isLang, type Lang } from "@/lib/i18n";
 import { requestLang, siteUrl } from "@/lib/lang";
 import { getShareDict } from "@/lib/share-i18n";
 import { createClient, createServerAccountClient } from "@/lib/supabase/server";
+import { Icon } from "@/components/icons";
 
 export const dynamic = "force-dynamic";
 
@@ -121,7 +122,7 @@ export default async function JobPage({ params, searchParams }: { params: Promis
             <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-700">{sourceLabel(job)}</span>
             {job.kvk_ok && (
               <span title={KVK_BADGE[lang].hint} className="rounded-full bg-green-100 px-2 py-0.5 font-semibold text-green-800">
-                ✓ {KVK_BADGE[lang].badge}
+                <Icon name="check" className="ic" /> {KVK_BADGE[lang].badge}
               </span>
             )}
             <span>{timeAgo(job.published_at ?? job.created_at, lang)}</span>

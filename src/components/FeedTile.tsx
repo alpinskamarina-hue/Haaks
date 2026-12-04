@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon, type IconName } from "@/components/icons";
 
 // One 3D tile of the feed sections: a raised colour button that sinks in when chosen or pressed.
 // Style «Каска»: warm colours only (graphite, orange, green, amber) instead of a rainbow.
@@ -26,7 +27,7 @@ export function FeedTile({
   className = "",
 }: {
   href: string;
-  icon: string;
+  icon: IconName;
   label: string;
   count?: number;
   plus?: number;
@@ -59,7 +60,7 @@ export function FeedTile({
         <span className="absolute -right-1.5 -top-1.5 rounded-full border-2 border-white bg-red-600 px-1 text-xs font-extrabold text-white shadow-lg">+{plus}</span>
       ) : null}
       <span className="flex items-center justify-center gap-1">
-        <span className="text-lg leading-none [filter:drop-shadow(0_2px_1px_rgba(0,0,0,.35))]">{icon}</span>
+        <Icon name={icon} className="h-5 w-5 text-white [--icon-accent:#fde68a] [filter:drop-shadow(0_1px_1px_rgba(0,0,0,.35))]" />
         {count !== undefined ? (
           <span className="text-lg font-extrabold leading-tight [text-shadow:0_1px_2px_rgba(0,0,0,.3)]">{count}</span>
         ) : sub ? (

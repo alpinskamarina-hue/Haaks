@@ -18,11 +18,12 @@ import { RatingSummary } from "@/components/RatingSummary";
 import { ratingSummary, type Review } from "@/lib/reviews";
 import { getReviewsDict } from "@/lib/reviews-i18n";
 import { getSettingsDict } from "@/lib/settings-i18n";
+import { Icon, type IconName } from "@/components/icons";
 
 const card = "rounded-2xl border border-slate-200 bg-white p-4 shadow-sm";
-const MISSING_ICON: Record<string, string> = {
-  trades: "🛠", region: "📍", languages: "💬", vehicle: "🚐", tools: "🧰", team: "👷",
-  rate: "💶", availability: "📅", photos: "📷", kvk: "📄", about: "✍️",
+const MISSING_ICON: Record<string, IconName> = {
+  trades: "tools", region: "pin", languages: "chat", vehicle: "van", tools: "toolbox", team: "helmet",
+  rate: "euro", availability: "calendar", photos: "camera", kvk: "doc", about: "edit",
 };
 const MISSING_LINK: Record<string, string> = {
   trades: "/dashboard/onboarding?step=1&edit=1",
@@ -123,14 +124,14 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
             <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
               {rating.showAverage && rating.avg ? (
                 <span className="font-semibold text-amber-600">
-                  ★ {rating.avg.toFixed(1)} · {rating.n}
+                  <Icon name="star" className="ic text-amber-600 [--icon-accent:#f59e0b]" /> {rating.avg.toFixed(1)} · {rating.n}
                 </span>
               ) : (
                 <span className="text-slate-500">{a.newcomer}</span>
               )}
               {docBadges.some((b) => b.ok) && (
                 <span className="rounded-full bg-green-100 px-2 py-0.5 font-semibold text-green-800">
-                  ✓ {docBadges.filter((b) => b.ok).map((b) => b.name).join(" · ")}
+                  <Icon name="check" className="ic" /> {docBadges.filter((b) => b.ok).map((b) => b.name).join(" · ")}
                 </span>
               )}
             </p>
@@ -192,7 +193,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
                     className="flex items-center justify-between rounded-lg bg-orange-50 px-3 py-2 hover:bg-orange-100"
                   >
                     <span>
-                      {MISSING_ICON[m.key]} {m.key === "about" ? a.missingAbout : m.key === "photos" ? a.missingWork : w.missing[m.key]}
+                      <Icon name={MISSING_ICON[m.key] ?? "check"} className="ic" /> {m.key === "about" ? a.missingAbout : m.key === "photos" ? a.missingWork : w.missing[m.key]}
                     </span>
                     <span className="font-semibold text-orange-700">+{m.gain}%</span>
                   </Link>
@@ -256,7 +257,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
       <section id="reviews" className={card}>
         <div className="mb-3 flex items-start justify-between gap-3">
           <p className="font-semibold">
-            ⭐ {rv.title} · {rating.n}
+            <Icon name="star" className="ic text-amber-600 [--icon-accent:#f59e0b]" /> {rv.title} · {rating.n}
           </p>
           <Link href="/dashboard/reviews" className="shrink-0 text-sm font-semibold text-orange-700">
             {rv.nav} →
@@ -322,7 +323,7 @@ export default async function MyProfile({ searchParams }: { searchParams: Promis
           {docBadges.map((b) =>
             b.ok ? (
               <span key={b.type} className="rounded-full bg-green-100 px-3 py-1 font-semibold text-green-800">
-                ✓ {b.name}
+                <Icon name="check" className="ic" /> {b.name}
               </span>
             ) : (
               <Link key={b.type} href="/dashboard/passport" className="rounded-full bg-amber-100 px-3 py-1 font-semibold text-amber-800">

@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { saveStaffDocument } from "@/app/staff-actions";
 import type { StaffDocDict } from "@/lib/staff-profile-i18n";
 import type { DocView } from "@/lib/staff-profile-view";
+import { Icon } from "@/components/icons";
 
 // Step 2 of «Сотрудник заполняет данные»: a document the employee read from a photo.
 // Only the worker's tap adds it to the ZZP passport.
@@ -39,7 +40,7 @@ export function StaffDocCard({ messageId, view, done, d }: { messageId: string; 
       )}
       {saved ? (
         <div className="mt-3 flex items-center justify-between gap-2">
-          <span className="font-semibold text-emerald-700">✓ {d.added}</span>
+          <span className="font-semibold text-emerald-700"><Icon name="check" className="ic" /> {d.added}</span>
           <Link href="/dashboard/passport" className="text-orange-700 underline">
             {d.open}
           </Link>

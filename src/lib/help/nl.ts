@@ -51,11 +51,11 @@ export const nl: HelpTexts = {
         "Tabbladen bovenaan: Klussen, Binnenkort bouw, Aanbestedingen, Bedrijven zoeken.",
         "Open een kaart en tik op de hoofdknop: «Reageren», «Offerte maken» of «Brief aan eigenaar».",
         "Past het niet? Tik op «Verbergen». Doorsturen naar een vriend? Tik op «Delen».",
-        "Welke klussen je ziet (vakken, afstand) stel je in met «⚙ Feed instellen».",
+        "Welke klussen je ziet (vakken, afstand) stel je in met «Feed instellen».",
       ],
       tips: [
         "Gratis kun je per 24 uur 3 klussen openen en 3 reacties sturen. Met Pro zonder limiet.",
-        "Zoeken 🔍 bovenaan vindt andere vakmensen op gebruikersnaam, vak en plaats.",
+        "Zoeken bovenaan vindt andere vakmensen op gebruikersnaam, vak en plaats.",
       ],
     },
     notify: {
@@ -64,7 +64,7 @@ export const nl: HelpTexts = {
       steps: [
         "Zet Haaks eerst op het beginscherm van je telefoon: kies in het browsermenu «Toevoegen aan beginscherm».",
         "Open Instellingen, blok «Meldingen over klussen».",
-        "«📱 Meldingen op je telefoon»: tik op «Aanzetten» en sta het toe in het venster van je telefoon.",
+        "«Meldingen op je telefoon»: tik op «Aanzetten» en sta het toe in het venster van je telefoon.",
         "Telegram: tik op «Koppelen», de bot opent, tik op Start.",
         "E-mail: kies één mail per dag of geen.",
       ],
@@ -104,7 +104,7 @@ export const nl: HelpTexts = {
       steps: [
         "Een opdracht komt vanzelf als een klant een offerte accepteert. Of tik op «Opdracht» op het beginscherm.",
         "In de opdracht: fase, bedrag, bonnen, materialen en documenten.",
-        "«📷 Bon»: maak een foto van een winkelbon. Die wordt bij de opdracht bewaard en gaat naar de map voor de boekhouder. Controleer het bedrag.",
+        "«Bon»: maak een foto van een winkelbon. Die wordt bij de opdracht bewaard en gaat naar de map voor de boekhouder. Controleer het bedrag.",
         "Klaar met werken: sluit de opdracht, stuur de factuur en vraag om een review.",
         "Een gesloten opdracht kun je met voor- en nafoto's toevoegen aan «Mijn werk».",
       ],
@@ -133,7 +133,7 @@ export const nl: HelpTexts = {
         "Geld binnen? Tik op «✓ Betaald».",
       ],
       tips: [
-        "Fout in een verstuurde factuur? «✏️ Factuur corrigeren» maakt een creditfactuur en een nieuwe kopie, zoals de Belastingdienst wil.",
+        "Fout in een verstuurde factuur? «Factuur corrigeren» maakt een creditfactuur en een nieuwe kopie, zoals de Belastingdienst wil.",
         "Op de factuurpagina heeft de klant een QR-code om te betalen en knoppen «IBAN kopiëren».",
       ],
     },
@@ -141,7 +141,7 @@ export const nl: HelpTexts = {
       title: "Voor de boekhouder",
       why: "Facturen, bonnen en ritten van een kwartaal in één map, met een geschat btw-totaal.",
       steps: [
-        "Open «Boekhouder» (op een telefoon in het ☰-menu).",
+        "Open «Boekhouder» (op een telefoon in het-menu).",
         "Kies het kwartaal. Haaks toont de btw-deadline.",
         "Loop de «Controle vóór verzenden» na: bonnen zonder bedrag, onbetaalde facturen en meer.",
         "Download de zip of maak een link voor je boekhouder en stuur die.",
@@ -165,7 +165,7 @@ export const nl: HelpTexts = {
       title: "Reviews",
       why: "Reviews van echte klanten helpen je aan nieuwe klussen. Sterren zijn zichtbaar vanaf 3 reviews.",
       steps: [
-        "Tik bij een gesloten opdracht of betaalde factuur op «⭐ Om review vragen».",
+        "Tik bij een gesloten opdracht of betaalde factuur op «Om review vragen».",
         "Stuur de klant de link. Een account is niet nodig.",
         "Een review verschijnt na 48 uur. In die tijd kun je hem melden als hij oneerlijk is.",
         "Je kunt één keer op een review reageren, en iedereen ziet je reactie.",
@@ -177,7 +177,7 @@ export const nl: HelpTexts = {
       title: "Hulpkrachten en bedrijven",
       why: "Mensen nodig op een klus? Plaats een klus voor andere zzp'ers. Bedrijven (bv) plaatsen ook hun klussen.",
       steps: [
-        "Open «Hulp gezocht» (op een telefoon in het ☰-menu of op het beginscherm bij «Meer»).",
+        "Open «Hulp gezocht» (op een telefoon in het-menu of op het beginscherm bij «Meer»).",
         "Tik op «+ Nieuwe klus voor een hulpkracht»: vak, plaats, start, hoeveel weken en mensen.",
         "Je eerste klus controleert Haaks, meestal binnen een werkdag. Volgende klussen komen direct in de feed.",
         "Reacties komen hier binnen. Contactgegevens gaan open als jullie allebei akkoord zijn.",
@@ -189,7 +189,7 @@ export const nl: HelpTexts = {
       title: "Abonnement en instellingen",
       why: "Alles over je account op één plek: e-mail, taal, wachtwoord, meldingen, feed, zichtbaarheid en abonnement.",
       steps: [
-        "Open ⚙ Instellingen (op een telefoon in het ☰-menu).",
+        "Open Instellingen (op een telefoon in het-menu).",
         "«Account»: e-mail, taal van de app en wachtwoord.",
         "«Feed»: vakken en waar je werkt. «Zichtbaarheid»: gebruikersnaam, zoeken en paspoortlink.",
         "«Mijn abonnement»: Free, Pro of Ultra. Ultra kun je 7 dagen gratis proberen.",

@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/icons";
 import { invoiceTotals, type Invoice } from "@/lib/invoices";
 import { totals, type Order, type Receipt } from "@/lib/orders";
 import { quoteTotals, dutchToday, type Quote } from "@/lib/quotes";
@@ -130,7 +131,7 @@ export function summarize(p: {
   };
 }
 
-export type ProjectEvent = { at: string; icon: string; key: string; vars: Record<string, string>; href?: string };
+export type ProjectEvent = { at: string; icon: IconName; key: string; vars: Record<string, string>; href?: string };
 
 // What happened on the project, newest first.
 export function projectEvents(p: {
@@ -144,25 +145,25 @@ export function projectEvents(p: {
   notes?: { body: string; created_at: string }[];
   kindLabel?: (k: string) => string;
 }): ProjectEvent[] {
-  const ev: ProjectEvent[] = [{ at: p.order.created_at, icon: "📁", key: "evCreated", vars: {} }];
+  const ev: ProjectEvent[] = [{ at: p.order.created_at, icon: "folder", key: "evCreated", vars: {} }];
   for (const q of p.quotes) {
     const href = `/dashboard/quotes/${q.id}`;
     const vars = { number: q.number, sum: p.euro(quoteTotals(q.lines).incl) };
-    ev.push({ at: q.created_at, icon: "📝", key: "evQuoteMade", vars, href });
-    if (q.sent_at) ev.push({ at: q.sent_at, icon: "📤", key: "evQuoteSent", vars, href });
-    if (q.viewed_at) ev.push({ at: q.viewed_at, icon: "👀", key: "evQuoteViewed", vars, href });
-    if (q.accepted_at) ev.push({ at: q.accepted_at, icon: "✅", key: "evAccepted", vars, href });
+    ev.push({ at: q.created_at, icon: "quote", key: "evQuoteMade", vars, href });
+    if (q.sent_at) ev.push({ at: q.sent_at, icon: "send", key: "evQuoteSent", vars, href });
+    if (q.viewed_at) ev.push({ at: q.viewed_at, icon: "eye", key: "evQuoteViewed", vars, href });
+    if (q.accepted_at) ev.push({ at: q.accepted_at, icon: "check", key: "evAccepted", vars, href });
   }
   for (const i of p.invoices) {
     const href = `/dashboard/invoices/${i.id}`;
     const vars = { number: i.number, sum: p.euro(invoiceTotals(i.lines, i.vat_mode).incl) };
-    if (i.status !== "draft") ev.push({ at: i.invoice_date, icon: "🧾", key: "evInvoiceSent", vars, href });
-    if (i.paid_at) ev.push({ at: i.paid_at, icon: "💶", key: "evPaid", vars, href });
+    if (i.status !== "draft") ev.push({ at: i.invoice_date, icon: "invoice", key: "evInvoiceSent", vars, href });
+    if (i.paid_at) ev.push({ at: i.paid_at, icon: "euro", key: "evPaid", vars, href });
   }
   for (const r of p.receipts) {
     ev.push({
       at: r.purchased_on ?? r.created_at,
-      icon: "🛒",
+      icon: "cart",
       key: "evReceipt",
       vars: { shop: r.store_name ?? "", sum: r.total_incl_vat !== null ? p.euro(Number(r.total_incl_vat)) : "" },
     });
@@ -178,11 +179,11 @@ export function projectEvents(p: {
     } else groups.set(key, { at: ph.created_at, kind: ph.kind, n: 1 });
   }
   for (const g of groups.values())
-    ev.push({ at: g.at, icon: "📸", key: "evPhotos", vars: { kind: p.kindLabel?.(g.kind) ?? g.kind, n: String(g.n) }, href: "?tab=photos" });
+    ev.push({ at: g.at, icon: "camera", key: "evPhotos", vars: { kind: p.kindLabel?.(g.kind) ?? g.kind, n: String(g.n) }, href: "?tab=photos" });
   for (const n of p.notes ?? []) {
     const text = n.body.replace(/\s+/g, " ");
-    ev.push({ at: n.created_at, icon: "📝", key: "evNote", vars: { text: text.length > 60 ? `${text.slice(0, 57)}…` : text }, href: "?tab=notes" });
+    ev.push({ at: n.created_at, icon: "edit", key: "evNote", vars: { text: text.length > 60 ? `${text.slice(0, 57)}…` : text }, href: "?tab=notes" });
   }
-  for (const t of p.trips) ev.push({ at: t.day, icon: "🚗", key: "evTrip", vars: { km: String(Math.round(Number(t.km))), to: t.to_label } });
+  for (const t of p.trips) ev.push({ at: t.day, icon: "car", key: "evTrip", vars: { km: String(Math.round(Number(t.km))), to: t.to_label } });
   return ev.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
 }

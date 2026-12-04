@@ -3,6 +3,7 @@ import type { FirmAbout } from "@/lib/firm-about";
 import { yearsText, type FirmAboutDict } from "@/lib/firm-about-i18n";
 import { getFirmsDict } from "@/lib/firms-i18n";
 import type { Lang } from "@/lib/i18n";
+import { Icon } from "@/components/icons";
 
 export type AboutFirm = {
   id: string;
@@ -38,7 +39,7 @@ export function FirmAboutView({ firm, about, lang, t }: { firm: AboutFirm; about
         {about.vacancies && <span className="rounded-full bg-slate-100 px-3 py-1">{t.vacancies}</span>}
         {firm.rating != null && (
           <span className="rounded-full bg-slate-100 px-3 py-1">
-            ★ {String(firm.rating).replace(".", ",")}
+            <Icon name="star" className="ic text-amber-600 [--icon-accent:#f59e0b]" /> {String(firm.rating).replace(".", ",")}
             {firm.review_count ? ` · ${fill(reviews, { n: String(firm.review_count) })}` : ""}
           </span>
         )}

@@ -1,4 +1,5 @@
 import type { LandingDict } from "@/lib/landing";
+import { Icon } from "@/components/icons";
 
 // Hero picture: what Haaks makes, as floating 3D cards. A new client job in
 // front, with an invoice, a quote, a receipt and the ZZP passport behind it.
@@ -48,7 +49,7 @@ export function HeroDocs({ lead }: { lead: LandingDict["leadCard"] }) {
               <Row left="Materiaal" right="€ 420" />
             </div>
             <div className="mt-3 flex items-center gap-1.5 rounded-lg bg-emerald-50 px-2 py-1.5 text-xs font-semibold text-emerald-700">
-              <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-500 text-xs text-white">✓</span>
+              <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-500 text-xs text-white"><Icon name="check" className="ic" /></span>
               Akkoord door klant
             </div>
           </div>
@@ -80,7 +81,7 @@ export function HeroDocs({ lead }: { lead: LandingDict["leadCard"] }) {
             <div className="mt-3 flex gap-1.5">
               {["KvK", "VCA", "AVB"].map((d) => (
                 <span key={d} className="rounded-md bg-emerald-100 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">
-                  ✓ {d}
+                  <Icon name="check" className="ic" /> {d}
                 </span>
               ))}
             </div>

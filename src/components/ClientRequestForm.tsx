@@ -7,6 +7,7 @@ import type { ClientDict } from "@/lib/client-request-i18n";
 import { MAX_PHOTOS, TIMINGS, WORK_TYPES } from "@/lib/client-requests";
 import { prepareUpload } from "@/lib/prepare-upload";
 import { createClient } from "@/lib/supabase/client";
+import { Icon } from "@/components/icons";
 
 const input = "block w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base";
 const label = "mb-1 mt-4 block text-sm font-medium text-slate-700";
@@ -70,7 +71,7 @@ export function ClientRequestForm({ t, lang }: { t: ClientDict; lang: "nl" | "en
             onClick={() => setType(w.key)}
             className={`rounded-xl border bg-white px-1 py-2.5 text-center text-xs font-medium ${type === w.key ? "border-2 border-orange-600 bg-orange-50" : "border-slate-200"}`}
           >
-            <span className="block text-2xl">{w.icon}</span>
+            <Icon name={w.icon} className="mx-auto mb-1 block h-8 w-8" />
             {w[lang]}
           </button>
         ))}

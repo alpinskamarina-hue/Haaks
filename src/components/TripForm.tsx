@@ -4,8 +4,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { estimateTrip, saveTrip } from "@/app/trips-actions";
 import type { TripsDict } from "@/lib/trips-i18n";
+import { Icon, type IconName } from "@/components/icons";
 
-export type Destination = { key: string; label: string; sub: string | null; query: string; orderId: string | null; icon: string };
+export type Destination = { key: string; label: string; sub: string | null; query: string; orderId: string | null; icon: IconName };
 
 const chip = (on: boolean) =>
   `rounded-full border px-3 py-2 text-sm ${on ? "border-orange-500 bg-orange-50 font-bold text-orange-800" : "border-slate-300 bg-white text-slate-700"}`;
@@ -153,7 +154,7 @@ export function TripForm({
                   setToText("");
                 }}
               >
-                {x.icon} {x.label} {x.sub && <span className="font-normal text-slate-500">{x.sub}</span>}
+                <Icon name={x.icon} className="ic" /> {x.label} {x.sub && <span className="font-normal text-slate-500">{x.sub}</span>}
               </button>
             ))}
           </div>

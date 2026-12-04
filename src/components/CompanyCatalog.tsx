@@ -12,6 +12,7 @@ import { MIN_REVIEWS_FOR_AVERAGE, ratingText } from "@/lib/reviews";
 import { PUBLIC_REVIEWS } from "@/lib/reviews-i18n";
 import { OndernemerBox } from "@/components/OndernemerBox";
 import { PUBLIC_ONDERNEMER, type SignResult } from "@/lib/ondernemer";
+import { Icon } from "@/components/icons";
 
 export type CatalogWorker = {
   id: string;
@@ -86,7 +87,7 @@ export function CompanyCatalog({
 
       {accepted.length > 0 && (
         <section className="space-y-2">
-          <h2 className="font-semibold">✓ {t.inviteAccepted}</h2>
+          <h2 className="font-semibold"><Icon name="check" className="ic" /> {t.inviteAccepted}</h2>
           {accepted.map((i) => (
             <div key={i.id} className="rounded-xl border border-green-200 bg-green-50 p-3 text-sm">
               <p className="font-semibold text-green-900">
@@ -132,7 +133,7 @@ export function CompanyCatalog({
                   <p className="font-semibold">{w.name ?? "ZZP"}</p>
                   {w.rating && w.rating.n >= MIN_REVIEWS_FOR_AVERAGE ? (
                     <p className="text-sm">
-                      <span className="text-amber-500">★</span> <b>{ratingText(w.rating.avg)}</b>{" "}
+                      <Icon name="star" className="ic text-amber-600 [--icon-accent:#f59e0b]" /> <b>{ratingText(w.rating.avg)}</b>{" "}
                       <span className="text-slate-500">· {PUBLIC_REVIEWS[lang].count.replace("{n}", String(w.rating.n))}</span>
                     </p>
                   ) : w.rating ? (
@@ -173,7 +174,7 @@ export function CompanyCatalog({
                     w.invite_status === "accepted" ? "bg-green-50 text-green-800" : w.invite_status === "declined" ? "bg-slate-100 text-slate-500" : "bg-purple-50 text-purple-800"
                   }`}
                 >
-                  {w.invite_status === "accepted" ? `✓ ${t.inviteAccepted}` : w.invite_status === "declined" ? t.inviteDeclined : `⏳ ${t.inviteSent}`}
+                  {w.invite_status === "accepted" ? <><Icon name="check" className="ic" /> {t.inviteAccepted}</> : w.invite_status === "declined" ? t.inviteDeclined : <><Icon name="hourglass" className="ic" /> {t.inviteSent}</>}
                 </p>
               ) : (
                 <form action={inviteWorker} className="mt-3 flex flex-col gap-2 sm:flex-row">

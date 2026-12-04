@@ -1,5 +1,6 @@
 import { Stars } from "@/components/Stars";
 import { CRITERIA, ratingText, type Criterion, type ratingSummary } from "@/lib/reviews";
+import { Icon } from "@/components/icons";
 
 // Big average with per-criterion bars, or "new" while there are fewer than 3 reviews.
 export function RatingSummary({
@@ -14,7 +15,7 @@ export function RatingSummary({
   newcomerText: string;
 }) {
   if (!summary.showAverage || summary.avg === null) {
-    return <p className="rounded-lg bg-sky-50 px-3 py-2 text-sm font-medium text-sky-800">🆕 {newcomerText}</p>;
+    return <p className="rounded-lg bg-sky-50 px-3 py-2 text-sm font-medium text-sky-800"><Icon name="sparkle" className="ic" /> {newcomerText}</p>;
   }
   return (
     <div className="space-y-3">

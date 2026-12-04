@@ -76,7 +76,7 @@ export default async function Home({
     <div className="min-h-screen bg-sand pb-24 sm:pb-0">
       {EARLY_ACCESS && (
         <div className="bg-[#1f2125] px-3 py-2 text-center text-sm font-bold text-white">
-          🚀 <span className="text-orange-300">{e.strip.split(":")[0]}:</span>
+          <Icon name="rocket" className="ic text-white [--icon-accent:#fdba74]" /> <span className="text-orange-300">{e.strip.split(":")[0]}:</span>
           {e.strip.slice(e.strip.indexOf(":") + 1)}{" "}
           <a href="#early" className="ml-1 underline underline-offset-2">
             {e.stripMore}
@@ -111,7 +111,7 @@ export default async function Home({
           <div>
             {EARLY_ACCESS ? (
               <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-sm font-extrabold text-green-700">
-                🚀 {e.heroChip}
+                <Icon name="rocket" className="ic" /> {e.heroChip}
               </span>
             ) : (
               <span className="lx-eyebrow">{v.eyebrow}</span>
@@ -133,7 +133,7 @@ export default async function Home({
             <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold text-slate-600">
               {v.chips.map((c) => (
                 <li key={c}>
-                  <span className="text-green-700">✓</span> {c}
+                  <Icon name="check" className="ic text-green-700" /> {c}
                 </li>
               ))}
             </ul>

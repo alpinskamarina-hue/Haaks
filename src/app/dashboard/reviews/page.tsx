@@ -9,6 +9,7 @@ import { ratingSummary, type Review } from "@/lib/reviews";
 import { getReviewsDict } from "@/lib/reviews-i18n";
 import { loadWorkspace } from "@/lib/workspace";
 import { Sticker } from "@/components/Sticker";
+import { Icon } from "@/components/icons";
 
 const card = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
 
@@ -56,9 +57,9 @@ export default async function ReviewsPage() {
                   x.report_reason ? (
                     <p className="text-xs font-medium text-red-700">{x.held ? r.reportedHeld : r.reported}</p>
                   ) : x.publish_at && new Date(x.publish_at) > now ? (
-                    <p className="text-xs font-medium text-amber-700">⏳ {r.publishesOn.replace("{d}", date(x.publish_at))}</p>
+                    <p className="text-xs font-medium text-amber-700"><Icon name="hourglass" className="ic" /> {r.publishesOn.replace("{d}", date(x.publish_at))}</p>
                   ) : (
-                    <p className="text-xs font-medium text-green-700">✓ {r.published}</p>
+                    <p className="text-xs font-medium text-green-700"><Icon name="check" className="ic" /> {r.published}</p>
                   )
                 }
               />

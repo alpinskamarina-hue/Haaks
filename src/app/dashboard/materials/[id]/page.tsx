@@ -11,6 +11,7 @@ import { STATUS_COLOR, type MaterialList } from "@/lib/materials";
 import { getMaterialsDict, materialsMessage } from "@/lib/materials-i18n";
 import { storeForUrl, storeOf, type StoreCard } from "@/lib/store-cards";
 import { loadWorkspace } from "@/lib/workspace";
+import { Icon } from "@/components/icons";
 
 const card = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
 
@@ -50,7 +51,7 @@ export default async function MaterialListPage({ params }: { params: Promise<{ i
 
       {list.status === "accepted" && (
         <section className={`${card} space-y-3 border-green-200 bg-green-50`}>
-          <p className="font-semibold text-green-900">✓ {m.acceptedBy.replace("{name}", list.accepted_name ?? "")}</p>
+          <p className="font-semibold text-green-900"><Icon name="check" className="ic" /> {m.acceptedBy.replace("{name}", list.accepted_name ?? "")}</p>
           <p className="text-sm">{list.buyer === "client" ? m.buyerClient : m.buyerWorker}</p>
           {list.buyer !== "client" && (
             <form action={addMaterialsToInvoice.bind(null, list.id)} className="space-y-1">

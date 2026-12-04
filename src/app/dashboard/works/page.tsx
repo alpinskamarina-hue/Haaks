@@ -5,6 +5,7 @@ import { getWorkerDict } from "@/lib/worker-profile-text";
 import type { Work } from "@/lib/works";
 import { getWorksDict } from "@/lib/works-i18n";
 import { loadWorkspace, signedUrls } from "@/lib/workspace";
+import { Icon } from "@/components/icons";
 
 export default async function WorksPage({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
   const { saved } = await searchParams;
@@ -30,7 +31,7 @@ export default async function WorksPage({ searchParams }: { searchParams: Promis
           {w.add}
         </Link>
       </div>
-      {saved && <p className="rounded-lg bg-green-50 px-3 py-2 text-sm font-medium text-green-800">✓ {w.saved}</p>}
+      {saved && <p className="rounded-lg bg-green-50 px-3 py-2 text-sm font-medium text-green-800"><Icon name="check" className="ic" /> {w.saved}</p>}
       {works.length === 0 && <p className="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-slate-600">{w.empty}</p>}
       <ul className="space-y-4">
         {works.map((x) => (

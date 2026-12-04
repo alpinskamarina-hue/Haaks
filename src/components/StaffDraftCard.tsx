@@ -6,6 +6,7 @@ import { createFromStaffDraft } from "@/app/staff-actions";
 import { invoiceTotals } from "@/lib/invoices";
 import type { StaffDraftDict } from "@/lib/staff-draft-i18n";
 import type { StaffDraft } from "@/lib/staff-tools";
+import { Icon } from "@/components/icons";
 
 const euro = (n: number) => `€ ${n.toFixed(2).replace(".", ",")}`;
 
@@ -20,7 +21,7 @@ export function StaffDraftCard({ messageId, draft, doneHref, d }: { messageId: s
   return (
     <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm">
       <p className="font-semibold">
-        {draft.type === "invoice" ? "🧾" : "📝"} {draft.type === "invoice" ? d.invoice : d.quote}
+        <Icon name={draft.type === "invoice" ? "invoice" : "quote"} className="ic" /> {draft.type === "invoice" ? d.invoice : d.quote}
         {draft.client_name ? ` · ${draft.client_name}` : ""}
       </p>
       {draft.title && <p className="text-slate-600">{draft.title}</p>}
@@ -40,7 +41,7 @@ export function StaffDraftCard({ messageId, draft, doneHref, d }: { messageId: s
       </p>
       {href ? (
         <Link href={href} className="mt-3 block rounded-xl bg-orange-600 py-2.5 text-center font-semibold text-white">
-          ✓ {d.open}
+          <Icon name="check" className="ic" /> {d.open}
         </Link>
       ) : (
         <button

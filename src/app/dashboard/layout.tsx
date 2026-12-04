@@ -102,7 +102,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       .filter(Boolean)
       .slice(0, 2)
       .map((x) => x[0]!.toUpperCase())
-      .join("") || "🙂";
+      .join("");
 
   // The ☰ menu on a phone, in groups.
   const mg = MENU_GROUPS[lang];
@@ -142,7 +142,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           Haaks
         </Link>
         <Link href="/dashboard/search" className="mb-4 flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-2.5 text-sm text-slate-500 hover:bg-slate-200">
-          🔍 <span className="truncate">{so.searchPlaceholder}</span>
+          <Icon name="search" className="ic" /> <span className="truncate">{so.searchPlaceholder}</span>
         </Link>
         <SideNav items={items} />
         <div className="mt-auto space-y-3 border-t border-slate-200 px-3 pt-4">
@@ -177,7 +177,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             H
           </Link>
           <Link href="/dashboard/search" className="flex min-w-0 flex-1 items-center gap-1.5 rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-500">
-            🔍 <span className="truncate">{so.searchPlaceholder}</span>
+            <Icon name="search" className="ic" /> <span className="truncate">{so.searchPlaceholder}</span>
           </Link>
           <HelpButton label={help.helpHere} variant="round" />
           <Link href="/dashboard/profile" className="shrink-0" aria-label={w.navProfile} title={w.navProfile}>
@@ -186,7 +186,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
               <img src={avatarUrl} alt="" className="h-9 w-9 rounded-full object-cover ring-2 ring-orange-500 ring-offset-1" />
             ) : (
               <span className="grid h-9 w-9 place-items-center rounded-full bg-orange-100 text-sm font-bold text-orange-800 ring-2 ring-orange-500 ring-offset-1">
-                {initials}
+                {initials || <Icon name="user" className="h-5 w-5" />}
               </span>
             )}
           </Link>

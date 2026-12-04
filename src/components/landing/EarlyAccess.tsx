@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { EarlyAccessDict } from "@/lib/early-access-i18n";
 import { PRICES } from "@/lib/plans";
+import { Icon } from "@/components/icons";
 
 // Landing block «Ранний доступ» (Nasim 2026-12-04): everything free now, founder price for life
 // as the bonus for whoever signs up during early access. Prices themselves stay on /pricing.
@@ -24,7 +25,7 @@ export function EarlyAccess({ e }: { e: EarlyAccessDict }) {
           <ul className="mt-5 grid gap-2.5">
             {e.points.map((x, i) => (
               <li key={x} className="flex gap-2.5 font-semibold">
-                <span className="grid h-6 w-6 flex-none place-items-center rounded-lg bg-white/10 text-sm">{i === 3 ? "💬" : "✓"}</span>
+                <span className="grid h-6 w-6 flex-none place-items-center rounded-lg bg-white/10 [--icon-accent:#fb923c]"><Icon name={i === 3 ? "chat" : "check"} className="h-4 w-4" /></span>
                 {x}
               </li>
             ))}
@@ -37,7 +38,7 @@ export function EarlyAccess({ e }: { e: EarlyAccessDict }) {
           </p>
         </div>
         <div className="self-center rounded-2xl bg-white p-5 text-ink sm:p-6">
-          <p className="text-sm font-extrabold uppercase tracking-wider text-orange-700">🎁 {e.bonusHead}</p>
+          <p className="text-sm font-extrabold uppercase tracking-wider text-orange-700"><Icon name="gift" className="ic" /> {e.bonusHead}</p>
           <h3 className="mt-1.5 text-2xl font-extrabold leading-tight">{e.bonusTitle}</h3>
           <div className="mt-3">
             {row("Pro", PRICES.pro.month, PRICES.pro.founder)}

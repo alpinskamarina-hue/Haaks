@@ -1,5 +1,8 @@
 "use client";
 
+import { Icon } from "@/components/icons";
+import { STAR_ON, STAR_OFF } from "@/components/Stars";
+
 import { useState } from "react";
 
 // 1–5 star picker that works as a normal form field (radio buttons named `name`).
@@ -25,9 +28,7 @@ export function StarInput({ name, label, big, required }: { name: string; label:
               checked={value === n}
               onChange={() => setValue(n)}
             />
-            <span className={n <= shown ? "text-amber-500" : "text-slate-300"} aria-hidden="true">
-              ★
-            </span>
+            <Icon name="star" className={`${big ? "h-10 w-10" : "h-7 w-7"} ${n <= shown ? STAR_ON : STAR_OFF}`} />
             <span className="sr-only">{n}</span>
           </label>
         ))}

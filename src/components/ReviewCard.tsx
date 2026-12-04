@@ -2,6 +2,7 @@ import { Stars } from "@/components/Stars";
 import type { Lang } from "@/lib/i18n";
 import { CRITERIA, reviewerShort, type Criterion, type Review } from "@/lib/reviews";
 import { monthLabel } from "@/lib/works";
+import { Icon } from "@/components/icons";
 
 // One client review: stars, who and when, what job, the text, and the detail scores.
 export function ReviewCard({
@@ -33,7 +34,7 @@ export function ReviewCard({
         <p className="flex flex-wrap gap-x-3 text-xs text-slate-500">
           {details.map((d) => (
             <span key={d.c}>
-              {criteria[d.c]} <span className="text-amber-500">★</span>
+              {criteria[d.c]} <Icon name="star" className="ic text-amber-600 [--icon-accent:#f59e0b]" />
               {d.v}
             </span>
           ))}

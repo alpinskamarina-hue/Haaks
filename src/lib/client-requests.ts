@@ -1,3 +1,4 @@
+import type { IconName } from "@/components/icons";
 // «Vakman gezocht»: jobs Dutch clients post on Haaks without an account (see migration
 // 20261108200000_client_requests.sql). Here: the kinds of work, the feed texts in every
 // builder language (no AI needed), (publishing lives in client-requests-server.ts).
@@ -54,19 +55,19 @@ export type MyClientReply = {
 };
 
 // The tiles on the client page. `trades` are the feed trade keys of builders who get the job.
-export const WORK_TYPES: { key: string; icon: string; trades: string[]; nl: string; en: string; sizeHint: { nl: string; en: string } }[] = [
-  { key: "badkamer", icon: "🛁", trades: ["tegelzetter", "loodgieter"], nl: "Badkamer", en: "Bathroom", sizeHint: { nl: "bijv. badkamer 2×3 m, alles nieuw", en: "e.g. bathroom 2×3 m, all new" } },
-  { key: "tegels", icon: "🧱", trades: ["tegelzetter"], nl: "Tegels", en: "Tiles", sizeHint: { nl: "bijv. ± 12 m² vloer + wand", en: "e.g. about 12 m² floor + wall" } },
-  { key: "schilderen", icon: "🎨", trades: ["schilder"], nl: "Schilderen", en: "Painting", sizeHint: { nl: "bijv. 3 kamers, plafonds + muren", en: "e.g. 3 rooms, ceilings + walls" } },
-  { key: "loodgieter", icon: "🚿", trades: ["loodgieter"], nl: "Loodgieter", en: "Plumbing", sizeHint: { nl: "bijv. lekkage onder het aanrecht", en: "e.g. leak under the sink" } },
-  { key: "elektra", icon: "⚡", trades: ["elektricien"], nl: "Elektra", en: "Electrical", sizeHint: { nl: "bijv. 6 stopcontacten erbij", en: "e.g. 6 extra sockets" } },
-  { key: "dak", icon: "🏠", trades: ["dakdekker"], nl: "Dak", en: "Roof", sizeHint: { nl: "bijv. plat dak ± 30 m²", en: "e.g. flat roof about 30 m²" } },
-  { key: "vloer", icon: "🪵", trades: ["timmerman"], nl: "Vloer", en: "Floor", sizeHint: { nl: "bijv. laminaat ± 40 m²", en: "e.g. laminate about 40 m²" } },
-  { key: "timmerwerk", icon: "🪚", trades: ["timmerman"], nl: "Timmerwerk", en: "Carpentry", sizeHint: { nl: "bijv. kast inbouwen, deuren afhangen", en: "e.g. built-in wardrobe, hang doors" } },
-  { key: "stucwerk", icon: "🧰", trades: ["stukadoor"], nl: "Stucwerk", en: "Plastering", sizeHint: { nl: "bijv. 2 muren + plafond", en: "e.g. 2 walls + ceiling" } },
-  { key: "metselwerk", icon: "🏗️", trades: ["metselaar"], nl: "Metselwerk", en: "Brickwork", sizeHint: { nl: "bijv. tuinmuur 8 m", en: "e.g. garden wall 8 m" } },
-  { key: "verbouwing", icon: "🏡", trades: ["aannemer"], nl: "Verbouwing", en: "Renovation", sizeHint: { nl: "bijv. keuken + woonkamer", en: "e.g. kitchen + living room" } },
-  { key: "klussen", icon: "🔧", trades: ["klusjesman"], nl: "Kleine klussen", en: "Small jobs", sizeHint: { nl: "bijv. lampen ophangen, kitwerk", en: "e.g. hang lamps, sealant" } },
+export const WORK_TYPES: { key: string; icon: IconName; trades: string[]; nl: string; en: string; sizeHint: { nl: string; en: string } }[] = [
+  { key: "badkamer", icon: "bath", trades: ["tegelzetter", "loodgieter"], nl: "Badkamer", en: "Bathroom", sizeHint: { nl: "bijv. badkamer 2×3 m, alles nieuw", en: "e.g. bathroom 2×3 m, all new" } },
+  { key: "tegels", icon: "tiles", trades: ["tegelzetter"], nl: "Tegels", en: "Tiles", sizeHint: { nl: "bijv. ± 12 m² vloer + wand", en: "e.g. about 12 m² floor + wall" } },
+  { key: "schilderen", icon: "brush", trades: ["schilder"], nl: "Schilderen", en: "Painting", sizeHint: { nl: "bijv. 3 kamers, plafonds + muren", en: "e.g. 3 rooms, ceilings + walls" } },
+  { key: "loodgieter", icon: "drop", trades: ["loodgieter"], nl: "Loodgieter", en: "Plumbing", sizeHint: { nl: "bijv. lekkage onder het aanrecht", en: "e.g. leak under the sink" } },
+  { key: "elektra", icon: "bolt", trades: ["elektricien"], nl: "Elektra", en: "Electrical", sizeHint: { nl: "bijv. 6 stopcontacten erbij", en: "e.g. 6 extra sockets" } },
+  { key: "dak", icon: "roof", trades: ["dakdekker"], nl: "Dak", en: "Roof", sizeHint: { nl: "bijv. plat dak ± 30 m²", en: "e.g. flat roof about 30 m²" } },
+  { key: "vloer", icon: "plank", trades: ["timmerman"], nl: "Vloer", en: "Floor", sizeHint: { nl: "bijv. laminaat ± 40 m²", en: "e.g. laminate about 40 m²" } },
+  { key: "timmerwerk", icon: "saw", trades: ["timmerman"], nl: "Timmerwerk", en: "Carpentry", sizeHint: { nl: "bijv. kast inbouwen, deuren afhangen", en: "e.g. built-in wardrobe, hang doors" } },
+  { key: "stucwerk", icon: "trowel", trades: ["stukadoor"], nl: "Stucwerk", en: "Plastering", sizeHint: { nl: "bijv. 2 muren + plafond", en: "e.g. 2 walls + ceiling" } },
+  { key: "metselwerk", icon: "bricks", trades: ["metselaar"], nl: "Metselwerk", en: "Brickwork", sizeHint: { nl: "bijv. tuinmuur 8 m", en: "e.g. garden wall 8 m" } },
+  { key: "verbouwing", icon: "home", trades: ["aannemer"], nl: "Verbouwing", en: "Renovation", sizeHint: { nl: "bijv. keuken + woonkamer", en: "e.g. kitchen + living room" } },
+  { key: "klussen", icon: "tools", trades: ["klusjesman"], nl: "Kleine klussen", en: "Small jobs", sizeHint: { nl: "bijv. lampen ophangen, kitwerk", en: "e.g. hang lamps, sealant" } },
 ];
 
 export function workType(key: string) {

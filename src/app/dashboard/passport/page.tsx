@@ -26,6 +26,7 @@ import { siteUrl } from "@/lib/lang";
 import { packProps } from "@/lib/passport-pack";
 import { createClient } from "@/lib/supabase/server";
 import { ensureProfile, signedUrls } from "@/lib/workspace";
+import { Icon } from "@/components/icons";
 
 const card = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
 const input = "mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-base";
@@ -183,7 +184,7 @@ export default async function Dashboard({
         </div>
 
         <p className="mt-4 text-sm text-slate-700">
-          👁{" "}
+          <Icon name="eye" className="ic" />{" "}
           {views
             ? `${tp.opened.replace("{n}", String(views))} · ${tp.lastOpened.replace("{when}", openedWhen(lastView?.viewed_at, tp, lang))}`
             : tp.never}
@@ -352,7 +353,7 @@ function DocumentItem({ doc, t, fileUrl }: { doc: DocumentRow; t: Dict; fileUrl?
       <div className="mt-3 flex flex-wrap gap-2 text-sm">
         <form action={toggleDocument.bind(null, doc.id, !doc.show_in_passport)}>
           <button className="rounded-lg border border-slate-300 px-3 py-1">
-            {doc.show_in_passport ? "☑" : "☐"} {t.showInPassport}
+            <span className={`mr-1 inline-grid h-4 w-4 place-items-center rounded border-2 align-[-0.15em] ${doc.show_in_passport ? "border-green-700 bg-green-700 text-white" : "border-slate-400"}`}>{doc.show_in_passport && <Icon name="check" className="h-3 w-3" />}</span>{t.showInPassport}
           </button>
         </form>
         <form action={deleteDocument.bind(null, doc.id)}>

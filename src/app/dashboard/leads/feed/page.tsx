@@ -31,7 +31,7 @@ import { getReportDict, JOB_REASONS, type ReportDict } from "@/lib/report-i18n";
 import { ReportButton } from "@/components/ReportButton";
 import { HideMenu } from "@/components/HideMenu";
 import { ShareButton } from "@/components/ShareButton";
-import { Icon } from "@/components/icons";
+import { Icon, type IconName } from "@/components/icons";
 import { getShareDict } from "@/lib/share-i18n";
 import { getVacancyDict } from "@/lib/vacancy-i18n";
 import { isBureau } from "@/lib/collect/vacancies";
@@ -56,11 +56,11 @@ const SECTION_OF: Record<ScoredFeedItem["kind"], Section> = {
   tender: "tender",
   business: "business",
 };
-const SECTIONS: { key: Section; icon: string; solid: string; label: (f: FeedDict) => string; chip: string; bg: string; stripe: string; text: string }[] = [
-  { key: "jobs", icon: "🔥", solid: "bg-orange-600", label: (f) => f.secJobs, chip: "border-orange-500 text-orange-700", bg: "bg-orange-50", stripe: "border-l-orange-500", text: "text-orange-700" },
-  { key: "soon", icon: "🏗", solid: "bg-green-700", label: (f) => f.secSoon, chip: "border-green-600 text-green-700", bg: "bg-green-50", stripe: "border-l-green-600", text: "text-green-700" },
-  { key: "tender", icon: "📋", solid: "bg-blue-700", label: (f) => f.secTender, chip: "border-blue-600 text-blue-700", bg: "bg-blue-50", stripe: "border-l-blue-600", text: "text-blue-700" },
-  { key: "business", icon: "🏢", solid: "bg-purple-700", label: (f) => f.secBusiness, chip: "border-purple-600 text-purple-700", bg: "bg-purple-50", stripe: "border-l-purple-600", text: "text-purple-700" },
+const SECTIONS: { key: Section; icon: IconName; solid: string; label: (f: FeedDict) => string; chip: string; bg: string; stripe: string; text: string }[] = [
+  { key: "jobs", icon: "fire", solid: "bg-orange-600", label: (f) => f.secJobs, chip: "border-orange-500 text-orange-700", bg: "bg-orange-50", stripe: "border-l-orange-500", text: "text-orange-700" },
+  { key: "soon", icon: "crane", solid: "bg-green-700", label: (f) => f.secSoon, chip: "border-green-600 text-green-700", bg: "bg-green-50", stripe: "border-l-green-600", text: "text-green-700" },
+  { key: "tender", icon: "doc", solid: "bg-blue-700", label: (f) => f.secTender, chip: "border-blue-600 text-blue-700", bg: "bg-blue-50", stripe: "border-l-blue-600", text: "text-blue-700" },
+  { key: "business", icon: "building", solid: "bg-purple-700", label: (f) => f.secBusiness, chip: "border-purple-600 text-purple-700", bg: "bg-purple-50", stripe: "border-l-purple-600", text: "text-purple-700" },
 ];
 // How many columns the «Нужен помощник» tile takes, by how many tiles come before it in a row of 4.
 const HELPER_SPAN = ["col-span-4 sm:col-span-1", "col-span-3 sm:col-span-1", "col-span-2 sm:col-span-1", ""];
@@ -238,7 +238,7 @@ export default async function FeedPage({
         >
           <span>{myReplies.length > 0 ? `${rt.myLink} (${myReplies.length})` : `${rt.catalogBanner}`}</span>
           {myReplies.some((r) => r.status === "accepted") ? (
-            <span className="shrink-0 rounded-full bg-green-600 px-2 py-0.5 text-xs text-white">✓</span>
+            <span className="shrink-0 rounded-full bg-green-600 px-2 py-0.5 text-xs text-white"><Icon name="check" className="ic" /></span>
           ) : (
             <span className="shrink-0">→</span>
           )}
@@ -252,7 +252,7 @@ export default async function FeedPage({
               <p className="font-semibold text-orange-900">{fill(f.bannerTitle, { n: locked.length })}</p>
               <p className="mt-1 text-sm text-orange-900/80">{f.bannerText}</p>
               <p className="mt-2 text-sm font-semibold text-orange-900">
-                {opensLeft > 0 ? `${fill(f.openLeft, { n: opensLeft })}` : `⏳ ${fill(f.openNone, { h: opensInHours })}`}
+                {opensLeft > 0 ? `${fill(f.openLeft, { n: opensLeft })}` : <><Icon name="hourglass" className="ic" /> {fill(f.openNone, { h: opensInHours })}</>}
               </p>
               <a href="#pro" className="mt-3 inline-block rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white">
                 {f.proTitle}
@@ -273,7 +273,7 @@ export default async function FeedPage({
           <div className="grid grid-cols-4 gap-2 pb-1 sm:grid-cols-8">
             <FeedTile
               href={query({ section: null })}
-              icon="🗂️"
+              icon="folder"
               label={f.secAll}
               count={showReceived ? items.filter((i) => i.action !== "hidden" && i.score >= FIT_SCORE).length : base.length}
               color="all"
@@ -282,7 +282,7 @@ export default async function FeedPage({
             {(receivedItems.length > 0 || showReceived) && (
               <FeedTile
                 href={query({ received: "1", section: null, all: null, hidden: null, starred: null, city: null })}
-                icon="📨"
+                icon="inbox"
                 label={js.tab}
                 count={receivedItems.length}
                 plus={showReceived ? 0 : sharesUnseen}
@@ -304,10 +304,10 @@ export default async function FeedPage({
               />
             ))}
             {!showReceived && firmCount > 0 && (
-              <FeedTile href="/dashboard/leads/firms" icon="🏬" label={firmsTab} count={firmCount} color="firms" />
+              <FeedTile href="/dashboard/leads/firms" icon="shop" label={firmsTab} count={firmCount} color="firms" />
             )}
             {/* The last tile fills the row, so the grid stays an even block. */}
-            <FeedTile href="/dashboard/helpers" icon="👷" label={helper.nav} sub="→" color="helper" className={HELPER_SPAN[tilesBefore % 4]} />
+            <FeedTile href="/dashboard/helpers" icon="helmet" label={helper.nav} sub="→" color="helper" className={HELPER_SPAN[tilesBefore % 4]} />
           </div>
           {/* What the chosen tile means: where these jobs come from, in bold. */}
           <FeedSourceInfo source={showReceived ? "received" : (section ?? "all")} lang={lang} />
@@ -329,7 +329,7 @@ export default async function FeedPage({
             </div>
             {savedCount > 0 && (
               <Link href={query({ starred: "1", all: null, hidden: null })} className={showSaved ? "font-semibold text-amber-700" : "text-slate-600"}>
-                ⭐ {fp.savedTab} {savedCount}
+                <Icon name="star" className="ic" /> {fp.savedTab} {savedCount}
               </Link>
             )}
             {hiddenCount > 0 && (
@@ -463,7 +463,7 @@ export default async function FeedPage({
               <ul className="mt-3 space-y-2 text-sm text-slate-700">
                 {f.proPoints.map((point) => (
                   <li key={point} className="flex gap-2">
-                    <span className="text-orange-600">✓</span>
+                    <span className="text-orange-600"><Icon name="check" className="ic" /></span>
                     {point}
                   </li>
                 ))}
@@ -563,7 +563,7 @@ function FeedCard({
   const vt = getVacancyDict(lang);
   const q = item.quote;
   const status = !q
-    ? { text: `✓ ${fp.statusTaken}`, cls: "border border-slate-300" }
+    ? { text: <><Icon name="check" className="ic" /> {fp.statusTaken}</>, cls: "border border-slate-300" }
     : q.status === "accepted"
       ? { text: `${fp.statusAccepted}`, cls: "bg-green-600 text-white" }
       : q.status === "declined"
@@ -603,7 +603,7 @@ function FeedCard({
         </div>
       ))}
       <p className={`mb-1 text-xs font-bold uppercase tracking-wide ${info.text}`}>
-        {info.icon} {info.label(f)}
+        <Icon name={info.icon} className="ic" /> {info.label(f)}
         {left !== null && left >= 0 && (
           <span className={`ml-2 rounded-full px-2 py-0.5 normal-case ${left < 7 ? "bg-red-100 text-red-700" : "bg-blue-50 text-blue-700"}`}>
             {left === 0 ? f.lastDay : fill(f.daysLeft, { n: left })}
@@ -623,7 +623,7 @@ function FeedCard({
         )}
         {item.kvk_ok && (
           <span title={KVK_BADGE[lang].hint} className="rounded-full bg-green-100 px-2 py-0.5 font-semibold text-green-800">
-            ✓ {KVK_BADGE[lang].badge}
+            <Icon name="check" className="ic" /> {KVK_BADGE[lang].badge}
           </span>
         )}
         <span>{timeAgo(item.published_at, lang)}</span>
@@ -637,7 +637,7 @@ function FeedCard({
         )}
         {isNew && <span className="rounded-full bg-red-600 px-2 py-0.5 font-semibold text-white">{f.newBadge}</span>}
         {hot && <span className="rounded-full bg-orange-600 px-2 py-0.5 font-semibold text-white">{fp.hot}</span>}
-        {stale && <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-600">⏳ {fp.likelyTaken}</span>}
+        {stale && <span className="rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-600"><Icon name="hourglass" className="ic" /> {fp.likelyTaken}</span>}
         {item.is_demo && <span className="rounded-full bg-amber-50 px-2 py-0.5 font-medium text-amber-800">{f.demoBadge}</span>}
         <span className={`ml-auto rounded-full px-2 py-0.5 font-semibold ${scoreColor(item.score)}`}>{item.score}%</span>
       </div>
@@ -648,7 +648,7 @@ function FeedCard({
             className={`-mr-1 -mt-1 px-1 text-2xl leading-none ${item.saved ? "text-amber-500" : "text-slate-300 hover:text-amber-400"}`}
           >
             <span aria-label={item.saved ? fp.saved : fp.save} title={item.saved ? fp.saved : fp.save}>
-              {item.saved ? "★" : "☆"}
+              <Icon name="star" className={`h-7 w-7 ${item.saved ? "text-amber-600 [--icon-accent:#f59e0b]" : "text-slate-300 [--icon-accent:transparent]"}`} />
             </span>
           </SubmitButton>
         </form>
@@ -687,11 +687,11 @@ function FeedCard({
               reply.status === "accepted" ? "bg-green-600 text-white" : reply.status === "declined" ? "bg-slate-100 text-slate-500" : "bg-purple-50 text-purple-800"
             }`}
           >
-            {reply.status === "accepted" ? `✓ ${rt.accepted}` : reply.status === "declined" ? rt.declined : `⏳ ${rt.sent}`}
+            {reply.status === "accepted" ? <><Icon name="check" className="ic" /> {rt.accepted}</> : reply.status === "declined" ? rt.declined : <><Icon name="hourglass" className="ic" /> {rt.sent}</>}
           </Link>
         ) : companyJob && pro && replyQuota && replyQuota.left === 0 ? (
           <div>
-            <p className="text-sm font-medium text-slate-600">⏳ {fill(limitText(lang, "job_reply").none, { h: replyQuota.hours })}</p>
+            <p className="text-sm font-medium text-slate-600"><Icon name="hourglass" className="ic" /> {fill(limitText(lang, "job_reply").none, { h: replyQuota.hours })}</p>
             <a href="#pro" className="mt-1 inline-block text-sm font-semibold text-orange-700 underline">{limitText(lang, "job_reply").pro}</a>
           </div>
         ) : companyJob && pro ? (
@@ -755,7 +755,7 @@ function FeedCard({
         {/* Guests never get client contacts (see migration 20261202150000_guest_mode). */}
         {guestHint && !item.contact && (item.kind === "private" || item.kind === "business") && item.source !== "haaks" && item.source !== "client" && (
           <Link href="/dashboard/save-account" className="rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-600">
-            📞 {guestHint}
+            <Icon name="phone" className="ic" /> {guestHint}
           </Link>
         )}
       </div>
@@ -843,7 +843,7 @@ function ClientCardAction({
     );
   }
   if (row?.my_status === "not_chosen") return <p className="rounded-xl bg-slate-100 px-4 py-2.5 text-center text-slate-500">{t.notChosen}</p>;
-  if (row?.my_status === "sent") return <p className="rounded-xl bg-purple-50 px-4 py-2.5 text-center font-medium text-purple-800">⏳ {t.sent}</p>;
+  if (row?.my_status === "sent") return <p className="rounded-xl bg-purple-50 px-4 py-2.5 text-center font-medium text-purple-800"><Icon name="hourglass" className="ic" /> {t.sent}</p>;
   if (row && !row.request_open) return <p className="rounded-xl bg-slate-100 px-4 py-2.5 text-center text-slate-500">{t.closed}</p>;
   if ((row?.replies ?? 0) >= MAX_REPLIES) return <p className="rounded-xl bg-slate-100 px-4 py-2.5 text-center text-slate-500">{t.full}</p>;
   if (!pro) {
@@ -858,7 +858,7 @@ function ClientCardAction({
   if (replyQuota && replyQuota.left === 0) {
     return (
       <div>
-        <p className="text-sm font-medium text-slate-600">⏳ {fill(limitText(lang, "job_reply").none, { h: replyQuota.hours })}</p>
+        <p className="text-sm font-medium text-slate-600"><Icon name="hourglass" className="ic" /> {fill(limitText(lang, "job_reply").none, { h: replyQuota.hours })}</p>
         <a href="#pro" className="mt-1 inline-block text-sm font-semibold text-orange-700 underline">
           {limitText(lang, "job_reply").pro}
         </a>

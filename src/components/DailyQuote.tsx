@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { likeQuote } from "@/app/quote-actions";
 import { QUOTE_COOKIE } from "@/lib/daily-quotes";
+import { Icon } from "@/components/icons";
 
 type Labels = { title: string; share: string; hide: string; saved: string; brand: string };
 
@@ -40,9 +41,20 @@ async function makePicture(text: string, brand: string) {
   ctx.beginPath();
   ctx.arc(size - 60, 60, 260, 0, Math.PI * 2);
   ctx.fill();
+  // Our sun icon (the same drawing as in src/components/icons.tsx), white, 120 px.
+  ctx.save();
+  ctx.translate(80, 110);
+  ctx.scale(2.5, 2.5);
+  ctx.strokeStyle = "#ffffff";
   ctx.fillStyle = "#ffffff";
-  ctx.font = "110px system-ui, sans-serif";
-  ctx.fillText("☀️", 90, 220);
+  ctx.lineWidth = 3.6;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.arc(24, 24, 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke(new Path2D("M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"));
+  ctx.restore();
+  ctx.fillStyle = "#ffffff";
   let fontSize = 76;
   let lines: string[] = [];
   for (; fontSize >= 48; fontSize -= 4) {
@@ -185,7 +197,8 @@ export function DailyQuote({ day, dayLabel, text, labels, liked: likedAtStart, c
           }}
           className={`rounded-full px-3 py-1.5 font-semibold ${liked ? "bg-white text-orange-700" : "bg-white/20"}`}
         >
-          👍{shown >= SHOW_COUNT_FROM ? ` ${shown}` : ""}
+          <Icon name="thumbUp" className="ic" />
+          {shown >= SHOW_COUNT_FROM ? ` ${shown}` : ""}
         </button>
         <button type="button" onClick={share} className="rounded-full bg-white/20 px-3 py-1.5 font-semibold">
           ↗ {labels.share}

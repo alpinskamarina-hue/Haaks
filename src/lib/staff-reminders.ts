@@ -70,7 +70,7 @@ export async function runStaffReminders(server: SupabaseClient, site: string) {
     if (!claimed?.length) continue;
     const p = byId.get(r.user_id);
     const lang: Lang = isLang(p?.staff_lang) ? (p?.staff_lang as Lang) : isLang(p?.language) ? (p?.language as Lang) : "en";
-    await server.from("staff_messages").insert({ user_id: r.user_id, role: "staff", body: `${TITLE[lang]}: ${r.text}` });
+    await server.from("staff_messages").insert({ user_id: r.user_id, role: "staff", body: `${TITLE[lang].replace("⏰ ", "")}: ${r.text}` });
     for (const sub of (subs ?? []).filter((s) => s.user_id === r.user_id)) {
       await sendPush(sub, { title: TITLE[lang], body: r.text, url: "/dashboard/staff", tag: `staff-reminder-${r.id}` }).catch(() => null);
     }

@@ -223,6 +223,14 @@ body {
   fill: var(--icon-accent, #e8590c);
   stroke: none;
 }
+/* An icon inside a line of text, the size of the letters (instead of an emoji). */
+.hi.ic {
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: -0.24em;
+  flex: none;
+}
 .btn-main,
 .bg-orange-600,
 .bg-orange-500,

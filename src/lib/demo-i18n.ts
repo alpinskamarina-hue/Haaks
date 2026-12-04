@@ -18,7 +18,7 @@ export type DemoDict = {
 
 const DICT: Record<Lang, DemoDict> = {
   ru: {
-    open: "👀 Открыть демо-кабинет",
+    open: "Открыть демо-кабинет",
     opening: "Готовлю демо…",
     offer: "Хотите сначала посмотреть, как это выглядит у мастера, который уже работает? Открою демо-кабинет с примерами.",
     title: "Демо-режим",
@@ -31,7 +31,7 @@ const DICT: Record<Lang, DemoDict> = {
     save: "Сохранить аккаунт",
   },
   uk: {
-    open: "👀 Відкрити демо-кабінет",
+    open: "Відкрити демо-кабінет",
     opening: "Готую демо…",
     offer: "Хочете спершу подивитися, як це виглядає в майстра, який уже працює? Відкрию демо-кабінет із прикладами.",
     title: "Демо-режим",
@@ -44,7 +44,7 @@ const DICT: Record<Lang, DemoDict> = {
     save: "Зберегти акаунт",
   },
   pl: {
-    open: "👀 Otwórz konto demo",
+    open: "Otwórz konto demo",
     opening: "Przygotowuję demo…",
     offer: "Chcesz najpierw zobaczyć, jak to wygląda u fachowca, który już pracuje? Otworzę konto demo z przykładami.",
     title: "Tryb demo",
@@ -57,7 +57,7 @@ const DICT: Record<Lang, DemoDict> = {
     save: "Zapisz konto",
   },
   ro: {
-    open: "👀 Deschide contul demo",
+    open: "Deschide contul demo",
     opening: "Pregătesc demo…",
     offer: "Vrei să vezi întâi cum arată la un meșter care deja lucrează? Îți deschid un cont demo cu exemple.",
     title: "Mod demo",
@@ -70,7 +70,7 @@ const DICT: Record<Lang, DemoDict> = {
     save: "Salvează contul",
   },
   tr: {
-    open: "👀 Demo hesabı aç",
+    open: "Demo hesabı aç",
     opening: "Demo hazırlanıyor…",
     offer: "Önce çalışan bir ustanın hesabında nasıl göründüğüne bakmak ister misiniz? Örneklerle dolu bir demo hesabı açayım.",
     title: "Demo modu",
@@ -83,7 +83,7 @@ const DICT: Record<Lang, DemoDict> = {
     save: "Hesabı kaydet",
   },
   en: {
-    open: "👀 Open the demo cabinet",
+    open: "Open the demo cabinet",
     opening: "Preparing the demo…",
     offer: "Want to see first how it looks for a builder who already works with it? I'll open a demo cabinet with examples.",
     title: "Demo mode",
@@ -96,7 +96,7 @@ const DICT: Record<Lang, DemoDict> = {
     save: "Save account",
   },
   nl: {
-    open: "👀 Open de demo",
+    open: "Open de demo",
     opening: "Demo wordt klaargezet…",
     offer: "Eerst zien hoe het eruitziet bij een vakman die er al mee werkt? Ik open een demo met voorbeelden.",
     title: "Demomodus",

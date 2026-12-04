@@ -12,6 +12,7 @@ import { dutchTime } from "@/lib/staff-reminders";
 import { getStaffMemoryDict } from "@/lib/staff-memory-i18n";
 import { loadWorkspace } from "@/lib/workspace";
 import { cancelStaffReminder, forgetStaffFact, forgetStaffMemory, saveStaffFeedRules, saveStaffSettings } from "../../../staff-actions";
+import { Icon } from "@/components/icons";
 
 // Face, name and manner of the worker's digital employee.
 export default async function StaffSettingsPage({ searchParams }: { searchParams: Promise<{ from?: string }> }) {
@@ -146,7 +147,7 @@ export default async function StaffSettingsPage({ searchParams }: { searchParams
         <SubmitButton className="w-full rounded-xl bg-orange-600 py-3 font-semibold text-white">{d.save}</SubmitButton>
       </form>
       <section id="reminders" className="space-y-3 rounded-xl border border-slate-200 bg-white p-3 text-sm">
-        <h2 className="font-semibold">⏰ {md.remTitle}</h2>
+        <h2 className="font-semibold"><Icon name="clock" className="ic" /> {md.remTitle}</h2>
         <p className="text-xs text-slate-500">{md.remNote}</p>
         {reminders?.length ? (
           <ul className="divide-y divide-slate-100">

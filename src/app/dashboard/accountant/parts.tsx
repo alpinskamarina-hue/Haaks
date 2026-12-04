@@ -7,6 +7,7 @@ import { ANSWERS_FOR, questionTexts, type AnswerKind, type QuestionKind } from "
 import type { Lang } from "@/lib/i18n";
 import { euro } from "@/lib/orders";
 import { fill } from "@/lib/quotes-i18n";
+import { Icon } from "@/components/icons";
 
 const card = "rounded-2xl border border-slate-200 bg-white p-4 shadow-sm";
 
@@ -139,7 +140,7 @@ export function QuestionsCard({ a, lang, questions, fmt }: { a: AccountantDict; 
               )}
               {x.answered_at ? (
                 <p className="mt-2 text-sm text-green-800">
-                  ✓ {a.yourAnswer} {x.answer_kind && x.answer_kind !== "other" ? t.a[x.answer_kind] : ""} {x.answer ?? ""}
+                  <Icon name="check" className="ic" /> {a.yourAnswer} {x.answer_kind && x.answer_kind !== "other" ? t.a[x.answer_kind] : ""} {x.answer ?? ""}
                 </p>
               ) : (
                 <div className="mt-2 space-y-2">

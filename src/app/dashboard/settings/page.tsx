@@ -165,7 +165,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         <p className={head}>{s.plan}</p>
         <Link href="/dashboard/plan" className={row}>
           <span>
-            {EARLY_ACCESS ? `🚀 ${getEarlyAccessDict(lang).myTitle}` : trial ? pr.myTrial : plan === "ultra" ? "Ultra" : plan === "pro" ? "Pro" : "Free"}
+            {EARLY_ACCESS ? <><Icon name="rocket" className="ic" /> {getEarlyAccessDict(lang).myTitle}</> : trial ? pr.myTrial : plan === "ultra" ? "Ultra" : plan === "pro" ? "Pro" : "Free"}
             {trial && extra.plan_until && (
               <span className="block text-sm text-slate-500">{fill(pr.myTrialLeft, { n: daysLeft(extra.plan_until), total: TRIAL_DAYS })}</span>
             )}
@@ -187,7 +187,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <p className="font-medium">{f.tgTitle}</p>
           {extra.telegram_chat_id ? (
             <div className="mt-1 flex items-center justify-between gap-3">
-              <p className="text-sm text-green-700">✓ {f.tgConnected}</p>
+              <p className="text-sm text-green-700"><Icon name="check" className="ic" /> {f.tgConnected}</p>
               <form action={disconnectTelegram}>
                 <SubmitButton className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700">{f.tgDisconnect}</SubmitButton>
               </form>
@@ -292,7 +292,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             </label>
             <SubmitButton className="rounded-lg bg-orange-600 px-4 py-2 font-semibold text-white disabled:opacity-60">{so.nickSave}</SubmitButton>
           </form>
-          {nick === "saved" && <p className="mt-2 text-sm font-medium text-green-700">✓ {so.nickSaved}</p>}
+          {nick === "saved" && <p className="mt-2 text-sm font-medium text-green-700"><Icon name="check" className="ic" /> {so.nickSaved}</p>}
           {nick === "taken" && <p className="mt-2 text-sm font-medium text-red-700">{so.nickTaken}</p>}
           {nick === "bad" && <p className="mt-2 text-sm font-medium text-red-700">{so.nickBad}</p>}
           {profileUrl && (

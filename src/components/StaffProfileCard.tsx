@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { saveStaffProfile } from "@/app/staff-actions";
 import type { StaffProfileDict } from "@/lib/staff-profile-i18n";
 import type { ProfileRow } from "@/lib/staff-profile-view";
+import { Icon } from "@/components/icons";
 
 // Step 1 of «Сотрудник заполняет данные»: profile details the employee heard from the worker.
 // Old → new for each field; only the worker's tap on «Сохранить» writes them.
@@ -31,7 +32,7 @@ export function StaffProfileCard({ messageId, rows, done, d }: { messageId: stri
       </ul>
       {saved ? (
         <div className="mt-3 flex items-center justify-between gap-2">
-          <span className="font-semibold text-emerald-700">✓ {d.saved}</span>
+          <span className="font-semibold text-emerald-700"><Icon name="check" className="ic" /> {d.saved}</span>
           <Link href="/dashboard/profile" className="text-orange-700 underline">
             {d.open}
           </Link>

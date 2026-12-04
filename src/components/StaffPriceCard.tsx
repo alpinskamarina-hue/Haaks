@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { saveStaffPrices } from "@/app/staff-actions";
 import type { StaffPriceDict } from "@/lib/staff-profile-i18n";
 import type { StaffPriceChange } from "@/lib/staff-prices";
+import { Icon } from "@/components/icons";
 
 // A price change the employee prepared (order rate, quote or draft invoice lines): old → new.
 // Only the worker's tap changes it.
@@ -30,7 +31,7 @@ export function StaffPriceCard({ messageId, card, doneHref, d }: { messageId: st
       </ul>
       {href ? (
         <Link href={href} className="mt-3 block rounded-xl bg-orange-600 py-2.5 text-center font-semibold text-white">
-          ✓ {d.changed} · {d.open}
+          <Icon name="check" className="ic" /> {d.changed} · {d.open}
         </Link>
       ) : (
         <button
