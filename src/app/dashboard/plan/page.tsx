@@ -1,6 +1,7 @@
 import { PricingPlans, type Period } from "@/components/PricingPlans";
 import { freeLeft } from "@/lib/free-limits";
-import { AI_LIMITS, daysLeft, founderOffer, planOf, PRICES, TRIAL_DAYS } from "@/lib/plans";
+import { AI_LIMITS, daysLeft, EARLY_ACCESS, founderOffer, planOf, PRICES, TRIAL_DAYS } from "@/lib/plans";
+import { getEarlyAccessDict } from "@/lib/early-access-i18n";
 import { getPricingDict } from "@/lib/pricing-i18n";
 import { fill } from "@/lib/quotes-i18n";
 import { loadWorkspace } from "@/lib/workspace";
@@ -14,7 +15,8 @@ export default async function MyPlanPage({ searchParams }: { searchParams: Promi
   const p = getPricingDict(lang);
   const extra = profile as typeof profile & { plan?: string; plan_until?: string | null; trial_started_at?: string | null };
   const plan = planOf(extra);
-  const trial = Boolean(extra.trial_started_at && plan === "ultra");
+  const early = EARLY_ACCESS ? getEarlyAccessDict(lang) : null;
+  const trial = !early && Boolean(extra.trial_started_at && plan === "ultra");
   const [offer, ai] = await Promise.all([founderOffer(supabase), freeLeft(supabase, "ai")]);
   const left = trial && extra.plan_until ? daysLeft(extra.plan_until) : 0;
   const aiLimit = ai.limit ?? AI_LIMITS[plan];
@@ -28,7 +30,7 @@ export default async function MyPlanPage({ searchParams }: { searchParams: Promi
       )}
       <section className={`rounded-2xl p-5 shadow-sm ${plan === "free" ? "border border-slate-200 bg-white" : "bg-gradient-to-br from-slate-900 to-indigo-900 text-white"}`}>
         <p className={`text-xs font-semibold uppercase tracking-wide ${plan === "free" ? "text-slate-500" : "text-slate-300"}`}>{p.myTitle}</p>
-        <h1 className="mt-1 text-2xl font-bold">{trial ? p.myTrial : plan === "ultra" ? "Ultra" : plan === "pro" ? "Pro" : "Free"}</h1>
+        <h1 className="mt-1 text-2xl font-bold">{early ? `🚀 ${early.myTitle}` : trial ? p.myTrial : plan === "ultra" ? "Ultra" : plan === "pro" ? "Pro" : "Free"}</h1>
         {trial ? (
           <>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15">
@@ -38,8 +40,8 @@ export default async function MyPlanPage({ searchParams }: { searchParams: Promi
           </>
         ) : (
           <p className={`mt-1 text-sm ${plan === "free" ? "text-slate-600" : "text-slate-200"}`}>
-            {plan === "ultra" ? p.myUltra : plan === "pro" ? p.myPro : p.myFree}
-            {plan !== "free" && extra.plan_until ? ` ${fill(p.myUntil, { date: new Date(extra.plan_until).toLocaleDateString(lang) })}` : ""}
+            {early ? early.myText : plan === "ultra" ? p.myUltra : plan === "pro" ? p.myPro : p.myFree}
+            {!early && plan !== "free" && extra.plan_until ? ` ${fill(p.myUntil, { date: new Date(extra.plan_until).toLocaleDateString(lang) })}` : ""}
           </p>
         )}
         <div className={`mt-4 inline-block rounded-xl px-4 py-2 text-center ${plan === "free" ? "bg-slate-50" : "bg-white/10"}`}>
@@ -65,6 +67,7 @@ export default async function MyPlanPage({ searchParams }: { searchParams: Promi
         offer={offer}
         viewer={{ plan, trial, trialAvailable: !extra.trial_started_at && plan === "free" }}
         trialAction={startUltraTrial}
+        early={early}
       />
     </main>
   );

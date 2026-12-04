@@ -19,6 +19,9 @@ import { LANG_NAMES, LANGS } from "@/lib/i18n";
 import { Flag } from "@/components/Flag";
 import type { AdvantagesDict } from "@/lib/landing-advantages";
 import { getPricingDict } from "@/lib/pricing-i18n";
+import { EarlyAccess } from "@/components/landing/EarlyAccess";
+import { getEarlyAccessDict } from "@/lib/early-access-i18n";
+import { EARLY_ACCESS } from "@/lib/plans";
 import { legalSummary } from "@/lib/legal";
 import { requestLang } from "@/lib/lang";
 import { createClient } from "@/lib/supabase/server";
@@ -42,13 +45,39 @@ export default async function Home({
   const lang = await requestLang();
   const t = getDict(lang);
   const l = getLanding(lang);
-  const a = getAdvantages(lang);
   const g = getGuestDict(lang);
-  const v = getLandingV2(lang);
+  const e = getEarlyAccessDict(lang);
+  // Early access (Nasim 2026-12-04): no prices on the landing, «everything free now» instead.
+  const baseA = getAdvantages(lang);
+  const a: AdvantagesDict = EARLY_ACCESS
+    ? {
+        ...baseA,
+        bundleUs: [`${e.bundleUs[0]} · ${e.bundleSub}`, e.bundleUs[1]],
+        bundleNote: e.bundleNote,
+        faq: baseA.faq.map((f, i) => (i === 1 ? { q: f.q, a: e.faqFree } : f)),
+      }
+    : baseA;
+  const baseV = getLandingV2(lang);
+  const v = EARLY_ACCESS
+    ? {
+        ...baseV,
+        chips: baseV.chips.map((c, i) => (i === 1 ? e.chip : c)),
+        stats: baseV.stats.map((st, i) => (i === 3 ? { n: "100%", label: e.statLabel } : st)),
+      }
+    : baseV;
   const { error, mode, as } = await searchParams;
 
   return (
     <div className="min-h-screen bg-sand pb-24 sm:pb-0">
+      {EARLY_ACCESS && (
+        <div className="bg-[#1f2125] px-3 py-2 text-center text-sm font-bold text-white">
+          🚀 <span className="text-orange-300">{e.strip.split(":")[0]}:</span>
+          {e.strip.slice(e.strip.indexOf(":") + 1)}{" "}
+          <a href="#early" className="ml-1 underline underline-offset-2">
+            {e.stripMore}
+          </a>
+        </div>
+      )}
       <header className="sticky top-0 z-20 border-b border-line bg-sand/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
           <span className="text-xl font-extrabold">
@@ -75,7 +104,13 @@ export default async function Home({
         {/* 1. Hero: client search first, guest start + Google on top (Nasim 2026-12-02). */}
         <section className="mx-auto grid max-w-6xl items-center gap-4 px-4 pb-10 pt-8 sm:pt-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-8 lg:pb-16">
           <div>
-            <span className="lx-eyebrow">{v.eyebrow}</span>
+            {EARLY_ACCESS ? (
+              <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-sm font-extrabold text-green-700">
+                🚀 {e.heroChip}
+              </span>
+            ) : (
+              <span className="lx-eyebrow">{v.eyebrow}</span>
+            )}
             <h1 className="mt-4 text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl lg:text-[54px]">
               {v.title[0]}
               <span className="text-orange-600">{v.title[1]}</span>
@@ -206,6 +241,8 @@ export default async function Home({
         </section>
 
         <Advantages a={a} />
+
+        {EARLY_ACCESS && <EarlyAccess e={e} />}
 
         <section className="border-t border-line bg-white">
           <div className="mx-auto max-w-3xl px-4 py-14">

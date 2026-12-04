@@ -2,7 +2,7 @@ import type { Lang } from "@/lib/i18n";
 
 // Texts for the «Тарифы» page and «Мой тариф» in the cabinet.
 const ru = {
-  nav: "Тарифы",
+  nav: "Цены",
   title: "Выберите, как работать с Haaks",
   subtitle: "Свои бумаги бесплатно всегда. Платите только за заказы и ИИ.",
   month: "Месяц",
@@ -81,7 +81,7 @@ export type PricingDict = typeof ru;
 const DICTS: Record<Lang, PricingDict> = {
   ru,
   uk: {
-    nav: "Тарифи",
+    nav: "Ціни",
     title: "Оберіть, як працювати з Haaks",
     subtitle: "Свої документи завжди безкоштовно. Платите лише за замовлення та ШІ.",
     month: "Місяць",

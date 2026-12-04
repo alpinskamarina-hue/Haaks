@@ -3,6 +3,7 @@ import { PricingCalc } from "@/components/PricingCalc";
 import { SubmitButton } from "@/components/SubmitButton";
 import { daysLeft, FOUNDER_COUNTER_FROM, PRICES, TRIAL_DAYS, type FounderOffer, type Plan } from "@/lib/plans";
 import type { PricingDict } from "@/lib/pricing-i18n";
+import type { EarlyAccessDict } from "@/lib/early-access-i18n";
 import { fill } from "@/lib/quotes-i18n";
 
 export type Period = "month" | "year";
@@ -20,6 +21,7 @@ export function PricingPlans({
   offer,
   viewer,
   trialAction,
+  early,
 }: {
   t: PricingDict;
   period: Period;
@@ -27,8 +29,10 @@ export function PricingPlans({
   offer: FounderOffer;
   viewer: PricingViewer;
   trialAction: () => Promise<void>;
+  // Early access (Nasim 2026-12-04): everything free now, prices shown as «later», founder price promised.
+  early?: EarlyAccessDict | null;
 }) {
-  const founder = offer.open;
+  const founder = offer.open || Boolean(early);
   const price = (plan: "pro" | "ultra") => {
     const p = PRICES[plan];
     const full = period === "year" ? p.year : p.month;
@@ -47,6 +51,16 @@ export function PricingPlans({
 
   const priceLine = (plan: "pro" | "ultra", dark: boolean) => {
     const { full, now } = price(plan);
+    if (early)
+      return (
+        <>
+          <p className={`mt-3 rounded-xl px-3 py-2 font-bold ${dark ? "bg-green-500/15 text-green-300" : "bg-green-50 text-green-700"}`}>✓ {early.nowFree}</p>
+          <p className={`mt-2 text-sm font-semibold ${dark ? "text-slate-400" : "text-slate-500"}`}>
+            {early.later}: <s>{full} €</s>{" "}
+            <span className={`text-lg font-extrabold ${dark ? "text-amber-300" : "text-orange-600"}`}>{now} €</span> {per} · {early.forFounders}
+          </p>
+        </>
+      );
     return (
       <>
         <p className="mt-3 flex items-baseline gap-2">
@@ -71,6 +85,15 @@ export function PricingPlans({
     </ul>
   );
 
+  const earlyButton = (start: string, open: string) =>
+    !viewer ? (
+      <Link href="/#start" className={start}>
+        {early?.start}
+      </Link>
+    ) : (
+      <p className={open}>✓ {early?.openNow}</p>
+    );
+
   const days = offer.endsAt ? daysLeft(offer.endsAt) : 0;
   const showCount = offer.founders >= FOUNDER_COUNTER_FROM;
 
@@ -90,7 +113,23 @@ export function PricingPlans({
         ))}
       </div>
 
-      {founder ? (
+      {early ? (
+        <>
+          <section className="flex gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900 sm:p-5">
+            <span className="text-3xl leading-none">🧪</span>
+            <div>
+              <p className="text-lg font-bold">{early.testTitle}</p>
+              <p className="mt-1 text-sm">{early.testText}</p>
+            </div>
+          </section>
+          <section className="flex items-center gap-3 rounded-2xl border border-orange-200 bg-gradient-to-br from-white to-orange-50 p-4 sm:p-5">
+            <span className="text-4xl leading-none">🎁</span>
+            <p className="text-sm text-slate-700">
+              {fill(early.bonusLine, { pro: PRICES.pro.founder, ultra: PRICES.ultra.founder, proFull: PRICES.pro.month, ultraFull: PRICES.ultra.month })}
+            </p>
+          </section>
+        </>
+      ) : founder ? (
         <section className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
           <p>
             🎉 <b>{fill(t.founderOpen, { limit: offer.limit })}</b>
@@ -135,7 +174,9 @@ export function PricingPlans({
           {priceLine("pro", false)}
           {points(t.pro.points, "text-green-600")}
           <div className="mt-5">
-            {!viewer ? (
+            {early ? (
+              earlyButton(`${btn} bg-orange-600 text-white`, `${btn} bg-orange-50 text-orange-800`)
+            ) : !viewer ? (
               <Link href={signup} className={`${btn} bg-orange-600 text-white`}>
                 {t.takePro}
               </Link>
@@ -156,7 +197,9 @@ export function PricingPlans({
           {priceLine("ultra", true)}
           {points(t.ultra.points, "text-amber-400")}
           <div className="mt-5">
-            {!viewer ? (
+            {early ? (
+              earlyButton(`${btn} bg-white text-slate-900`, `${btn} bg-white/10 text-white`)
+            ) : !viewer ? (
               <Link href={signup} className={`${btn} bg-white text-slate-900`}>
                 {fill(t.tryUltra, { n: TRIAL_DAYS })}
               </Link>
@@ -180,7 +223,9 @@ export function PricingPlans({
           <p className="text-sm text-slate-500">{t.free.tag}</p>
           {points(t.free.points, "text-slate-400")}
           <div className="mt-5">
-            {!viewer ? (
+            {early ? (
+              viewer ? null : earlyButton(`${btn} border-2 border-slate-300 text-slate-800`, "")
+            ) : !viewer ? (
               <Link href={signup} className={`${btn} border-2 border-slate-300 text-slate-800`}>
                 {t.startFree}
               </Link>
@@ -234,7 +279,7 @@ export function PricingPlans({
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="text-lg font-bold">{t.faqTitle}</h2>
         <div className="mt-2 divide-y divide-slate-100">
-          {t.faq.map(([q, a]) => (
+          {(early ? [...early.faq, ...t.faq.slice(0, 4)] : t.faq).map(([q, a]) => (
             <details key={q} className="group py-3">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-medium">
                 {q}

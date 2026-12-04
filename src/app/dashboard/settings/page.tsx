@@ -13,7 +13,8 @@ import { SubmitButton } from "@/components/SubmitButton";
 import { getFeedDict, pushTexts } from "@/lib/feed-i18n";
 import { siteUrl } from "@/lib/lang";
 import { legalSummary } from "@/lib/legal";
-import { daysLeft, planOf, TRIAL_DAYS } from "@/lib/plans";
+import { daysLeft, EARLY_ACCESS, planOf, TRIAL_DAYS } from "@/lib/plans";
+import { getEarlyAccessDict } from "@/lib/early-access-i18n";
 import { getPricingDict } from "@/lib/pricing-i18n";
 import { vapidPublicKey } from "@/lib/push";
 import { fill } from "@/lib/quotes-i18n";
@@ -63,7 +64,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   };
   const plan = planOf(extra);
   const pro = plan !== "free";
-  const trial = Boolean(extra.trial_started_at && plan === "ultra");
+  const trial = !EARLY_ACCESS && Boolean(extra.trial_started_at && plan === "ultra");
   const username = extra.username ?? null;
   const profileUrl = username ? `${await siteUrl()}/@${username}` : null;
   const inSearch = Boolean(extra.in_search);
@@ -164,7 +165,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         <p className={head}>{s.plan}</p>
         <Link href="/dashboard/plan" className={row}>
           <span>
-            {trial ? pr.myTrial : plan === "ultra" ? "Ultra" : plan === "pro" ? "Pro" : "Free"}
+            {EARLY_ACCESS ? `🚀 ${getEarlyAccessDict(lang).myTitle}` : trial ? pr.myTrial : plan === "ultra" ? "Ultra" : plan === "pro" ? "Pro" : "Free"}
             {trial && extra.plan_until && (
               <span className="block text-sm text-slate-500">{fill(pr.myTrialLeft, { n: daysLeft(extra.plan_until), total: TRIAL_DAYS })}</span>
             )}
