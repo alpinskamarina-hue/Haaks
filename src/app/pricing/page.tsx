@@ -1,18 +1,20 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { PricingPlans, type Period, type PricingViewer } from "@/components/PricingPlans";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getDict, isLang } from "@/lib/i18n";
 import { getLanding } from "@/lib/landing";
-import { requestLang } from "@/lib/lang";
+import { pathLang, requestLang } from "@/lib/lang";
+import { localizedMetadata } from "@/lib/seo-i18n";
 import { EARLY_ACCESS, founderOffer, planOf } from "@/lib/plans";
 import { getEarlyAccessDict } from "@/lib/early-access-i18n";
 import { getPricingDict } from "@/lib/pricing-i18n";
 import { createClient } from "@/lib/supabase/server";
 import { startUltraTrial } from "../plan-actions";
 
-export const metadata: Metadata = { title: "Tarieven · Haaks" };
+export async function generateMetadata() {
+  return localizedMetadata("pricing", "/pricing", await requestLang());
+}
 
 // Public «Тарифы» page. Signed-in builders see their own plan on the cards.
 export default async function PricingPage({ searchParams }: { searchParams: Promise<{ period?: string }> }) {
@@ -25,7 +27,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const { data: profile } = user
     ? await supabase.from("profiles").select("language, account_type, plan, plan_until, trial_started_at").eq("id", user.id).maybeSingle()
     : { data: null };
-  const lang = isLang(profile?.language) ? profile.language : await requestLang();
+  const lang = (await pathLang()) ?? (isLang(profile?.language) ? profile.language : await requestLang());
   const t = getDict(lang);
   const p = getPricingDict(lang);
   const worker = profile && profile.account_type !== "company";
@@ -40,7 +42,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
     <div className="min-h-screen bg-slate-50">
       <header className="sticky top-0 z-10 border-b border-slate-200 bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-          <Link href={user ? "/dashboard" : "/"} className="text-xl font-bold">
+          <Link href={user ? "/dashboard" : `/${lang}`} className="text-xl font-bold">
             Haaks<span className="text-orange-600">.</span>
           </Link>
           <div className="flex items-center gap-3">

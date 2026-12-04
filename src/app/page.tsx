@@ -24,11 +24,16 @@ import { getEarlyAccessDict } from "@/lib/early-access-i18n";
 import { EARLY_ACCESS } from "@/lib/plans";
 import { legalSummary } from "@/lib/legal";
 import { requestLang } from "@/lib/lang";
+import { localizedMetadata } from "@/lib/seo-i18n";
 import { createClient } from "@/lib/supabase/server";
 
 const ctaClass =
   "inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-orange-500 to-orange-600 px-6 py-4 text-lg font-semibold text-white shadow-[0_6px_0_#9a3412,0_14px_24px_-6px_rgba(234,88,12,.6)] transition hover:-translate-y-0.5 hover:shadow-[0_8px_0_#9a3412,0_18px_28px_-6px_rgba(234,88,12,.7)] active:translate-y-1 active:shadow-[0_2px_0_#9a3412] sm:w-auto";
 
+
+export async function generateMetadata() {
+  return localizedMetadata("home", "", await requestLang());
+}
 
 // Landing page for visitors; signed-in workers go straight to their dashboard.
 export default async function Home({
@@ -86,7 +91,7 @@ export default async function Home({
           <nav className="hidden items-center gap-6 text-sm font-semibold text-slate-600 md:flex">
             <a href="#how" className="hover:text-orange-700">{v.navHow}</a>
             <a href="#features" className="hover:text-orange-700">{v.navFeatures}</a>
-            <Link href="/pricing" className="hover:text-orange-700">{getPricingDict(lang).nav}</Link>
+            <Link href={`/${lang}/pricing`} className="hover:text-orange-700">{getPricingDict(lang).nav}</Link>
           </nav>
           <div className="flex items-center gap-3">
             <LanguageSwitcher current={lang} label={t.language} />
