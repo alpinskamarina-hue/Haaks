@@ -6,7 +6,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { getDict, isLang } from "@/lib/i18n";
 import { getLanding } from "@/lib/landing";
 import { requestLang } from "@/lib/lang";
-import { founderOffer, planOf } from "@/lib/plans";
+import { EARLY_ACCESS, founderOffer, planOf } from "@/lib/plans";
+import { getEarlyAccessDict } from "@/lib/early-access-i18n";
 import { getPricingDict } from "@/lib/pricing-i18n";
 import { createClient } from "@/lib/supabase/server";
 import { startUltraTrial } from "../plan-actions";
@@ -33,6 +34,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
     ? { plan, trial: Boolean(profile.trial_started_at && plan === "ultra"), trialAvailable: !profile.trial_started_at && plan === "free" }
     : null;
   const offer = await founderOffer(supabase);
+  const early = EARLY_ACCESS ? getEarlyAccessDict(lang) : null;
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -56,7 +58,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
       </header>
       <main className="mx-auto max-w-5xl space-y-5 px-4 py-8">
         <div className="text-center">
-          <h1 className="text-3xl font-bold">{p.title}</h1>
+          <h1 className="text-3xl font-bold">{early ? early.pricingTitle : p.title}</h1>
           <p className="mt-2 text-slate-600">{p.subtitle}</p>
         </div>
         <PricingPlans
@@ -66,6 +68,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
           offer={offer}
           viewer={viewer}
           trialAction={startUltraTrial}
+          early={early}
         />
       </main>
       <SiteFooter lang={lang} />

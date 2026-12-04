@@ -4,7 +4,7 @@ import { feedScore, feedText, sourceLabel, tradeLabel, workerMatch, type FeedIte
 import { fill, getFeedDict } from "@/lib/feed-i18n";
 import { FIT_SCORE } from "@/lib/feed-server";
 import { isLang, type Lang } from "@/lib/i18n";
-import { isPaid } from "@/lib/plans";
+import { EARLY_ACCESS, isPaid } from "@/lib/plans";
 import { pushEnabled, sendPush, type PushSubscriptionRow } from "@/lib/push";
 import { sendTelegram } from "@/lib/telegram";
 
@@ -208,14 +208,15 @@ type TelegramRecipient = Pick<Recipient, MatchKeys | "id" | "language" | "plan" 
 // Up to 3 jobs go as separate messages; more go as one list, so a worker is never flooded.
 export async function sendFeedTelegram(supabase: SupabaseClient, siteUrl: string) {
   const now = Date.now();
+  let query = supabase
+    .from("profiles")
+    .select(`id, language, ${MATCH_COLUMNS}, plan, plan_until, telegram_chat_id`)
+    .eq("is_guest", false)
+    .not("telegram_chat_id", "is", null);
+  // Early access: everyone counts as paid, so the stored plan does not matter.
+  if (!EARLY_ACCESS) query = query.in("plan", ["pro", "ultra"]);
   const [{ data: people, error }, items] = await Promise.all([
-    supabase
-      .from("profiles")
-      .select(`id, language, ${MATCH_COLUMNS}, plan, plan_until, telegram_chat_id`)
-      .eq("is_guest", false)
-      .in("plan", ["pro", "ultra"])
-      .not("telegram_chat_id", "is", null)
-      .returns<TelegramRecipient[]>(),
+    query.returns<TelegramRecipient[]>(),
     loadRecentItems(supabase, now),
   ]);
   if (error) throw new Error(error.message);

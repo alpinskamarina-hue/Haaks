@@ -15,10 +15,16 @@ export const FOUNDER_COUNTER_FROM = 10;
 // AI uses per 30 days (Ultra = fair use).
 export const AI_LIMITS: Record<Plan, number> = { free: 3, pro: 20, ultra: 300 };
 
+// Early access (Nasim, 2026-12-04): until payments open, every account works as Ultra for free
+// (AI still within the Ultra fair-use limit). Must match pricing_settings.early_access in the
+// database (plan_of() reads it). To end early access, set both to false.
+export const EARLY_ACCESS: boolean = true;
+
 type PlanFields = { plan?: string | null; plan_until?: string | null };
 
 // The plan in force right now: a paid plan or trial ends at plan_until.
 export function planOf(p: PlanFields | null | undefined): Plan {
+  if (EARLY_ACCESS) return "ultra";
   const plan = p?.plan;
   if (plan !== "pro" && plan !== "ultra") return "free";
   if (p?.plan_until && Date.parse(p.plan_until) <= Date.now()) return "free";
