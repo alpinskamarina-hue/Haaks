@@ -3,8 +3,24 @@ import { NextResponse, type NextRequest } from "next/server";
 import { publicEnv } from "@/lib/env";
 import { guestExpired } from "@/lib/guest-i18n";
 
+// Language addresses: haaks.app/pl, haaks.app/pl/pricing… show the same page in that language
+// and remember the choice. Keep in sync with LANGS in src/lib/i18n.ts.
+const LANG_PATH = /^\/(pl|ro|uk|ru|tr|en|nl)(\/pricing)?\/?$/;
+
 // Keeps the Supabase session cookie fresh and guards the dashboard.
 export async function middleware(request: NextRequest) {
+  const langMatch = request.nextUrl.pathname.match(LANG_PATH);
+  if (langMatch) {
+    const [, lang, rest = ""] = langMatch;
+    const url = request.nextUrl.clone();
+    url.pathname = rest || "/";
+    const headers = new Headers(request.headers);
+    headers.set("x-haaks-lang", lang);
+    const res = NextResponse.rewrite(url, { request: { headers } });
+    res.cookies.set("lang", lang, { maxAge: 60 * 60 * 24 * 365, path: "/" });
+    return res;
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -53,5 +69,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/auth/:path*"],
+  matcher: ["/dashboard/:path*", "/auth/:path*", "/(pl|ro|uk|ru|tr|en|nl)", "/(pl|ro|uk|ru|tr|en|nl)/pricing"],
 };

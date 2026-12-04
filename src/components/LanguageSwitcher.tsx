@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { setLanguage } from "@/app/actions";
 import { Flag } from "@/components/Flag";
 import { LANG_NAMES, LANGS, type Lang } from "@/lib/i18n";
+
+const LOCALIZED_PAGE = new RegExp(`^(?:/(?:${LANGS.join("|")}))?(/pricing)?/?$`);
 
 // Language picker: the button shows the flag of the current language, the list shows
 // all flags with the language name next to each.
@@ -12,6 +14,7 @@ import { LANG_NAMES, LANGS, type Lang } from "@/lib/i18n";
 // (for a button on the right side of a phone screen).
 export function LanguageSwitcher({ current, label, up, alignRight }: { current: Lang; label: string; up?: boolean; alignRight?: boolean }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [pending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -34,7 +37,10 @@ export function LanguageSwitcher({ current, label, up, alignRight }: { current: 
     if (l === current) return;
     startTransition(async () => {
       await setLanguage(l);
-      router.refresh();
+      // Landing and pricing have an address per language (/pl, /pl/pricing): go to the chosen one.
+      const page = pathname.match(LOCALIZED_PAGE);
+      if (page) window.location.assign(`/${l}${page[1] ?? ""}`);
+      else router.refresh();
     });
   };
 
