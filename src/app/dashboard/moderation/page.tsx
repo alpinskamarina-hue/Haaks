@@ -13,6 +13,7 @@ import { ReviewCard } from "@/components/ReviewCard";
 import type { Review } from "@/lib/reviews";
 import { getReviewsDict } from "@/lib/reviews-i18n";
 import { getStaffRateDict, type StaffRateReason } from "@/lib/staff-rate-i18n";
+import { Icon } from "@/components/icons";
 
 // Haaks checks a company's first jobs before they go into the feed. Admin only, in Russian.
 export default async function ModerationPage({ searchParams }: { searchParams: Promise<{ ok?: string }> }) {
@@ -162,7 +163,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
                 {r.phone ? ` · ${r.phone}` : ""}
               </p>
               <h3 className="mt-3 font-semibold">
-                {workType(r.work_type)?.icon} {workType(r.work_type)?.nl ?? r.work_type} · {r.postcode} {r.city ?? ""}
+                {workType(r.work_type) && <Icon name={workType(r.work_type)!.icon} className="ic" />} {workType(r.work_type)?.nl ?? r.work_type} · {r.postcode} {r.city ?? ""}
               </h3>
               <p className="text-sm text-slate-600">{[r.size, r.budget ? `budget ${r.budget}` : null, r.timing].filter(Boolean).join(" · ")}</p>
               <p className="mt-1 whitespace-pre-line text-sm text-slate-700">{r.description}</p>
@@ -379,7 +380,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
         Оценки сотрудника
       </h2>
       <p className="text-sm text-slate-600">
-        За 7 дней: 👍 {weekLikes ?? 0} · 👎 {weekDislikes ?? 0}. Ниже последние 30 оценок. Видны только ответы, которые пользователь сам оценил.
+        За 7 дней: <Icon name="thumbUp" className="ic" /> {weekLikes ?? 0} · <Icon name="thumbDown" className="ic" /> {weekDislikes ?? 0}. Ниже последние 30 оценок. Видны только ответы, которые пользователь сам оценил.
       </p>
       {(staffRatings ?? []).length === 0 ? (
         <p className="rounded-xl border border-slate-200 bg-white p-5 text-center text-slate-500">Оценок пока нет.</p>

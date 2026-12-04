@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Icon } from "@/components/icons";
 
 // The digital employee always one tap away: a round face in the bottom-right corner that glows,
 // blinks and sparkles. Hidden on its own chat page, where the input bar sits there.
@@ -20,9 +21,9 @@ export function StaffFab({ face, label }: { face: string; label: string }) {
         <img src={face} alt="" className="h-full w-full rounded-full object-cover" />
         <span className="absolute bottom-0.5 right-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-emerald-500" />
       </span>
-      <span className="staff-spark pointer-events-none absolute -left-2 -top-2 text-lg">✨</span>
-      <span className="staff-spark pointer-events-none absolute -right-2 top-1 text-sm [animation-delay:0.6s]">✨</span>
-      <span className="staff-spark pointer-events-none absolute -left-1 bottom-0 text-xs [animation-delay:1.2s]">✨</span>
+      <span className="staff-spark pointer-events-none absolute -left-2 -top-2 text-lg"><Icon name="sparkle" className="ic" /></span>
+      <span className="staff-spark pointer-events-none absolute -right-2 top-1 text-sm [animation-delay:0.6s]"><Icon name="sparkle" className="ic" /></span>
+      <span className="staff-spark pointer-events-none absolute -left-1 bottom-0 text-xs [animation-delay:1.2s]"><Icon name="sparkle" className="ic" /></span>
     </Link>
   );
 }

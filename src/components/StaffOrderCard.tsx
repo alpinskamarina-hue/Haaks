@@ -5,6 +5,7 @@ import { useState, useTransition } from "react";
 import { saveStaffOrder } from "@/app/staff-actions";
 import type { StaffOrderDict } from "@/lib/staff-profile-i18n";
 import type { StaffOrderChange } from "@/lib/staff-orders";
+import { Icon } from "@/components/icons";
 
 const date = (v: string) => v.split("-").reverse().join(".");
 
@@ -20,7 +21,7 @@ export function StaffOrderCard({ messageId, card, doneHref, d }: { messageId: st
   return (
     <div className="mt-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm">
       <p className="font-semibold">
-        {card.kind === "receipt" ? "🧾" : card.kind === "hours" ? "⏱" : card.kind === "invoice" ? "💶" : "🏗"} {title}: {card.kind === "new" ? card.title : card.order_title}
+        <Icon name={card.kind === "receipt" ? "invoice" : card.kind === "hours" ? "clock" : card.kind === "invoice" ? "euro" : "crane"} className="ic" /> {title}: {card.kind === "new" ? card.title : card.order_title}
       </p>
       {card.kind === "new" && (
         <ul className="mt-2 space-y-1">

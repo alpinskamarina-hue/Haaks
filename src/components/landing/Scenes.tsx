@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { LandingV2Dict } from "@/lib/landing-v2-i18n";
+import { Icon } from "@/components/icons";
 
 // Small looping scenes for the landing (styles in src/app/landing.css). Pure CSS, no JavaScript.
 
@@ -33,7 +34,7 @@ export function HeroPhone({ d }: { d: LandingV2Dict }) {
             <small>{p.letterMeta}</small>
           </div>
           <div className="lx-note lx-n3">
-            <b>✓ Akkoord · €4 850</b>
+            <b><Icon name="check" className="ic" /> Akkoord · €4 850</b>
             <small>{p.akkoordMeta}</small>
           </div>
         </div>
@@ -77,7 +78,7 @@ export function PainScene({ n, d }: { n: number; d: LandingV2Dict }) {
         <span className="lx-mut">{v.jobPlace}</span>
       </div>
       <div className="lx-card lx-jb">
-        <b>✓ {v.taken}</b>
+        <b><Icon name="check" className="ic" /> {v.taken}</b>
         <span className="lx-mut">{v.takenBy}</span>
       </div>
       <div className="lx-late">{v.youLate}</div>
@@ -134,7 +135,7 @@ export function PainScene({ n, d }: { n: number; d: LandingV2Dict }) {
         {v.you}
       </div>
       <div className="lx-link" />
-      <div className="lx-x">✕</div>
+      <div className="lx-x"><Icon name="close" className="ic" /></div>
       <div className="lx-q">
         {v.dbaQ[0]}
         <b>{v.dbaQ[1]}</b>
@@ -185,12 +186,12 @@ export function FeatureScene({ n, d, lang }: { n: number; d: LandingV2Dict; lang
         <i style={{ width: "70%" }} />
         <i />
       </div>
-      <div className="lx-ok">✓ Akkoord</div>
+      <div className="lx-ok"><Icon name="check" className="ic" /> Akkoord</div>
       <div className="lx-card lx-doc lx-paid" style={{ right: 16 }}>
         Factuur
         <i />
         <i style={{ width: "70%" }} />
-        <span style={{ display: "block", marginTop: 10, color: "var(--color-ok)" }}>€ ✓</span>
+        <span style={{ display: "block", marginTop: 10, color: "var(--color-ok)" }}>€ <Icon name="check" className="ic" /></span>
       </div>
     </>,
     <>
@@ -212,15 +213,15 @@ export function FeatureScene({ n, d, lang }: { n: number; d: LandingV2Dict; lang
         {["KvK", "VCA", "AVB"].map((t, k) => (
           <div key={t} className="lx-row">
             <span>{t}</span>
-            <em style={{ animationDelay: `${k * 0.4}s` }}>✓ {f.checked}</em>
+            <em style={{ animationDelay: `${k * 0.4}s` }}><Icon name="check" className="ic" /> {f.checked}</em>
           </div>
         ))}
-        <div className="lx-stars">★★★★★</div>
+        <div className="lx-stars">{[0, 1, 2, 3, 4].map((k) => <Icon key={k} name="star" className="ic [--icon-accent:#f59e0b]" />)}</div>
       </div>
     </>,
     <>
       <div className="lx-mini">
-        <div>🔔</div>
+        <div><Icon name="bell" className="h-8 w-8 text-ink" /></div>
       </div>
       <div className="lx-badge">3</div>
       <div className="lx-card lx-ping">

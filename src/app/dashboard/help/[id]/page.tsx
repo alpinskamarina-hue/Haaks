@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { COMPANY } from "@/lib/company";
 import { GUIDE_IDS, GUIDE_META, getHelp, isGuideId } from "@/lib/help";
 import { loadWorkspace } from "@/lib/workspace";
+import { Icon } from "@/components/icons";
 
 const card = "rounded-2xl border border-slate-200 bg-white p-4 shadow-sm";
 
@@ -25,7 +26,7 @@ export default async function GuidePage({ params }: { params: Promise<{ id: stri
       </Link>
       <div>
         <h1 className="text-2xl font-bold">
-          {meta.icon} {g.title}
+          <Icon name={meta.icon} className="ic" /> {g.title}
         </h1>
         <p className="mt-1 text-slate-700">{g.why}</p>
       </div>

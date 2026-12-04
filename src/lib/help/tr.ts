@@ -51,11 +51,11 @@ export const tr: HelpTexts = {
         "Üstteki sekmeler: İşler, Yakında inşaat, İhaleler, Firmalar arıyor.",
         "Kartı açın ve ana düğmeye basın: «Cevap ver», «Teklif yap» veya «Mal sahibine mektup».",
         "Uygun değil mi? «Gizle» düğmesine basın. Bir arkadaşa göndermek mi istiyorsunuz? «Paylaş» düğmesine basın.",
-        "Hangi işlerin gösterileceği (meslekler, mesafe) «⚙ Akışı ayarla» ile değişir.",
+        "Hangi işlerin gösterileceği (meslekler, mesafe) «Akışı ayarla» ile değişir.",
       ],
       tips: [
         "Ücretsiz planda 24 saatte 3 iş açabilir ve 3 cevap gönderebilirsiniz. Pro'da sınır yok.",
-        "Üstteki arama 🔍 diğer ustaları kullanıcı adı, meslek ve şehre göre bulur.",
+        "Üstteki arama diğer ustaları kullanıcı adı, meslek ve şehre göre bulur.",
       ],
     },
     notify: {
@@ -64,7 +64,7 @@ export const tr: HelpTexts = {
       steps: [
         "Önce Haaks'ı telefonun ana ekranına ekleyin: tarayıcı menüsünde «Ana ekrana ekle»yi seçin.",
         "Ayarlar'ı açın, «İş bildirimleri» bölümü.",
-        "«📱 Telefona bildirim»: «Aç» düğmesine basın ve telefonun penceresinde izin verin.",
+        "«Telefona bildirim»: «Aç» düğmesine basın ve telefonun penceresinde izin verin.",
         "Telegram: «Bağlan» düğmesine basın, bot açılır, Start'a basın.",
         "E-posta: günde bir e-posta veya hiç seçin.",
       ],
@@ -104,7 +104,7 @@ export const tr: HelpTexts = {
       steps: [
         "Müşteri teklifi kabul edince iş kendiliğinden oluşur. Ya da ana sayfada «İş» düğmesine basın.",
         "İşin içinde: aşama, tutar, fişler, malzemeler ve belgeler.",
-        "«📷 Fiş»: mağaza fişinin fotoğrafını çekin. İşe kaydedilir ve muhasebeci klasörüne gider. Tutarı kontrol edin.",
+        "«Fiş»: mağaza fişinin fotoğrafını çekin. İşe kaydedilir ve muhasebeci klasörüne gider. Tutarı kontrol edin.",
         "İş bitti: işi kapatın, fatura kesin ve yorum isteyin.",
         "Kapanmış bir işi önce ve sonra fotoğraflarıyla «İşlerim»e ekleyebilirsiniz.",
       ],
@@ -133,7 +133,7 @@ export const tr: HelpTexts = {
         "Para geldi mi? «✓ Ödendi» düğmesine basın.",
       ],
       tips: [
-        "Gönderilen faturada hata mı var? «✏️ Faturayı düzelt» vergi dairesinin istediği gibi bir iade faturası ve yeni bir kopya yapar.",
+        "Gönderilen faturada hata mı var? «Faturayı düzelt» vergi dairesinin istediği gibi bir iade faturası ve yeni bir kopya yapar.",
         "Müşterinin fatura sayfasında ödeme için QR kod ve «IBAN'ı kopyala» düğmeleri var.",
       ],
     },
@@ -141,7 +141,7 @@ export const tr: HelpTexts = {
       title: "Muhasebeci için",
       why: "Bir çeyreğin faturaları, fişleri ve yolculukları tek klasörde, yaklaşık KDV toplamıyla.",
       steps: [
-        "«Muhasebeci»yi açın (telefonda ☰ menüsünde).",
+        "«Muhasebeci»yi açın (telefonda menüsünde).",
         "Çeyreği seçin. Haaks KDV beyan tarihini gösterir.",
         "«Göndermeden önce kontrol»ü yapın: tutarsız fişler, ödenmemiş faturalar ve diğerleri.",
         "ZIP'i indirin veya muhasebeci için bir bağlantı oluşturup gönderin.",
@@ -165,7 +165,7 @@ export const tr: HelpTexts = {
       title: "Yorumlar",
       why: "Gerçek müşterilerin yorumları yeni işler almanıza yardım eder. Yıldızlar 3 yorumdan sonra görünür.",
       steps: [
-        "Kapanmış bir işte veya ödenmiş bir faturada «⭐ Yorum iste» düğmesine basın.",
+        "Kapanmış bir işte veya ödenmiş bir faturada «Yorum iste» düğmesine basın.",
         "Bağlantıyı müşteriye gönderin. Hesap açması gerekmez.",
         "Yorum 48 saat sonra yayınlanır. Bu sürede haksızsa şikayet edebilirsiniz.",
         "Bir yoruma bir kez cevap verebilirsiniz, cevabı herkes görür.",
@@ -177,7 +177,7 @@ export const tr: HelpTexts = {
       title: "Yardımcılar ve firmalar",
       why: "Şantiyeye eleman mı lazım? Diğer ZZP'ler için iş ilanı verin. Firmalar (BV) da ilan verir.",
       steps: [
-        "«Yardımcı arıyorum»u açın (telefonda ☰ menüsünde veya ana sayfada «Daha fazla» bölümünde).",
+        "«Yardımcı arıyorum»u açın (telefonda menüsünde veya ana sayfada «Daha fazla» bölümünde).",
         "«+ Yardımcı için yeni iş» düğmesine basın: meslek, şehir, başlangıç, kaç hafta ve kaç kişi.",
         "İlk ilanınızı Haaks genellikle bir iş günü içinde kontrol eder. Sonrakiler doğrudan akışa düşer.",
         "Cevaplar buraya gelir. İletişim bilgileri ikiniz de kabul edince açılır.",
@@ -189,7 +189,7 @@ export const tr: HelpTexts = {
       title: "Plan ve ayarlar",
       why: "Hesapla ilgili her şey tek yerde: e-posta, dil, şifre, bildirimler, akış, görünürlük ve plan.",
       steps: [
-        "Ayarlar'ı açın (telefonda ☰ menüsünde).",
+        "Ayarlar'ı açın (telefonda menüsünde).",
         "«Hesap»: e-posta, uygulama dili ve şifre.",
         "«Akış»: meslekler ve nerede çalıştığınız. «Görünürlük»: kullanıcı adı, arama ve pasaport bağlantısı.",
         "«Planım»: Free, Pro veya Ultra. Ultra'yı 7 gün ücretsiz deneyebilirsiniz.",

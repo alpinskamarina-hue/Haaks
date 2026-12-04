@@ -8,6 +8,7 @@ import { SubmitButton } from "@/components/SubmitButton";
 import { CRITERIA, type Review } from "@/lib/reviews";
 import { PUBLIC_REVIEWS } from "@/lib/reviews-i18n";
 import { createClient, createServerAccountClient } from "@/lib/supabase/server";
+import { Icon } from "@/components/icons";
 
 export const dynamic = "force-dynamic";
 
@@ -51,7 +52,7 @@ export default async function ReviewFormPage({
   } else if (sp.done || review.status !== "requested") {
     body = (
       <div className="text-center">
-        <p className="text-4xl">⭐</p>
+        <p className="text-4xl"><Icon name="star" className="ic" /></p>
         <h1 className="mt-2 text-2xl font-bold">{sp.done ? t.thanks : t.used}</h1>
         {sp.done && <p className="mt-2 text-slate-600">{fill(t.thanksText)}</p>}
       </div>
@@ -121,7 +122,7 @@ export default async function ReviewFormPage({
         </nav>
       </header>
       <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">{body}</section>
-      <p className="text-xs text-slate-500">✓ {t.verified}</p>
+      <p className="text-xs text-slate-500"><Icon name="check" className="ic" /> {t.verified}</p>
       <PublicFooter />
     </main>
   );

@@ -6,6 +6,7 @@ import { lookupProduct, saveMaterialList } from "@/app/materials-actions";
 import { itemTotal, listTotal, type MaterialItem } from "@/lib/materials";
 import type { MaterialsDict } from "@/lib/materials-i18n";
 import { euro } from "@/lib/orders";
+import { Icon } from "@/components/icons";
 
 // "29,99", "1.299,00" or "29.99" as typed on a phone.
 const num = (v: string) => {
@@ -164,7 +165,7 @@ export function MaterialsEditor({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={item.image} alt="" className="h-full w-full object-contain" referrerPolicy="no-referrer" />
                   ) : (
-                    "📦"
+                    <Icon name="box" className="h-8 w-8 text-slate-400" />
                   )}
                 </div>
                 <div className="min-w-0 flex-1 space-y-2">
@@ -253,7 +254,7 @@ export function MaterialsEditor({
         >
           {m.save}
         </button>
-        {saved === "ok" && <span className="text-sm text-green-700">✓ {m.saved}</span>}
+        {saved === "ok" && <span className="text-sm text-green-700"><Icon name="check" className="ic" /> {m.saved}</span>}
         {saved === "error" && <span className="text-sm text-red-700">{m.saveError}</span>}
       </div>
     </div>

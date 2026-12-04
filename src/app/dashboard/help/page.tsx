@@ -3,6 +3,7 @@ import { Mascot } from "@/components/Mascot";
 import { COMPANY } from "@/lib/company";
 import { GUIDE_IDS, GUIDE_META, getHelp } from "@/lib/help";
 import { loadWorkspace } from "@/lib/workspace";
+import { Icon } from "@/components/icons";
 
 const card = "rounded-2xl border border-slate-200 bg-white p-4 shadow-sm";
 
@@ -29,7 +30,7 @@ export default async function HelpPage() {
         <div className="mt-3 flex flex-wrap gap-2">
           {(["profile", "feed", "notify"] as const).map((id) => (
             <Link key={id} href={`/dashboard/help/${id}`} className="rounded-full border border-orange-300 bg-white px-3 py-1.5 text-sm font-semibold text-orange-800">
-              {GUIDE_META[id].icon} {h.guides[id].title}
+              <Icon name={GUIDE_META[id].icon} className="ic" /> {h.guides[id].title}
             </Link>
           ))}
         </div>
@@ -39,7 +40,7 @@ export default async function HelpPage() {
         {GUIDE_IDS.map((id) => (
           <li key={id}>
             <Link href={`/dashboard/help/${id}`} className={`${card} flex h-full items-start gap-3`}>
-              <span className="text-2xl leading-none">{GUIDE_META[id].icon}</span>
+              <Icon name={GUIDE_META[id].icon} className="h-7 w-7 flex-none" />
               <span className="min-w-0">
                 <b className="block">{h.guides[id].title}</b>
                 <span className="line-clamp-2 text-sm text-slate-600">{h.guides[id].why}</span>

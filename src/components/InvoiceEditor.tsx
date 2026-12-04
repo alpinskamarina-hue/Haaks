@@ -6,6 +6,7 @@ import { LinesEditor } from "@/components/LinesEditor";
 import type { Dict } from "@/lib/i18n";
 import { invoiceTotals, VAT_MODES, type Invoice, type VatMode } from "@/lib/invoices";
 import { euro } from "@/lib/orders";
+import { Icon } from "@/components/icons";
 
 type Editable = Parameters<typeof saveInvoice>[1];
 
@@ -188,7 +189,7 @@ export function InvoiceEditor({ t, invoice }: { t: Dict; invoice: Invoice }) {
         >
           {pending ? "…" : t.save}
         </button>
-        {saved && <span className="text-sm text-green-700">✓ {t.saved}</span>}
+        {saved && <span className="text-sm text-green-700"><Icon name="check" className="ic" /> {t.saved}</span>}
         {saveError && <span className="rounded bg-white px-2 py-1 text-sm text-red-700">{saveError}</span>}
       </div>
     </div>

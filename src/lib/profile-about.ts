@@ -225,7 +225,7 @@ const ru = {
   all: "Все →",
   addWork: "+ Добавить работу",
   reviewsEmpty: "Отзыв можно попросить только после настоящего заказа в Haaks:",
-  steps: ["Закройте заказ", "Нажмите «⭐ Попросить отзыв»", "Клиент ставит звёзды по ссылке"],
+  steps: ["Закройте заказ", "Нажмите «Попросить отзыв»", "Клиент ставит звёзды по ссылке"],
   missingAbout: "Напишите пару строк «О себе»",
   missingWork: "Добавьте первую работу (до и после)",
 };
@@ -264,7 +264,7 @@ const en: AboutDict = {
   all: "All →",
   addWork: "+ Add a job",
   reviewsEmpty: "You can ask for a review only after a real job in Haaks:",
-  steps: ["Close the order", "Tap «⭐ Ask for a review»", "The client gives stars by the link"],
+  steps: ["Close the order", "Tap «Ask for a review»", "The client gives stars by the link"],
   missingAbout: "Write a few lines «About me»",
   missingWork: "Add your first job (before and after)",
 };
@@ -302,7 +302,7 @@ const nl: AboutDict = {
   all: "Alle →",
   addWork: "+ Werk toevoegen",
   reviewsEmpty: "Een review vragen kan alleen na een echte klus in Haaks:",
-  steps: ["Sluit de opdracht", "Tik «⭐ Review vragen»", "De klant geeft sterren via de link"],
+  steps: ["Sluit de opdracht", "Tik «Review vragen»", "De klant geeft sterren via de link"],
   missingAbout: "Schrijf een paar regels «Over mij»",
   missingWork: "Voeg je eerste werk toe (voor en na)",
 };
@@ -340,7 +340,7 @@ const uk: AboutDict = {
   all: "Усі →",
   addWork: "+ Додати роботу",
   reviewsEmpty: "Відгук можна попросити лише після справжнього замовлення в Haaks:",
-  steps: ["Закрийте замовлення", "Натисніть «⭐ Попросити відгук»", "Клієнт ставить зірки за посиланням"],
+  steps: ["Закрийте замовлення", "Натисніть «Попросити відгук»", "Клієнт ставить зірки за посиланням"],
   missingAbout: "Напишіть кілька рядків «Про себе»",
   missingWork: "Додайте першу роботу (до і після)",
 };
@@ -378,7 +378,7 @@ const pl: AboutDict = {
   all: "Wszystkie →",
   addWork: "+ Dodaj pracę",
   reviewsEmpty: "O opinię można poprosić tylko po prawdziwym zleceniu w Haaks:",
-  steps: ["Zamknij zlecenie", "Kliknij «⭐ Poproś o opinię»", "Klient daje gwiazdki przez link"],
+  steps: ["Zamknij zlecenie", "Kliknij «Poproś o opinię»", "Klient daje gwiazdki przez link"],
   missingAbout: "Napisz kilka zdań «O mnie»",
   missingWork: "Dodaj pierwszą pracę (przed i po)",
 };
@@ -416,7 +416,7 @@ const ro: AboutDict = {
   all: "Toate →",
   addWork: "+ Adaugă o lucrare",
   reviewsEmpty: "Poți cere o recenzie doar după o lucrare reală în Haaks:",
-  steps: ["Închide comanda", "Apasă «⭐ Cere recenzie»", "Clientul dă stele prin link"],
+  steps: ["Închide comanda", "Apasă «Cere recenzie»", "Clientul dă stele prin link"],
   missingAbout: "Scrie câteva rânduri «Despre mine»",
   missingWork: "Adaugă prima lucrare (înainte și după)",
 };
@@ -454,7 +454,7 @@ const tr: AboutDict = {
   all: "Tümü →",
   addWork: "+ İş ekle",
   reviewsEmpty: "Yorum ancak Haaks'taki gerçek bir işten sonra istenebilir:",
-  steps: ["Siparişi kapatın", "«⭐ Yorum iste»ye basın", "Müşteri bağlantıdan yıldız verir"],
+  steps: ["Siparişi kapatın", "«Yorum iste»ye basın", "Müşteri bağlantıdan yıldız verir"],
   missingAbout: "«Hakkımda» için birkaç satır yazın",
   missingWork: "İlk işinizi ekleyin (öncesi ve sonrası)",
 };

@@ -3,6 +3,7 @@ import { decideInvite, setInCatalog } from "@/app/feed-actions";
 import { SubmitButton } from "@/components/SubmitButton";
 import { dayMonthYear } from "@/lib/company-jobs";
 import type { MyInvite, MyReply, ReplyDict } from "@/lib/job-replies";
+import { Icon } from "@/components/icons";
 
 const badge = { sent: "bg-purple-50 text-purple-800", accepted: "bg-green-100 text-green-800", declined: "bg-slate-100 text-slate-500" };
 
@@ -89,7 +90,7 @@ export function MyReplies({
                   <span
                     className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${i.status === "accepted" ? badge.accepted : badge.declined}`}
                   >
-                    {i.status === "accepted" ? `✓ ${rt.inviteAccepted}` : rt.inviteDeclined}
+                    {i.status === "accepted" ? <><Icon name="check" className="ic" /> {rt.inviteAccepted}</> : rt.inviteDeclined}
                   </span>
                 )}
                 {i.status === "accepted" && <Contacts rt={rt} name={i.contact_name} phone={i.phone} email={i.email} />}
@@ -113,14 +114,14 @@ export function MyReplies({
             const status = r.status === "sent" && !r.job_open ? "closed" : r.status;
             return (
               <li key={r.id} className="rounded-xl border border-slate-200 bg-white p-4">
-                <p className="text-xs font-semibold text-slate-500">{r.company_name?.startsWith("ZZP") ? "👷" : "🏢"} {r.company_name ?? "—"}</p>
+                <p className="text-xs font-semibold text-slate-500"><Icon name={r.company_name?.startsWith("ZZP") ? "helmet" : "building"} className="ic" /> {r.company_name ?? "—"}</p>
                 <p className="mt-1 font-semibold">
                   {r.job_title}, {r.job_city}
                 </p>
                 <span
                   className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${status === "closed" ? badge.declined : badge[r.status]}`}
                 >
-                  {status === "accepted" ? `✓ ${rt.accepted}` : status === "declined" ? rt.declined : status === "closed" ? rt.closed : `⏳ ${rt.sent}`}
+                  {status === "accepted" ? <><Icon name="check" className="ic" /> {rt.accepted}</> : status === "declined" ? rt.declined : status === "closed" ? rt.closed : <><Icon name="hourglass" className="ic" /> {rt.sent}</>}
                 </span>
                 {r.status === "accepted" && <Contacts rt={rt} name={r.contact_name} phone={r.phone} email={r.email} />}
               </li>

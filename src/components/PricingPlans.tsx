@@ -5,6 +5,7 @@ import { daysLeft, FOUNDER_COUNTER_FROM, PRICES, TRIAL_DAYS, type FounderOffer, 
 import type { PricingDict } from "@/lib/pricing-i18n";
 import type { EarlyAccessDict } from "@/lib/early-access-i18n";
 import { fill } from "@/lib/quotes-i18n";
+import { Icon } from "@/components/icons";
 
 export type Period = "month" | "year";
 // viewer = null for visitors who are not signed in.
@@ -42,7 +43,7 @@ export function PricingPlans({
   const per = period === "year" ? t.perYear : t.perMonth;
   const signup = "/#signup";
   const btn = "block w-full rounded-xl px-4 py-3 text-center font-bold";
-  const current = (cls: string) => <p className={`${btn} ${cls}`}>✓ {t.yourPlan}</p>;
+  const current = (cls: string) => <p className={`${btn} ${cls}`}><Icon name="check" className="ic" /> {t.yourPlan}</p>;
   const soon = (cls: string) => (
     <p className={`${btn} ${cls}`} aria-disabled>
       {t.paySoon}
@@ -54,7 +55,7 @@ export function PricingPlans({
     if (early)
       return (
         <>
-          <p className={`mt-3 rounded-xl px-3 py-2 font-bold ${dark ? "bg-green-500/15 text-green-300" : "bg-green-50 text-green-700"}`}>✓ {early.nowFree}</p>
+          <p className={`mt-3 rounded-xl px-3 py-2 font-bold ${dark ? "bg-green-500/15 text-green-300" : "bg-green-50 text-green-700"}`}><Icon name="check" className="ic" /> {early.nowFree}</p>
           <p className={`mt-2 text-sm font-semibold ${dark ? "text-slate-400" : "text-slate-500"}`}>
             {early.later}: <s>{full} €</s>{" "}
             <span className={`text-lg font-extrabold ${dark ? "text-amber-300" : "text-orange-600"}`}>{now} €</span> {per} · {early.forFounders}
@@ -78,7 +79,7 @@ export function PricingPlans({
     <ul className="mt-4 space-y-2 text-sm">
       {list.map((x) => (
         <li key={x} className="flex gap-2">
-          <span className={mark}>✓</span>
+          <Icon name="check" className={`mt-0.5 h-4 w-4 flex-none ${mark}`} />
           {x}
         </li>
       ))}
@@ -91,7 +92,7 @@ export function PricingPlans({
         {early?.start}
       </Link>
     ) : (
-      <p className={open}>✓ {early?.openNow}</p>
+      <p className={open}><Icon name="check" className="ic" /> {early?.openNow}</p>
     );
 
   const days = offer.endsAt ? daysLeft(offer.endsAt) : 0;
@@ -116,14 +117,14 @@ export function PricingPlans({
       {early ? (
         <>
           <section className="flex gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900 sm:p-5">
-            <span className="text-3xl leading-none">🧪</span>
+            <Icon name="flask" className="h-9 w-9 flex-none text-amber-900" />
             <div>
               <p className="text-lg font-bold">{early.testTitle}</p>
               <p className="mt-1 text-sm">{early.testText}</p>
             </div>
           </section>
           <section className="flex items-center gap-3 rounded-2xl border border-orange-200 bg-gradient-to-br from-white to-orange-50 p-4 sm:p-5">
-            <span className="text-4xl leading-none">🎁</span>
+            <Icon name="gift" className="h-10 w-10 flex-none text-ink" />
             <p className="text-sm text-slate-700">
               {fill(early.bonusLine, { pro: PRICES.pro.founder, ultra: PRICES.ultra.founder, proFull: PRICES.pro.month, ultraFull: PRICES.ultra.month })}
             </p>
@@ -132,7 +133,7 @@ export function PricingPlans({
       ) : founder ? (
         <section className="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
           <p>
-            🎉 <b>{fill(t.founderOpen, { limit: offer.limit })}</b>
+            <Icon name="sparkle" className="ic" /> <b>{fill(t.founderOpen, { limit: offer.limit })}</b>
           </p>
           <div className={`mt-3 grid gap-2 text-center ${showCount ? "grid-cols-3" : "grid-cols-1"}`}>
             <p className="rounded-lg bg-white px-2 py-2">
@@ -267,7 +268,7 @@ export function PricingPlans({
                 <td className="py-2.5 pr-2">{label}</td>
                 {cells.map((c, i) => (
                   <td key={i} className={`py-2.5 text-center ${c === "✓" ? "font-bold text-green-600" : c === "—" ? "text-slate-300" : "text-xs text-slate-500"}`}>
-                    {c}
+                    {c === "✓" ? <Icon name="check" className="mx-auto h-5 w-5" /> : c}
                   </td>
                 ))}
               </tr>

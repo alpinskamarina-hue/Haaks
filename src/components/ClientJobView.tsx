@@ -10,6 +10,7 @@ import { distanceKm } from "@/lib/feed";
 import { fill } from "@/lib/feed-i18n";
 import { ratingText } from "@/lib/reviews";
 import { getWorkerDict } from "@/lib/worker-profile-text";
+import { Icon } from "@/components/icons";
 
 export type Reply = {
   id: string;
@@ -156,7 +157,7 @@ export function ClientJobView({
                       </p>
                       <p className="text-sm text-slate-600">
                         {r.reviews > 0 && r.avg_stars ? (
-                          <span className="text-amber-500">★ {ratingText(Number(r.avg_stars))} </span>
+                          <span className="text-amber-600"><Icon name="star" className="ic text-amber-600 [--icon-accent:#f59e0b]" /> {ratingText(Number(r.avg_stars))} </span>
                         ) : null}
                         {[r.reviews > 0 ? fill(t.reviews, { n: r.reviews }) : null, km != null ? `${fill(t.kmAway, { n: Math.max(1, Math.round(km)) })}` : null, r.works > 0 ? fill(t.works, { n: r.works }) : null]
                           .filter(Boolean)
@@ -167,7 +168,7 @@ export function ClientJobView({
                   {badges.length > 0 && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {badges.map((b) => (
-                        <span key={b} className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800">✓ {b}</span>
+                        <span key={b} className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-800"><Icon name="check" className="ic" /> {b}</span>
                       ))}
                     </div>
                   )}
@@ -179,7 +180,7 @@ export function ClientJobView({
                   {r.message && <p className="mt-2 whitespace-pre-line rounded-xl bg-slate-50 px-3 py-2 text-sm">«{r.message}»</p>}
                   {r.status === "chosen" ? (
                     <div className="mt-3 rounded-xl bg-green-50 p-3">
-                      <p className="font-semibold text-green-800">✓ {t.chosen}</p>
+                      <p className="font-semibold text-green-800"><Icon name="check" className="ic" /> {t.chosen}</p>
                       <p className="text-sm text-green-900">{t.chosenHint}</p>
                       <div className="mt-2 flex flex-wrap gap-2">
                         {r.phone && (

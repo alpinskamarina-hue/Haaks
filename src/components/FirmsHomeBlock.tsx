@@ -3,6 +3,7 @@ import type { Offer } from "@/components/FirmOfferState";
 import { waNumber } from "@/lib/firm-offer";
 import type { FirmOfferDict } from "@/lib/firm-offer-i18n";
 import type { Firm } from "@/lib/firms";
+import { Icon } from "@/components/icons";
 
 type NearFirm = Firm & { km: number | null };
 
@@ -40,17 +41,23 @@ export function FirmsHomeBlock({
             >
               <div className="min-w-0">
                 <p className="truncate font-semibold">{f.name}</p>
-                <p className="text-sm text-slate-500">
-                  {[
-                    f.km != null ? `${Math.round(f.km)} km` : null,
-                    f.rating != null
-                      ? `★ ${String(f.rating).replace(".", ",")}`
-                      : null,
-                    waNumber(f.phone) ? "📱" : null,
-                    f.email ? "✉️" : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
+                <p className="flex flex-wrap items-center gap-x-1.5 text-sm text-slate-500">
+                  {f.km != null && <span>{Math.round(f.km)} km</span>}
+                  {f.rating != null && (
+                    <span>
+                      · <Icon name="star" className="ic text-amber-600 [--icon-accent:#f59e0b]" /> {String(f.rating).replace(".", ",")}
+                    </span>
+                  )}
+                  {waNumber(f.phone) && (
+                    <span>
+                      · <Icon name="phone" className="ic" />
+                    </span>
+                  )}
+                  {f.email && (
+                    <span>
+                      · <Icon name="mail" className="ic" />
+                    </span>
+                  )}
                 </p>
               </div>
               {offers.has(f.id) ? (

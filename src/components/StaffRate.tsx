@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { rateStaffAnswer } from "@/app/staff-actions";
 import { STAFF_RATE_REASONS, type StaffRateDict, type StaffRateReason } from "@/lib/staff-rate-i18n";
+import { Icon } from "@/components/icons";
 
 // Two small grey thumbs under an answer of the digital employee. A thumb down asks why (can be skipped).
 export function StaffRate({ messageId, initial, d }: { messageId: string; initial: 1 | -1 | null; d: StaffRateDict }) {
@@ -30,7 +31,7 @@ export function StaffRate({ messageId, initial, d }: { messageId: string; initia
     <div className="mt-1 whitespace-normal">
       <div className="flex items-center gap-1">
         <button type="button" aria-label={d.like} title={d.like} className={thumb(rating === 1)} onClick={() => (setAsking(false), save(1))}>
-          👍
+          <Icon name="thumbUp" className="h-4 w-4" />
         </button>
         <button
           type="button"
@@ -42,7 +43,7 @@ export function StaffRate({ messageId, initial, d }: { messageId: string; initia
             void save(-1);
           }}
         >
-          👎
+          <Icon name="thumbDown" className="h-4 w-4" />
         </button>
         {thanks && !asking && <span className="text-xs text-slate-400">{d.thanks}</span>}
       </div>

@@ -364,10 +364,10 @@ export default async function Home() {
       {showWhatsNew && (
         <WhatsNew
           items={[
-            { icon: "🧾", text: help.wnInvoices, href: "/dashboard/invoices" },
-            { icon: "📁", text: help.wnAccountant, href: "/dashboard/accountant" },
-            { icon: "🚗", text: help.wnTrips, href: "/dashboard/trips" },
-            { icon: "❓", text: help.wnHelp, href: "/dashboard/help" },
+            { icon: "invoice", text: help.wnInvoices, href: "/dashboard/invoices" },
+            { icon: "folder", text: help.wnAccountant, href: "/dashboard/accountant" },
+            { icon: "car", text: help.wnTrips, href: "/dashboard/trips" },
+            { icon: "help", text: help.wnHelp, href: "/dashboard/help" },
           ]}
           t={{ title: help.wnTitle, intro: help.wnIntro, ok: help.wnOk, all: help.wnAll }}
         />

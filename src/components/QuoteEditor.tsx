@@ -6,6 +6,7 @@ import type { Dict } from "@/lib/i18n";
 import { euro } from "@/lib/orders";
 import { LinesEditor, type PresetGroup } from "@/components/LinesEditor";
 import { quoteTotals, type Quote } from "@/lib/quotes";
+import { Icon } from "@/components/icons";
 
 type Editable = Pick<Quote, "title" | "client_name" | "client_address" | "intro" | "terms" | "valid_until" | "lines">;
 
@@ -160,7 +161,7 @@ export function QuoteEditor({
         >
           {pending ? "…" : t.save}
         </button>
-        {saved && <span className="text-sm text-green-700">✓ {t.saved}</span>}
+        {saved && <span className="text-sm text-green-700"><Icon name="check" className="ic" /> {t.saved}</span>}
         {saveError && <span className="rounded bg-white px-2 py-1 text-sm text-red-700">{saveError}</span>}
       </div>
     </div>

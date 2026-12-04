@@ -51,11 +51,11 @@ export const pl: HelpTexts = {
         "Zakładki u góry: Zlecenia, Wkrótce budowa, Przetargi, Firmy szukają.",
         "Otwórz kartę i naciśnij główny przycisk: «Odpowiedz», «Złóż ofertę» lub «List do właściciela».",
         "Nie pasuje? Naciśnij «Ukryj». Chcesz wysłać znajomemu? Naciśnij «Udostępnij».",
-        "Jakie zlecenia pokazywać (zawody, odległość) zmienisz przyciskiem «⚙ Ustaw tablicę».",
+        "Jakie zlecenia pokazywać (zawody, odległość) zmienisz przyciskiem «Ustaw tablicę».",
       ],
       tips: [
         "Za darmo możesz otworzyć 3 zlecenia i wysłać 3 odpowiedzi na dobę. W Pro bez limitu.",
-        "Wyszukiwarka 🔍 u góry znajduje innych budowlańców po nicku, zawodzie i mieście.",
+        "Wyszukiwarka u góry znajduje innych budowlańców po nicku, zawodzie i mieście.",
       ],
     },
     notify: {
@@ -64,7 +64,7 @@ export const pl: HelpTexts = {
       steps: [
         "Najpierw dodaj Haaks do ekranu głównego telefonu: w menu przeglądarki wybierz «Dodaj do ekranu głównego».",
         "Otwórz Ustawienia, blok «Powiadomienia o zleceniach».",
-        "«📱 Powiadomienia na telefon»: naciśnij «Włącz» i zezwól w oknie telefonu.",
+        "«Powiadomienia na telefon»: naciśnij «Włącz» i zezwól w oknie telefonu.",
         "Telegram: naciśnij «Połącz», otworzy się bot, naciśnij Start.",
         "E-mail: wybierz list raz dziennie albo bez listów.",
       ],
@@ -104,7 +104,7 @@ export const pl: HelpTexts = {
       steps: [
         "Zlecenie pojawia się samo, gdy klient przyjmie ofertę. Albo naciśnij «Zlecenie» na stronie głównej.",
         "W zleceniu: etap prac, kwota, paragony, materiały i dokumenty.",
-        "«📷 Paragon»: zrób zdjęcie paragonu ze sklepu. Zapisze się w zleceniu i trafi do teczki dla księgowego. Sprawdź kwotę.",
+        "«Paragon»: zrób zdjęcie paragonu ze sklepu. Zapisze się w zleceniu i trafi do teczki dla księgowego. Sprawdź kwotę.",
         "Praca skończona: zamknij zlecenie, wystaw fakturę i poproś o opinię.",
         "Zamknięte zlecenie możesz dodać do «Moich prac» ze zdjęciami przed i po.",
       ],
@@ -133,7 +133,7 @@ export const pl: HelpTexts = {
         "Pieniądze przyszły? Naciśnij «✓ Opłacona».",
       ],
       tips: [
-        "Błąd w wysłanej fakturze? «✏️ Popraw fakturę» zrobi fakturę korygującą i nową kopię, jak wymaga urząd skarbowy.",
+        "Błąd w wysłanej fakturze? «Popraw fakturę» zrobi fakturę korygującą i nową kopię, jak wymaga urząd skarbowy.",
         "Na stronie faktury klient ma kod QR do płatności i przyciski «kopiuj IBAN».",
       ],
     },
@@ -141,7 +141,7 @@ export const pl: HelpTexts = {
       title: "Dla księgowego",
       why: "Faktury, paragony i przejazdy z kwartału w jednej teczce, z przybliżonym podsumowaniem VAT.",
       steps: [
-        "Otwórz «Księgowy» (na telefonie w menu ☰).",
+        "Otwórz «Księgowy» (na telefonie w menu).",
         "Wybierz kwartał. Haaks pokaże termin złożenia VAT.",
         "Przejdź «Sprawdzenie przed wysłaniem»: paragony bez kwoty, nieopłacone faktury i inne.",
         "Pobierz ZIP albo utwórz link dla księgowego i wyślij go.",
@@ -165,7 +165,7 @@ export const pl: HelpTexts = {
       title: "Opinie",
       why: "Opinie prawdziwych klientów pomagają zdobywać nowe zlecenia. Gwiazdki widać od 3 opinii.",
       steps: [
-        "Przy zamkniętym zleceniu lub opłaconej fakturze naciśnij «⭐ Poproś o opinię».",
+        "Przy zamkniętym zleceniu lub opłaconej fakturze naciśnij «Poproś o opinię».",
         "Wyślij klientowi link. Nie musi się rejestrować.",
         "Opinia jest publikowana po 48 godzinach. W tym czasie możesz ją zgłosić, jeśli jest nieuczciwa.",
         "Na opinię możesz odpowiedzieć raz, odpowiedź zobaczą wszyscy.",
@@ -177,7 +177,7 @@ export const pl: HelpTexts = {
       title: "Pomocnicy i firmy",
       why: "Potrzebujesz ludzi na budowę? Dodaj zlecenie dla innych ZZP. Firmy (BV) też dodają swoje zlecenia.",
       steps: [
-        "Otwórz «Szukam pomocnika» (na telefonie w menu ☰ lub na stronie głównej w bloku «Więcej»).",
+        "Otwórz «Szukam pomocnika» (na telefonie w menu lub na stronie głównej w bloku «Więcej»).",
         "Naciśnij «+ Nowe zlecenie dla pomocnika»: zawód, miasto, start, ile tygodni i osób.",
         "Pierwsze zlecenie Haaks sprawdza, zwykle w ciągu dnia roboczego. Kolejne od razu trafiają na tablicę.",
         "Odpowiedzi przychodzą tutaj. Kontakty otwierają się, gdy oboje się zgodzicie.",
@@ -189,7 +189,7 @@ export const pl: HelpTexts = {
       title: "Plan i ustawienia",
       why: "Wszystko o koncie w jednym miejscu: e-mail, język, hasło, powiadomienia, tablica, widoczność i plan.",
       steps: [
-        "Otwórz ⚙ Ustawienia (na telefonie w menu ☰).",
+        "Otwórz Ustawienia (na telefonie w menu).",
         "«Konto»: e-mail, język aplikacji i hasło.",
         "«Tablica»: zawody i gdzie pracujesz. «Widoczność»: nick, wyszukiwarka i paszport pod linkiem.",
         "«Mój plan»: Free, Pro lub Ultra. Ultra możesz wypróbować 7 dni za darmo.",

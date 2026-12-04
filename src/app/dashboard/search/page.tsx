@@ -10,6 +10,7 @@ import { createServerAccountClient } from "@/lib/supabase/server";
 import { TRADES } from "@/lib/worker-profile";
 import { getWorkerDict } from "@/lib/worker-profile-text";
 import { loadWorkspace } from "@/lib/workspace";
+import { Icon } from "@/components/icons";
 
 type Found = {
   username: string;
@@ -62,7 +63,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <h1 className="text-2xl font-bold">{s.searchTitle}</h1>
       <form className="flex gap-2" action="/dashboard/search">
         <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border-2 border-orange-500 bg-white px-3">
-          <span aria-hidden="true">🔍</span>
+          <span aria-hidden="true"><Icon name="search" className="ic" /></span>
           <input
             name="q"
             defaultValue={q}
@@ -93,7 +94,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       </p>
       {!quota.pro && (
         <p className={`rounded-lg px-3 py-2 text-sm font-medium ${quota.left > 0 ? "bg-orange-50 text-orange-900" : "bg-slate-100 text-slate-700"}`}>
-          {quota.left > 0 ? fill(lt.left, { n: quota.left }) : `⏳ ${fill(lt.none, { h: quota.hours })}`} ·{" "}
+          {quota.left > 0 ? fill(lt.left, { n: quota.left }) : <><Icon name="hourglass" className="ic" /> {fill(lt.none, { h: quota.hours })}</>} ·{" "}
           <Link href="/dashboard/leads/feed#pro" className="font-semibold underline">
             {lt.pro}
           </Link>
@@ -161,7 +162,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
       {!inSearch && (
         <p className="text-sm text-slate-600">
-          💡{" "}
+          <Icon name="bulb" className="ic" />{" "}
           <Link href="/dashboard/settings#nick" className="underline">
             {s.inSearchOff}
           </Link>

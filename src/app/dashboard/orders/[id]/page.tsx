@@ -177,16 +177,16 @@ export default async function OrderPage({
               rel="noopener"
               className="flex flex-col items-center rounded-lg border border-slate-300 px-1 py-2"
             >
-              <span className="text-lg">🧭</span>{p.route}
+              <span className="text-lg"><Icon name="route" className="ic" /></span>{p.route}
             </a>
           ) : (
-            <span className="flex flex-col items-center rounded-lg border border-slate-200 px-1 py-2 text-slate-300"><span className="text-lg">🧭</span>{p.route}</span>
+            <span className="flex flex-col items-center rounded-lg border border-slate-200 px-1 py-2 text-slate-300"><span className="text-lg"><Icon name="route" className="ic" /></span>{p.route}</span>
           )}
           <Link href={`/dashboard/quotes/new?order=${order.id}`} className="flex flex-col items-center rounded-lg border border-slate-300 px-1 py-2">
             <Icon name="edit" className="h-6 w-6" />{p.quote}
           </Link>
           <Link href={`/dashboard/invoices/new?order=${order.id}`} className="flex flex-col items-center rounded-lg border border-slate-300 px-1 py-2">
-            <span className="text-lg">🧾</span>{p.invoice}
+            <span className="text-lg"><Icon name="invoice" className="ic" /></span>{p.invoice}
           </Link>
         </div>
         <StageLine stage={s.stage} p={p} />
@@ -248,7 +248,7 @@ export default async function OrderPage({
                 <li key={i} className="flex gap-3">
                   <span className="w-14 shrink-0 text-slate-400">{fmtDate(e.at)}</span>
                   <span>
-                    {e.icon}{" "}
+                    <Icon name={e.icon} className="ic" />{" "}
                     {e.href ? (
                       <Link href={e.href} className="underline decoration-slate-300">
                         {evText(e.key, e.vars)}
@@ -268,7 +268,7 @@ export default async function OrderPage({
                     <li key={i} className="flex gap-3">
                       <span className="w-14 shrink-0 text-slate-400">{fmtDate(e.at)}</span>
                       <span>
-                        {e.icon} {evText(e.key, e.vars)}
+                        <Icon name={e.icon} className="ic" /> {evText(e.key, e.vars)}
                       </span>
                     </li>
                   ))}
@@ -284,14 +284,14 @@ export default async function OrderPage({
             <section id="review" className="scroll-mt-4 rounded-2xl border border-amber-200 bg-amber-50 p-4">
               {reviewRow ? (
                 <Link href={`/dashboard/reviews/${reviewRow.id}`} className="font-semibold text-amber-900 underline">
-                  ⭐ {reviewRow.status === "requested" ? rv.open : rv.nav}
+                  <Icon name="star" className="ic" /> {reviewRow.status === "requested" ? rv.open : rv.nav}
                 </Link>
               ) : (
                 <>
                   <p className="text-sm text-amber-900">{rv.askHint}</p>
                   <form action={requestReview} className="mt-2">
                     <input type="hidden" name="order" value={order.id} />
-                    <button className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white">{rv.ask}</button>
+                    <button className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white [--icon-accent:#fff]"><Icon name="star" className="ic" /> {rv.ask}</button>
                   </form>
                 </>
               )}
@@ -669,7 +669,7 @@ export default async function OrderPage({
                         ) : (
                           <div key={a.id} className="space-y-2 rounded-lg bg-amber-50 p-2">
                             <p className="text-xs font-semibold text-amber-900">
-                              {hw.pending}
+                              <Icon name="hourglass" className="ic" /> {hw.pending}
                               {a.viewed_at ? ` · ${hw.opened}` : ""}
                             </p>
                             <p className="text-xs text-slate-600">{hw.sendHint}</p>

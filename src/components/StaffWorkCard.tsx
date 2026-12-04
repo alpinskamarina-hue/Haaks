@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { saveStaffWork } from "@/app/staff-actions";
 import type { StaffWorkDict } from "@/lib/staff-profile-i18n";
+import { Icon } from "@/components/icons";
 
 export type StaffWorkView = {
   title: string;
@@ -48,7 +49,7 @@ export function StaffWorkCard({ messageId, view, d }: { messageId: string; view:
       {strip(d.after, view.after)}
       {href ? (
         <Link href={href} className="mt-3 block rounded-xl bg-orange-600 py-2.5 text-center font-semibold text-white">
-          ✓ {d.added} · {d.open}
+          <Icon name="check" className="ic" /> {d.added} · {d.open}
         </Link>
       ) : (
         <button

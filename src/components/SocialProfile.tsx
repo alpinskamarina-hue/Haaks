@@ -6,6 +6,7 @@ import type { Lang } from "@/lib/i18n";
 import type { Criterion, Review } from "@/lib/reviews";
 import { ratingText } from "@/lib/reviews";
 import type { getSocialDict } from "@/lib/social-i18n";
+import { Icon } from "@/components/icons";
 
 export type SocialTab = "works" | "reviews" | "about";
 
@@ -84,13 +85,13 @@ export function SocialProfile({
             <span className="text-slate-500">· {p.reviewsCountText}</span>
           </p>
         ) : (
-          <p className="mt-1.5 text-sm text-sky-700">🆕 {p.newcomerText}</p>
+          <p className="mt-1.5 text-sm text-sky-700"><Icon name="sparkle" className="ic" /> {p.newcomerText}</p>
         )}
         {(p.badges.length > 0 || p.availability) && (
           <div className="mt-3 flex flex-wrap justify-center gap-1.5">
             {p.badges.map((b) => (
               <span key={b} className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
-                ✓ {b}
+                <Icon name="check" className="ic" /> {b}
               </span>
             ))}
             {p.availability && (

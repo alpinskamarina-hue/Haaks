@@ -4,6 +4,7 @@ import { SaveAccountForm } from "@/components/SaveAccountForm";
 import { GoogleButton } from "@/components/GoogleButton";
 import { getGuestDict, guestExpired } from "@/lib/guest-i18n";
 import { loadWorkspace } from "@/lib/workspace";
+import { Icon } from "@/components/icons";
 
 // «Save account» for a guest (and the screen after the 7 trial days). After the e-mail link the
 // same page asks for a password (?step=password).
@@ -53,7 +54,7 @@ export default async function SaveAccountPage({ searchParams }: { searchParams: 
                 g.madeProfile,
               ].map((x) => (
                 <li key={x} className="flex gap-2">
-                  <span className="font-bold text-green-700">✓</span>
+                  <span className="font-bold text-green-700"><Icon name="check" className="ic" /></span>
                   {x}
                 </li>
               ))}

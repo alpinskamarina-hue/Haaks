@@ -12,6 +12,7 @@ import { invoiceTotals } from "@/lib/invoices";
 import { eur, nlDate } from "@/lib/invoice-pdf";
 import { createServerAccountClient } from "@/lib/supabase/server";
 import { toNum, type CarType } from "@/lib/trips";
+import { Icon } from "@/components/icons";
 
 export const dynamic = "force-dynamic";
 
@@ -105,7 +106,7 @@ export default async function AccountantSharePage({
             <br />
             {x.answered_at ? (
               <span className="text-green-800">
-                ✓ {[x.answer_kind && ANSWER_NL[x.answer_kind], x.answer].filter(Boolean).join(" ")}
+                <Icon name="check" className="ic" /> {[x.answer_kind && ANSWER_NL[x.answer_kind], x.answer].filter(Boolean).join(" ")}
               </span>
             ) : (
               <span className="text-slate-400">Nog geen antwoord</span>
@@ -176,7 +177,7 @@ export default async function AccountantSharePage({
           </div>
         </section>
 
-        <AccountantZip pack={pack} urls={urls} label="⬇ Alles downloaden (ZIP)" busyLabel="⏳ Bezig…" errorLabel="Downloaden lukte niet. Probeer het opnieuw." />
+        <AccountantZip pack={pack} urls={urls} label="⬇ Alles downloaden (ZIP)" busyLabel="Bezig…" errorLabel="Downloaden lukte niet. Probeer het opnieuw." />
         <p className="text-center text-xs text-slate-500">Facturen als PDF, foto&apos;s van bonnen, CSV-tabellen (puntkomma) en een btw-overzicht.</p>
 
         {d.invoices.length > 0 && (

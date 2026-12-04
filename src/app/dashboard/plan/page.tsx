@@ -6,6 +6,7 @@ import { getPricingDict } from "@/lib/pricing-i18n";
 import { fill } from "@/lib/quotes-i18n";
 import { loadWorkspace } from "@/lib/workspace";
 import { startUltraTrial } from "../../plan-actions";
+import { Icon } from "@/components/icons";
 
 // «Мой тариф»: the plan in force, trial days left, AI uses left, and all plans below.
 export default async function MyPlanPage({ searchParams }: { searchParams: Promise<{ period?: string; trial?: string }> }) {
@@ -30,7 +31,7 @@ export default async function MyPlanPage({ searchParams }: { searchParams: Promi
       )}
       <section className={`rounded-2xl p-5 shadow-sm ${plan === "free" ? "border border-slate-200 bg-white" : "bg-gradient-to-br from-slate-900 to-indigo-900 text-white"}`}>
         <p className={`text-xs font-semibold uppercase tracking-wide ${plan === "free" ? "text-slate-500" : "text-slate-300"}`}>{p.myTitle}</p>
-        <h1 className="mt-1 text-2xl font-bold">{early ? `🚀 ${early.myTitle}` : trial ? p.myTrial : plan === "ultra" ? "Ultra" : plan === "pro" ? "Pro" : "Free"}</h1>
+        <h1 className="mt-1 text-2xl font-bold">{early ? <><Icon name="rocket" className="ic" /> {early.myTitle}</> : trial ? p.myTrial : plan === "ultra" ? "Ultra" : plan === "pro" ? "Pro" : "Free"}</h1>
         {trial ? (
           <>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15">

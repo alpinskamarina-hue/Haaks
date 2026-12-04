@@ -8,8 +8,10 @@ import { GuestStart } from "@/components/GuestStart";
 import { GoogleButton } from "@/components/GoogleButton";
 import { askSales } from "@/app/sales-actions";
 import { getDemoDict } from "@/lib/demo-i18n";
+import { Icon, type IconName } from "@/components/icons";
 
 type Msg = { from: "bot" | "me"; text: string };
+const OFFER_ICON: Record<Pain, IconName> = { few: "pin", agency: "handshake", papers: "invoice", late: "euro" };
 type Step = "trade" | "source" | "pain" | "impl" | "need" | "done" | "free";
 type Guest = { start: string; starting: string; startError: string; startLimit: string; google: string; loginError: string };
 
@@ -35,6 +37,11 @@ const store = {
 export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
   const d = getSalesHelper(lang);
   const demo = getDemoDict(lang);
+  // Our icon above Sofia's "what Haaks does for you" line (instead of an emoji in the text).
+  const offerIcon = (text: string) => {
+    const key = (Object.keys(d.offer) as Pain[]).find((k) => d.offer[k] === text);
+    return key ? OFFER_ICON[key] : null;
+  };
   const [open, setOpen] = useState(false);
   const [teaser, setTeaser] = useState<"off" | "typing" | "on">("off");
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -168,7 +175,14 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
           <div ref={body} className="flex-1 space-y-2.5 overflow-y-auto bg-sand px-3 py-4">
             {msgs.map((m, i) => (
               <div key={i} className={`sh-msg ${m.from === "bot" ? "sh-bot" : "sh-me"}`}>
-                {m.from === "bot" ? <RichText text={m.text} /> : m.text}
+                {m.from === "bot" ? (
+                  <>
+                    {offerIcon(m.text) && <Icon name={offerIcon(m.text)!} className="mb-1 block h-7 w-7" />}
+                    <RichText text={m.text} />
+                  </>
+                ) : (
+                  m.text
+                )}
               </div>
             ))}
             {(typing || thinking) && (
@@ -254,7 +268,7 @@ export function SalesHelper({ lang, guest }: { lang: Lang; guest: Guest }) {
           <span className="sh-ring" />
           <span className="sh-ring [animation-delay:1s]" />
           <img src={FACE} alt="" className="relative h-full w-full rounded-full object-cover" />
-          <span className="sh-wave">👋</span>
+          <span className="sh-wave"><Icon name="hand" className="h-7 w-7 rounded-full bg-white p-1 text-ink shadow" /></span>
           <span className="sh-online" />
           {teaser !== "off" && <span className="sh-badge">1</span>}
         </button>

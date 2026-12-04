@@ -19,6 +19,7 @@ import { setQuoteTitle } from "@/app/quotes-actions";
 import { getQuotesListDict, LOW_QUOTE_TOTAL, workTitleFromAd } from "@/lib/quotes-list-i18n";
 import { euro } from "@/lib/orders";
 import { quoteTotals } from "@/lib/quotes";
+import { Icon } from "@/components/icons";
 
 const card = "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm";
 
@@ -117,7 +118,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         </div>
         {quote.status === "accepted" && quote.accepted_at && (
           <p className="mt-3 rounded-lg bg-green-50 p-3 text-green-800">
-            ✓{" "}
+            <Icon name="check" className="ic" />{" "}
             {t.acceptedBy
               .replace("{name}", quote.accepted_name ?? "—")
               .replace("{date}", new Date(quote.accepted_at).toLocaleDateString(lang))}
@@ -139,7 +140,7 @@ export default async function QuotePage({ params }: { params: Promise<{ id: stri
         {quote.status === "sent" && waitingDays >= 3 && (
           <div id="remind" className="mt-4 scroll-mt-4 rounded-xl border border-orange-300 bg-orange-50 p-4 text-sm">
             <p>
-              ⏰ <b>{fill(q.remindTitle, { n: waitingDays })}</b> {q.remindText}
+              <Icon name="clock" className="ic" /> <b>{fill(q.remindTitle, { n: waitingDays })}</b> {q.remindText}
             </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               <a

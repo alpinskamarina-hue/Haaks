@@ -8,6 +8,7 @@ import { FirmOfferState } from "@/components/FirmOfferState";
 import { getFirmsDict } from "@/lib/firms-i18n";
 import { fill } from "@/lib/feed-i18n";
 import { loadWorkspace } from "@/lib/workspace";
+import { Icon } from "@/components/icons";
 
 const button =
   "rounded-lg border border-purple-300 px-3 py-1.5 text-sm font-semibold text-purple-800";
@@ -56,12 +57,16 @@ export default async function FirmsPage() {
                   ? `${fill(t.kmAway, { n: String(Math.round(f.km)) })}`
                   : null,
                 f.address,
-                f.rating != null
-                  ? `★ ${String(f.rating).replace(".", ",")}${f.review_count ? ` (${fill(t.reviews, { n: String(f.review_count) })})` : ""}`
-                  : null,
               ]
                 .filter(Boolean)
                 .join(" · ")}
+              {f.rating != null && (
+                <>
+                  {" · "}
+                  <Icon name="star" className="ic text-amber-600 [--icon-accent:#f59e0b]" /> {String(f.rating).replace(".", ",")}
+                  {f.review_count ? ` (${fill(t.reviews, { n: String(f.review_count) })})` : ""}
+                </>
+              )}
             </p>
             {(waNumber(f.phone) || f.email) && (
               <p className="mt-0.5 text-sm text-slate-500">

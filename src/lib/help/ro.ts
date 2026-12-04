@@ -51,11 +51,11 @@ export const ro: HelpTexts = {
         "File sus: Lucrări, Construcție în curând, Licitații, Firmele caută.",
         "Deschideți cardul și apăsați butonul principal: «Răspunde», «Fă o ofertă» sau «Scrisoare către proprietar».",
         "Nu se potrivește? Apăsați «Ascunde». Vreți să trimiteți unui prieten? Apăsați «Distribuie».",
-        "Ce lucrări vedeți (meserii, distanță) se schimbă cu butonul «⚙ Setează lista».",
+        "Ce lucrări vedeți (meserii, distanță) se schimbă cu butonul «Setează lista».",
       ],
       tips: [
         "Gratuit puteți deschide 3 lucrări și trimite 3 răspunsuri în 24 de ore. Pe Pro fără limită.",
-        "Căutarea 🔍 de sus găsește alți constructori după nick, meserie și oraș.",
+        "Căutarea de sus găsește alți constructori după nick, meserie și oraș.",
       ],
     },
     notify: {
@@ -64,7 +64,7 @@ export const ro: HelpTexts = {
       steps: [
         "Mai întâi adăugați Haaks pe ecranul principal: în meniul browserului alegeți «Adaugă pe ecranul principal».",
         "Deschideți Setări, blocul «Notificări despre lucrări».",
-        "«📱 Notificări pe telefon»: apăsați «Pornește» și permiteți în fereastra telefonului.",
+        "«Notificări pe telefon»: apăsați «Pornește» și permiteți în fereastra telefonului.",
         "Telegram: apăsați «Conectează», se deschide botul, apăsați Start.",
         "E-mail: alegeți un e-mail pe zi sau niciunul.",
       ],
@@ -104,7 +104,7 @@ export const ro: HelpTexts = {
       steps: [
         "Comanda apare singură când clientul acceptă oferta. Sau apăsați «Comandă» pe pagina principală.",
         "În comandă: etapa lucrării, suma, bonuri, materiale și documente.",
-        "«📷 Bon»: fotografiați bonul de la magazin. Se salvează în comandă și ajunge în dosarul pentru contabil. Verificați suma.",
+        "«Bon»: fotografiați bonul de la magazin. Se salvează în comandă și ajunge în dosarul pentru contabil. Verificați suma.",
         "Lucrare terminată: închideți comanda, emiteți factura și cereți o recenzie.",
         "O comandă închisă se poate adăuga la «Lucrările mele» cu poze înainte și după.",
       ],
@@ -133,7 +133,7 @@ export const ro: HelpTexts = {
         "Au venit banii? Apăsați «✓ Plătită».",
       ],
       tips: [
-        "O greșeală într-o factură trimisă? «✏️ Corectează factura» face o factură de stornare și o copie nouă, cum cere fiscul.",
+        "O greșeală într-o factură trimisă? «Corectează factura» face o factură de stornare și o copie nouă, cum cere fiscul.",
         "Pe pagina facturii clientul are un cod QR pentru plată și butoane «copiază IBAN».",
       ],
     },
@@ -141,7 +141,7 @@ export const ro: HelpTexts = {
       title: "Pentru contabil",
       why: "Facturile, bonurile și drumurile unui trimestru într-un singur dosar, cu un total TVA aproximativ.",
       steps: [
-        "Deschideți «Contabil» (pe telefon în meniul ☰).",
+        "Deschideți «Contabil» (pe telefon în meniul).",
         "Alegeți trimestrul. Haaks arată termenul pentru TVA.",
         "Parcurgeți «Verificarea înainte de trimitere»: bonuri fără sumă, facturi neplătite și altele.",
         "Descărcați ZIP-ul sau creați un link pentru contabil și trimiteți-l.",
@@ -165,7 +165,7 @@ export const ro: HelpTexts = {
       title: "Recenzii",
       why: "Recenziile clienților reali vă aduc lucrări noi. Stelele se văd de la 3 recenzii.",
       steps: [
-        "La o comandă închisă sau o factură plătită apăsați «⭐ Cere o recenzie».",
+        "La o comandă închisă sau o factură plătită apăsați «Cere o recenzie».",
         "Trimiteți clientului linkul. Nu are nevoie de cont.",
         "Recenzia se publică după 48 de ore. În acest timp o puteți raporta dacă e incorectă.",
         "Puteți răspunde o singură dată, iar răspunsul îl vede toată lumea.",
@@ -177,7 +177,7 @@ export const ro: HelpTexts = {
       title: "Ajutoare și firme",
       why: "Aveți nevoie de oameni pe șantier? Publicați o lucrare pentru alți ZZP. Și firmele (BV) își publică lucrările.",
       steps: [
-        "Deschideți «Caut ajutor» (pe telefon în meniul ☰ sau pe pagina principală la «Mai mult»).",
+        "Deschideți «Caut ajutor» (pe telefon în meniul sau pe pagina principală la «Mai mult»).",
         "Apăsați «+ Lucrare nouă pentru ajutor»: meserie, oraș, început, câte săptămâni și oameni.",
         "Prima lucrare o verifică Haaks, de obicei într-o zi lucrătoare. Următoarele intră direct în listă.",
         "Răspunsurile vin aici. Contactele se deschid când sunteți amândoi de acord.",
@@ -189,7 +189,7 @@ export const ro: HelpTexts = {
       title: "Abonament și setări",
       why: "Totul despre cont într-un loc: e-mail, limbă, parolă, notificări, listă, vizibilitate și abonament.",
       steps: [
-        "Deschideți ⚙ Setări (pe telefon în meniul ☰).",
+        "Deschideți Setări (pe telefon în meniul).",
         "«Cont»: e-mail, limba aplicației și parola.",
         "«Lista»: meserii și unde lucrați. «Vizibilitate»: nick, căutare și pașaport prin link.",
         "«Abonamentul meu»: Free, Pro sau Ultra. Ultra se poate încerca 7 zile gratuit.",

@@ -54,11 +54,11 @@ export const en: HelpTexts = {
         "Tabs at the top: Jobs, Building soon, Tenders, Companies hiring.",
         "Open a card and tap the main button: «Reply», «Make an offer» or «Letter to the owner».",
         "Not for you? Tap «Hide». Want to send it to a friend? Tap «Share».",
-        "Which jobs you see (trades, distance) is set with «⚙ Set up feed».",
+        "Which jobs you see (trades, distance) is set with «Set up feed».",
       ],
       tips: [
         "On the free plan you can open 3 jobs and send 3 replies per 24 hours. Pro has no limits.",
-        "Search 🔍 at the top finds other builders by nickname, trade and city.",
+        "Search at the top finds other builders by nickname, trade and city.",
       ],
     },
     notify: {
@@ -67,7 +67,7 @@ export const en: HelpTexts = {
       steps: [
         "First add Haaks to your phone's home screen: in the browser menu choose «Add to Home screen».",
         "Open Settings, block «Job notifications».",
-        "«📱 Notifications on your phone»: tap «Turn on» and allow it in the phone's window.",
+        "«Notifications on your phone»: tap «Turn on» and allow it in the phone's window.",
         "Telegram: tap «Connect», the bot opens, tap Start.",
         "E-mail: choose a daily e-mail or none.",
       ],
@@ -107,7 +107,7 @@ export const en: HelpTexts = {
       steps: [
         "An order appears by itself when a client accepts a quote. Or tap «Order» on the home screen.",
         "Inside the order: work stage, amount, receipts, materials and documents.",
-        "«📷 Receipt»: take a photo of a shop receipt. It is saved in the order and goes to the accountant folder. Check the amount.",
+        "«Receipt»: take a photo of a shop receipt. It is saved in the order and goes to the accountant folder. Check the amount.",
         "Work finished: close the order, send the invoice and ask for a review.",
         "A closed order can be added to «My works» with before and after photos.",
       ],
@@ -136,7 +136,7 @@ export const en: HelpTexts = {
         "Money in? Tap «✓ Paid».",
       ],
       tips: [
-        "A mistake in a sent invoice? «✏️ Correct invoice» makes a credit note and a new copy, as the tax office requires.",
+        "A mistake in a sent invoice? «Correct invoice» makes a credit note and a new copy, as the tax office requires.",
         "The client's invoice page has a QR code for paying and «copy IBAN» buttons.",
       ],
     },
@@ -144,7 +144,7 @@ export const en: HelpTexts = {
       title: "For the accountant",
       why: "Invoices, receipts and trips of a quarter in one folder, with an estimated VAT total.",
       steps: [
-        "Open «Accountant» (on a phone in the ☰ menu).",
+        "Open «Accountant» (on a phone in the menu).",
         "Choose the quarter. Haaks shows the VAT deadline.",
         "Go through «Check before sending»: receipts without an amount, unpaid invoices and more.",
         "Download the ZIP or create a link for your accountant and send it.",
@@ -168,7 +168,7 @@ export const en: HelpTexts = {
       title: "Reviews",
       why: "Reviews from real clients help you get new jobs. Stars show from 3 reviews.",
       steps: [
-        "On a closed order or a paid invoice tap «⭐ Ask for a review».",
+        "On a closed order or a paid invoice tap «Ask for a review».",
         "Send the client the link. They don't need an account.",
         "A review is published after 48 hours. In that time you can report it if it is unfair.",
         "You can reply to a review once, and everyone sees your reply.",
@@ -180,7 +180,7 @@ export const en: HelpTexts = {
       title: "Helpers and companies",
       why: "Need people on a job? Post a job for other ZZP builders. Companies (BV) post their jobs too.",
       steps: [
-        "Open «Need a helper» (on a phone in the ☰ menu or on the home screen under «More»).",
+        "Open «Need a helper» (on a phone in the menu or on the home screen under «More»).",
         "Tap «+ New job for a helper»: trade, city, start, how many weeks and people.",
         "Haaks checks your first job, usually within a working day. The next ones go straight into the feed.",
         "Replies arrive here. Contact details open when you both agree.",
@@ -192,7 +192,7 @@ export const en: HelpTexts = {
       title: "Plan and settings",
       why: "Everything about your account in one place: e-mail, language, password, notifications, feed, visibility and plan.",
       steps: [
-        "Open ⚙ Settings (on a phone in the ☰ menu).",
+        "Open Settings (on a phone in the menu).",
         "«Account»: e-mail, app language and password.",
         "«Feed»: trades and where you work. «Visibility»: nickname, search and passport link.",
         "«My plan»: Free, Pro or Ultra. You can try Ultra free for 7 days.",

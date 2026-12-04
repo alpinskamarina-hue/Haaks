@@ -31,6 +31,7 @@ import { Stars } from "@/components/Stars";
 import { ratingSummary, ratingText, type Review } from "@/lib/reviews";
 import { getReviewsDict, PUBLIC_REVIEWS } from "@/lib/reviews-i18n";
 import { fillO, hasOwnMeans, ondernemerSigns, PUBLIC_MIN, PUBLIC_ONDERNEMER, type OndernemerFacts } from "@/lib/ondernemer";
+import { Icon } from "@/components/icons";
 
 export const dynamic = "force-dynamic";
 
@@ -176,7 +177,7 @@ export default async function PassportPage({
                 <span className="whitespace-nowrap text-slate-500">· {pr.count.replace("{n}", String(rating.n))}</span>
               </a>
             ) : (
-              <p className="text-sm text-sky-700">🆕 {pr.newcomer}</p>
+              <p className="text-sm text-sky-700"><Icon name="sparkle" className="ic" /> {pr.newcomer}</p>
             )}
           </div>
         </div>
@@ -243,7 +244,7 @@ export default async function PassportPage({
               />
             ))}
           </div>
-          <p className="text-xs text-slate-500">✓ {pr.verified}</p>
+          <p className="text-xs text-slate-500"><Icon name="check" className="ic" /> {pr.verified}</p>
         </section>
       )}
 

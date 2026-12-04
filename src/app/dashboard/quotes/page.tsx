@@ -6,6 +6,7 @@ import { dutchToday, quoteTotals, type Quote } from "@/lib/quotes";
 import { daysSince, fill, getQuotesDict, whenText } from "@/lib/quotes-i18n";
 import { getQuotesListDict, LOW_QUOTE_TOTAL } from "@/lib/quotes-list-i18n";
 import { loadWorkspace } from "@/lib/workspace";
+import { Icon } from "@/components/icons";
 
 const LOCALES = { pl: "pl-PL", ro: "ro-RO", uk: "uk-UA", ru: "ru-RU", tr: "tr-TR", en: "en-GB", nl: "nl-NL" } as const;
 type Row = Quote & { sent_at: string | null; viewed_at: string | null };
@@ -103,7 +104,7 @@ export default async function QuotesPage({ searchParams }: { searchParams: Promi
                         {x.number}
                         {" · "}
                         {x.client_name ? x.client_name : <span className="text-orange-700">{l.noClient}</span>}
-                        {x.order_id && orderTitle.get(x.order_id) ? ` · 📁 ${orderTitle.get(x.order_id)}` : ""}
+                        {x.order_id && orderTitle.get(x.order_id) ? <> · <Icon name="folder" className="ic" /> {orderTitle.get(x.order_id)}</> : ""}
                       </span>
                       <span className="mt-2 flex flex-wrap items-center gap-1.5 text-sm text-slate-700">
                         {x.status === "draft" && (

@@ -65,7 +65,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
       sub: (o.address ?? "").split(",").slice(-1)[0].trim() || null,
       query: o.address ?? "",
       orderId: o.id,
-      icon: "👷",
+      icon: "helmet" as const,
     })),
     ...[...new Set((recent ?? []).map((r: { to_label: string }) => r.to_label))].slice(0, 6).map((label) => ({
       key: `r:${label}`,
@@ -73,7 +73,7 @@ export default async function TripsPage({ searchParams }: { searchParams: Promis
       sub: null,
       query: label,
       orderId: null,
-      icon: "📍",
+      icon: "pin" as const,
     })),
   ];
 

@@ -6,6 +6,7 @@ import type { Profile } from "@/lib/documents";
 import { itemTotal, listTotal, type MaterialList } from "@/lib/materials";
 import { euro } from "@/lib/orders";
 import { createServerAccountClient } from "@/lib/supabase/server";
+import { Icon } from "@/components/icons";
 
 export const dynamic = "force-dynamic";
 
@@ -66,7 +67,7 @@ export default async function PublicMaterialsPage({ params }: { params: Promise<
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={item.image} alt="" className="h-full w-full object-contain" referrerPolicy="no-referrer" />
                 ) : (
-                  "📦"
+                  <Icon name="box" className="h-8 w-8 text-slate-400" />
                 )}
               </div>
               <div className="min-w-0 flex-1">

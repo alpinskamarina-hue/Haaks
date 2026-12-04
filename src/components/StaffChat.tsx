@@ -28,6 +28,7 @@ import { StaffPriceCard } from "@/components/StaffPriceCard";
 import { StaffLetterCard, type StaffLetterView } from "@/components/StaffLetterCard";
 import type { StaffLetterDict } from "@/lib/staff-letter-i18n";
 import { Icon } from "@/components/icons";
+import { Flag } from "@/components/Flag";
 
 export type ShownStaffMessage = {
   id: string;
@@ -103,7 +104,7 @@ function JobCard({ m, d, f, onDone }: { m: ShownStaffMessage; d: StaffDict; f: S
       {m.body && <p className="mt-2 whitespace-pre-wrap">{m.body}</p>}
       {draft ? (
         <div className="mt-3">
-          <p className="text-xs font-semibold text-slate-500">🇳🇱 {f.draftTitle}</p>
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-slate-500"><Flag lang="nl" className="h-3 w-[18px] rounded-[2px]" /> {f.draftTitle}</p>
           {editing && status === "new" ? (
             <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={7} maxLength={1000} className="mt-1 block w-full rounded-lg border border-slate-300 p-2 text-sm" />
           ) : (
@@ -510,7 +511,7 @@ export function StaffChat({
               aria-label={d.mic}
               className={`flex h-11 w-11 items-center justify-center rounded-full text-lg text-white ${listening ? "animate-pulse bg-red-600" : "bg-orange-600"}`}
             >
-              🎤
+              <Icon name="mic" className="h-6 w-6" />
             </button>
           )}
         </div>

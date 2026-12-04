@@ -26,7 +26,7 @@ export type Lead = {
 };
 
 export const SOURCE_LABELS: Record<Lead["source"], string> = {
-  manual: "✍",
+  manual: "Handmatig",
   telegram: "Telegram",
   email: "E-mail",
   bekendmakingen: "Omgevingsvergunning",

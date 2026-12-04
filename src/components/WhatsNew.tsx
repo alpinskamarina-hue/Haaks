@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Mascot } from "@/components/Mascot";
+import { Icon, type IconName } from "@/components/icons";
 import { WHATS_NEW_COOKIE, WHATS_NEW_VERSION } from "@/lib/whats-new";
 
 // «Что нового»: shown once to builders who used Haaks before the update, until «Понятно».
@@ -11,7 +12,7 @@ export function WhatsNew({
   items,
   t,
 }: {
-  items: { icon: string; text: string; href: string }[];
+  items: { icon: IconName; text: string; href: string }[];
   t: { title: string; intro: string; ok: string; all: string };
 }) {
   const [hidden, setHidden] = useState(false);
@@ -33,7 +34,7 @@ export function WhatsNew({
         {items.map((i) => (
           <li key={i.href}>
             <Link href={i.href} className="flex items-start gap-3 rounded-xl bg-white p-3 text-sm shadow-sm">
-              <span className="text-xl leading-none">{i.icon}</span>
+              <Icon name={i.icon} className="h-6 w-6 flex-none" />
               <span className="min-w-0 flex-1">{i.text}</span>
               <span className="shrink-0 text-orange-700">→</span>
             </Link>

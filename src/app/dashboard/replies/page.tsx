@@ -7,6 +7,7 @@ import { tradeLabel } from "@/lib/feed";
 import type { Lang } from "@/lib/i18n";
 import { catalogActive, getReplyDict, type MyInvite, type MyReply } from "@/lib/job-replies";
 import { loadWorkspace } from "@/lib/workspace";
+import { Icon } from "@/components/icons";
 
 export default async function MyRepliesPage() {
   const { supabase, profile, lang } = await loadWorkspace();
@@ -65,7 +66,7 @@ function ClientReplies({ rows, t, lang }: { rows: MyClientReply[]; t: ClientCard
               </div>
             ) : (
               <p className={`mt-2 inline-block rounded-full px-3 py-1 text-sm ${r.my_status === "sent" ? "bg-purple-50 text-purple-800" : "bg-slate-100 text-slate-500"}`}>
-                {r.my_status === "sent" ? (r.request_open ? `⏳ ${t.sent}` : t.closed) : t.notChosen}
+                {r.my_status === "sent" ? (r.request_open ? <><Icon name="hourglass" className="ic" /> {t.sent}</> : t.closed) : t.notChosen}
               </p>
             )}
             {r.request_open && (
